@@ -31,7 +31,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans:** 1 plan
 
 Plans:
-- [ ] 01-01-PLAN.md — Build and run the complete humanizer script (parse, protect, chunk, API, restore, write-back)
+- [x] 01-01-PLAN.md — Build and run the complete humanizer script (parse, protect, chunk, API, restore, write-back)
 
 ### Phase 2: 编译 PDF 并验证
 **Goal**: 处理后的论文能无错误编译为格式正确的 PDF

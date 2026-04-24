@@ -7,26 +7,26 @@
 
 ### LaTeX 解析
 
-- [ ] **PARSE-01**: 脚本能正确解析 LaTeX 文件，识别正文段落 vs 结构命令
-- [ ] **PARSE-02**: 跳过 table/figure/equation/highlights/keywords/bibliography 环境
-- [ ] **PARSE-03**: 提取 \citet/\citep/\cite 引用命令并用 placeholder 替换
-- [ ] **PARSE-04**: 提取 $...$ 内联数学并用 placeholder 替换
-- [ ] **PARSE-05**: 提取 \ref/\eqref 交叉引用并用 placeholder 替换
-- [ ] **PARSE-06**: 处理 enumerate 列表项中的 \item 后文本
+- [x] **PARSE-01**: 脚本能正确解析 LaTeX 文件，识别正文段落 vs 结构命令
+- [x] **PARSE-02**: 跳过 table/figure/equation/highlights/keywords/bibliography 环境
+- [x] **PARSE-03**: 提取 \citet/\citep/\cite 引用命令并用 placeholder 替换
+- [x] **PARSE-04**: 提取 $...$ 内联数学并用 placeholder 替换
+- [x] **PARSE-05**: 提取 \ref/\eqref 交叉引用并用 placeholder 替换
+- [x] **PARSE-06**: 处理 enumerate 列表项中的 \item 后文本
 
 ### API 集成
 
-- [ ] **API-01**: 使用 BunnyScholar Humanizer API (isUltra=true, language=en)
-- [ ] **API-02**: 按完整句子分块，每块 ≤500 字符，不截断句子或段落
-- [ ] **API-03**: 构建 personalTerms 白名单覆盖所有领域术语
-- [ ] **API-04**: placeholder 加入 personalTerms 确保 API 不篡改
-- [ ] **API-05**: 限频处理（请求间 2s 延迟），429 错误时等待重试
-- [ ] **API-06**: 402 余额不足时优雅停止并保存已处理内容
+- [x] **API-01**: 使用 BunnyScholar Humanizer API (isUltra=true, language=en)
+- [x] **API-02**: 按完整句子分块，每块 ≤500 字符，不截断句子或段落
+- [x] **API-03**: 构建 personalTerms 白名单覆盖所有领域术语
+- [x] **API-04**: placeholder 加入 personalTerms 确保 API 不篡改
+- [x] **API-05**: 限频处理（请求间 2s 延迟），429 错误时等待重试
+- [x] **API-06**: 402 余额不足时优雅停止并保存已处理内容
 
 ### 重建与输出
 
-- [ ] **OUT-01**: 处理后正确还原所有 LaTeX placeholder 为原始命令
-- [ ] **OUT-02**: 直接覆盖 main.tex（不生成新文件）
+- [x] **OUT-01**: 处理后正确还原所有 LaTeX placeholder 为原始命令
+- [x] **OUT-02**: 直接覆盖 main.tex（不生成新文件）
 - [ ] **OUT-03**: 输出文件能通过 latexmk 编译无错误
 
 ### 编译
@@ -59,20 +59,20 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| PARSE-01 | Phase 1 | Pending |
-| PARSE-02 | Phase 1 | Pending |
-| PARSE-03 | Phase 1 | Pending |
-| PARSE-04 | Phase 1 | Pending |
-| PARSE-05 | Phase 1 | Pending |
-| PARSE-06 | Phase 1 | Pending |
-| API-01 | Phase 1 | Pending |
-| API-02 | Phase 1 | Pending |
-| API-03 | Phase 1 | Pending |
-| API-04 | Phase 1 | Pending |
-| API-05 | Phase 1 | Pending |
-| API-06 | Phase 1 | Pending |
-| OUT-01 | Phase 1 | Pending |
-| OUT-02 | Phase 1 | Pending |
+| PARSE-01 | Phase 1 | Complete |
+| PARSE-02 | Phase 1 | Complete |
+| PARSE-03 | Phase 1 | Complete |
+| PARSE-04 | Phase 1 | Complete |
+| PARSE-05 | Phase 1 | Complete |
+| PARSE-06 | Phase 1 | Complete |
+| API-01 | Phase 1 | Complete |
+| API-02 | Phase 1 | Complete |
+| API-03 | Phase 1 | Complete |
+| API-04 | Phase 1 | Complete |
+| API-05 | Phase 1 | Complete |
+| API-06 | Phase 1 | Complete |
+| OUT-01 | Phase 1 | Complete |
+| OUT-02 | Phase 1 | Complete |
 | OUT-03 | Phase 2 | Pending |
 | BUILD-01 | Phase 2 | Pending |
 | BUILD-02 | Phase 2 | Pending |
