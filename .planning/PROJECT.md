@@ -20,10 +20,11 @@
 - [x] 处理范围：Abstract 到 Conclusion 全部正文 + enumerate 列表项 + 后记部分 *(Phase 1)*
 - [x] 跳过：表格、图表、公式环境、highlights、keywords、bibliography *(Phase 1)*
 - [x] 处理完成后直接覆盖 main.tex *(Phase 1)*
+- [x] 自动编译 PDF (latexmk) *(Phase 2)*
+- [x] PDF 输出与原论文格式一致 *(Phase 2)*
 
 ### Active
 
-- [ ] 自动编译 PDF (latexmk)
 - [ ] 创建全局可复用的 humanizer skill (/skill-creator)
 
 ### Out of Scope
@@ -76,4 +77,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-04-24 after Phase 1 completion*
+*Last updated: 2026-04-24 after Phase 2 completion*
