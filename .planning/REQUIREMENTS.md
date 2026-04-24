@@ -36,7 +36,7 @@
 
 ### Skill 创建
 
-- [ ] **SKILL-01**: 使用 /skill-creator 创建全局可复用的 humanizer skill
+- [x] **SKILL-01**: 使用 /skill-creator 创建全局可复用的 humanizer skill
 
 ## v2 Requirements
 
@@ -76,7 +76,7 @@
 | OUT-03 | Phase 2 | Pending |
 | BUILD-01 | Phase 2 | Pending |
 | BUILD-02 | Phase 2 | Pending |
-| SKILL-01 | Phase 3 | Pending |
+| SKILL-01 | Phase 3 | Complete |
 
 **Coverage:**
 - v1 requirements: 17 total
