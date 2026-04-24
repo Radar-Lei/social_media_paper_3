@@ -28,7 +28,10 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. 文本按完整句子分块且每块不超过 500 字符，personalTerms 白名单覆盖所有领域术语
   4. 脚本成功运行完成后 main.tex 已被覆盖为处理后的版本
   5. 遇到 429 限频时自动等待重试，遇到 402 余额不足时优雅停止并保存已处理内容
-**Plans**: TBD
+**Plans:** 1 plan
+
+Plans:
+- [ ] 01-01-PLAN.md — Build and run the complete humanizer script (parse, protect, chunk, API, restore, write-back)
 
 ### Phase 2: 编译 PDF 并验证
 **Goal**: 处理后的论文能无错误编译为格式正确的 PDF
@@ -55,6 +58,6 @@ Phases execute in numeric order: 1 → 2 → 3
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. 构建并运行 Humanizer 脚本 | 0/? | Not started | - |
+| 1. 构建并运行 Humanizer 脚本 | 0/1 | Not started | - |
 | 2. 编译 PDF 并验证 | 0/? | Not started | - |
 | 3. 创建可复用 Skill | 0/? | Not started | - |
