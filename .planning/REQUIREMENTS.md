@@ -27,12 +27,12 @@
 
 - [x] **OUT-01**: 处理后正确还原所有 LaTeX placeholder 为原始命令
 - [x] **OUT-02**: 直接覆盖 main.tex（不生成新文件）
-- [ ] **OUT-03**: 输出文件能通过 latexmk 编译无错误
+- [x] **OUT-03**: 输出文件能通过 latexmk 编译无错误
 
 ### 编译
 
-- [ ] **BUILD-01**: 处理完成后自动调用 latexmk 编译 PDF
-- [ ] **BUILD-02**: PDF 输出与原论文格式一致
+- [x] **BUILD-01**: 处理完成后自动调用 latexmk 编译 PDF
+- [x] **BUILD-02**: PDF 输出与原论文格式一致
 
 ### Skill 创建
 
@@ -73,9 +73,9 @@
 | API-06 | Phase 1 | Complete |
 | OUT-01 | Phase 1 | Complete |
 | OUT-02 | Phase 1 | Complete |
-| OUT-03 | Phase 2 | Pending |
-| BUILD-01 | Phase 2 | Pending |
-| BUILD-02 | Phase 2 | Pending |
+| OUT-03 | Phase 2 | Complete |
+| BUILD-01 | Phase 2 | Complete |
+| BUILD-02 | Phase 2 | Complete |
 | SKILL-01 | Phase 3 | Complete |
 
 **Coverage:**
