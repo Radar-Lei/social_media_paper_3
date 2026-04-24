@@ -43,7 +43,7 @@ Plans:
 **Plans:** 1 plan
 
 Plans:
-- [ ] 02-01-PLAN.md — Compile humanized main.tex with latexmk, fix errors, verify PDF format
+- [x] 02-01-PLAN.md — Compile humanized main.tex with latexmk, fix errors, verify PDF format
 
 ### Phase 3: 创建可复用 Skill
 **Goal**: humanizer 工作流被封装为全局可复用的 skill，可应用于其他论文
@@ -52,7 +52,10 @@ Plans:
 **Success Criteria** (what must be TRUE):
   1. 通过 /skill-creator 成功创建 skill 文件
   2. Skill 描述清晰地记录了输入参数（tex 文件路径、API key、术语列表）和处理流程
-**Plans**: TBD
+**Plans:** 1 plan
+
+Plans:
+- [ ] 03-01-PLAN.md — Create global reusable humanizer skill at ~/.claude/skills/humanizer/SKILL.md
 
 ## Progress
 
@@ -63,4 +66,4 @@ Phases execute in numeric order: 1 → 2 → 3
 |-------|----------------|--------|-----------|
 | 1. 构建并运行 Humanizer 脚本 | 1/1 | Complete | 2026-04-24 |
 | 2. 编译 PDF 并验证 | 0/1 | Not started | - |
-| 3. 创建可复用 Skill | 0/? | Not started | - |
+| 3. 创建可复用 Skill | 0/1 | Not started | - |
