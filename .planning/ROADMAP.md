@@ -40,7 +40,10 @@ Plans:
 **Success Criteria** (what must be TRUE):
   1. latexmk 编译处理后的 main.tex 无错误完成
   2. 生成的 PDF 与原论文格式一致（布局、引用编号、公式渲染均正确）
-**Plans**: TBD
+**Plans:** 1 plan
+
+Plans:
+- [ ] 02-01-PLAN.md — Compile humanized main.tex with latexmk, fix errors, verify PDF format
 
 ### Phase 3: 创建可复用 Skill
 **Goal**: humanizer 工作流被封装为全局可复用的 skill，可应用于其他论文
@@ -58,6 +61,6 @@ Phases execute in numeric order: 1 → 2 → 3
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. 构建并运行 Humanizer 脚本 | 0/1 | Not started | - |
-| 2. 编译 PDF 并验证 | 0/? | Not started | - |
+| 1. 构建并运行 Humanizer 脚本 | 1/1 | Complete | 2026-04-24 |
+| 2. 编译 PDF 并验证 | 0/1 | Not started | - |
 | 3. 创建可复用 Skill | 0/? | Not started | - |
