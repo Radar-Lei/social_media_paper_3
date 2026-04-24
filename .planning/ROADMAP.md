@@ -1,8 +1,14 @@
 # Roadmap: Paper 3 降AI处理
 
+## Milestones
+
+- ✅ **v1.0 Paper 3 降AI处理** — Phases 1-3 (shipped 2026-04-24)
+
 ## Overview
 
 将 LaTeX 论文正文通过 BunnyScholar Humanizer API 处理以降低 AI 检测分数，重新编译 PDF 确认完整性，最后将整个流程封装为全局可复用的 skill。三个阶段依次递进：先构建并运行核心处理脚本，再验证编译输出，最后提取复用模式。
+
+<details><summary>✅ v1.0 (Phases 1-3) — SHIPPED 2026-04-24</summary>
 
 ## Phases
 
@@ -12,9 +18,9 @@
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: 构建并运行 Humanizer 脚本** - 解析 LaTeX、调用 API 处理正文、还原并覆盖 main.tex
-- [ ] **Phase 2: 编译 PDF 并验证** - 编译处理后的 LaTeX 并确认输出正确
-- [ ] **Phase 3: 创建可复用 Skill** - 将 humanizer 工作流封装为全局 skill
+- [x] **Phase 1: 构建并运行 Humanizer 脚本** - 解析 LaTeX、调用 API 处理正文、还原并覆盖 main.tex
+- [x] **Phase 2: 编译 PDF 并验证** - 编译处理后的 LaTeX 并确认输出正确
+- [x] **Phase 3: 创建可复用 Skill** - 将 humanizer 工作流封装为全局 skill
 
 ## Phase Details
 
@@ -57,6 +63,8 @@ Plans:
 Plans:
 - [x] 03-01-PLAN.md — Create global reusable humanizer skill at ~/.claude/skills/humanizer/SKILL.md
 
+</details>
+
 ## Progress
 
 **Execution Order:**
@@ -65,5 +73,5 @@ Phases execute in numeric order: 1 → 2 → 3
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. 构建并运行 Humanizer 脚本 | 1/1 | Complete | 2026-04-24 |
-| 2. 编译 PDF 并验证 | 0/1 | Not started | - |
-| 3. 创建可复用 Skill | 0/1 | Not started | - |
+| 2. 编译 PDF 并验证 | 1/1 | Complete | 2026-04-24 |
+| 3. 创建可复用 Skill | 1/1 | Complete | 2026-04-24 |
