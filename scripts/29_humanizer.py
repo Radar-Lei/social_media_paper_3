@@ -31,7 +31,9 @@ MIN_CHUNK_CHARS = 20
 REQUEST_DELAY = 2  # seconds between API calls
 DRY_RUN = "--dry-run" in sys.argv
 
-PLACEHOLDER_PREFIX = "XPHX"
+PLACEHOLDER_PREFIX = "XPHX"  # for detection in output
+# Bracket-style placeholders that the API reliably preserves
+# Format: [C001] for citations, [M001] for math, [R001] for refs, [L001] for labels, [X001] for misc
 
 # Environments to skip entirely (preserve verbatim)
 SKIP_ENVS = {
@@ -237,15 +239,19 @@ def parse_body(lines: list[str], body_start: int, body_end: int) -> list[dict]:
 
 def protect_latex(text: str) -> tuple[str, dict]:
     """
-    Replace LaTeX commands with XPHX_ placeholders.
+    Replace LaTeX commands with number-only bracket placeholders that the API
+    preserves without modification (no case changes).
     Returns (protected_text, mapping_dict).
+
+    Number ranges: citations=100+, math=200+, refs=300+, labels=400+, cmd=500+
+    Format: [101], [202], [301], etc.
     """
     mapping = {}
-    counter = {"cite": 0, "math": 0, "ref": 0, "label": 0, "cmd": 0}
+    counter = {"cite": 100, "math": 200, "ref": 300, "label": 400, "cmd": 500}
 
     def make_placeholder(category: str) -> str:
         counter[category] += 1
-        token = f"{PLACEHOLDER_PREFIX}_{category.upper()}_{counter[category]:03d}"
+        token = f"[{counter[category]}]"
         return token
 
     # 1. Citations: \citet{...}, \citep{...}, \cite{...}
@@ -282,19 +288,14 @@ def protect_latex(text: str) -> tuple[str, dict]:
     text = re.sub(r"\\label\{[^}]+\}", replace_label, text)
 
     # 5. Other LaTeX commands that might confuse the API
-    # \citet and \citep already handled; handle remaining backslash commands
-    # that are NOT \textit, \textbf, \textdegree (which we leave for API)
-    # and NOT ~, \,, --, --- (leave as-is)
-    # Handle \item -- strip it, we'll re-add later
-    # Handle \par, \sloppy, \tolerance, \emergencystretch
     def replace_cmd(m):
         token = make_placeholder("cmd")
         mapping[token] = m.group(0)
         return token
 
-    # Protect tolerance/sloppy/emergencystretch blocks
-    text = re.sub(r"\{\\tolerance=\d+\\emergencystretch=[^}]+", replace_cmd, text)
-    text = re.sub(r"\{\\sloppy\s", replace_cmd, text)
+    # Protect tolerance/sloppy/emergencystretch prefix (just the command, not content)
+    text = re.sub(r"\{\\tolerance=\d+\\emergencystretch=\d+em\s*", replace_cmd, text)
+    text = re.sub(r"\{\\sloppy\s+", replace_cmd, text)
     # Protect \par}
     text = re.sub(r"\\par\}", replace_cmd, text)
 
@@ -302,7 +303,20 @@ def protect_latex(text: str) -> tuple[str, dict]:
 
 
 def restore_placeholders(text: str, mapping: dict) -> str:
-    """Restore all XPHX_ placeholders to their original LaTeX commands."""
+    """Restore all number-only bracket placeholders to their original LaTeX commands.
+
+    Restores in multiple passes: CMD placeholders [5xx] first (they may
+    contain other placeholders inside their stored values), then all others.
+    Repeats until no more placeholders are found.
+    """
+    # First pass: restore CMD [5xx] placeholders which may embed others
+    for token, original in mapping.items():
+        if token.startswith("[5"):
+            text = text.replace(token, original)
+    # Second pass: restore all remaining placeholders
+    for token, original in mapping.items():
+        text = text.replace(token, original)
+    # Safety: third pass in case of deeper nesting
     for token, original in mapping.items():
         text = text.replace(token, original)
     return text
@@ -380,8 +394,9 @@ def chunk_by_sentences(text: str, max_chars: int = MAX_CHUNK_CHARS) -> list[str]
     Never breaks mid-sentence. Long sentences are split at clause boundaries.
     """
     # Split on sentence boundaries: period/question/exclamation followed by space+uppercase
+    # or space+bracket placeholder (e.g., ". [C001]")
     # Also split on newlines (paragraph boundaries)
-    sentences = re.split(r"(?<=[.!?])\s+(?=[A-Z])", text)
+    sentences = re.split(r"(?<=[.!?])\s+(?=[A-Z\[])", text)
 
     # Further split on newlines within sentences
     expanded = []
@@ -438,18 +453,24 @@ def call_humanizer_api(text: str, personal_terms: list[str]) -> str | None:
 
     payload = {
         "text": text,
-        "apiKey": API_KEY,
         "isUltra": True,
         "language": "en",
         "personalTerms": personal_terms,
     }
+    headers = {
+        "Content-Type": "application/json",
+        "X-API-Key": API_KEY,
+    }
 
     for attempt in range(5):
         try:
-            resp = requests.post(API_URL, json=payload, timeout=60)
+            resp = requests.post(API_URL, json=payload, headers=headers, timeout=60)
             if resp.status_code == 200:
                 data = resp.json()
-                if data.get("code") == 200:
+                # Response format: {"data": {"text": "..."}, "usage": {...}}
+                if "data" in data and "text" in data["data"]:
+                    return data["data"]["text"]
+                elif "data" in data:
                     return data["data"]
                 else:
                     print(f"  API error: {data}")
@@ -621,8 +642,8 @@ def main():
         print(f"\nProcessed {processed_count}/{len(prose_segments)} segments")
         rebuilt = rebuild_tex(lines, segments, body_start, body_end)
 
-        # Verify no leftover placeholders
-        leftover = re.findall(r"XPHX_\w+_\d+", rebuilt)
+        # Verify no leftover placeholders (number-only [101], [201], etc.)
+        leftover = re.findall(r"\[\d{3}\]", rebuilt)
         if leftover:
             print(f"WARNING: {len(leftover)} unrestored placeholders found!")
             for token in leftover[:10]:
