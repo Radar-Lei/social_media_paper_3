@@ -12,18 +12,17 @@
 
 ### Validated
 
-(None yet — ship to validate)
+- [x] 编写 Node.js 脚本解析 LaTeX 文件，提取正文文本 *(Phase 1)*
+- [x] 通过 BunnyScholar Humanizer API (isUltra=true) 处理所有正文 *(Phase 1)*
+- [x] 构建 personalTerms 术语白名单保护领域专业术语 *(Phase 1)*
+- [x] 保留所有 LaTeX 内联命令（citations, math, refs）使用 placeholder 机制 *(Phase 1)*
+- [x] 按完整句子/段落分块，每块 ≤500 字符，不截断 *(Phase 1)*
+- [x] 处理范围：Abstract 到 Conclusion 全部正文 + enumerate 列表项 + 后记部分 *(Phase 1)*
+- [x] 跳过：表格、图表、公式环境、highlights、keywords、bibliography *(Phase 1)*
+- [x] 处理完成后直接覆盖 main.tex *(Phase 1)*
 
 ### Active
 
-- [ ] 编写 Node.js 脚本解析 LaTeX 文件，提取正文文本
-- [ ] 通过 BunnyScholar Humanizer API (isUltra=true) 处理所有正文
-- [ ] 构建 personalTerms 术语白名单保护领域专业术语
-- [ ] 保留所有 LaTeX 内联命令（citations, math, refs）使用 placeholder 机制
-- [ ] 按完整句子/段落分块，每块 ≤500 字符，不截断
-- [ ] 处理范围：Abstract 到 Conclusion 全部正文 + enumerate 列表项 + 后记部分
-- [ ] 跳过：表格、图表、公式环境、highlights、keywords、bibliography
-- [ ] 处理完成后直接覆盖 main.tex
 - [ ] 自动编译 PDF (latexmk)
 - [ ] 创建全局可复用的 humanizer skill (/skill-creator)
 
@@ -54,9 +53,9 @@
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| 使用 Humanizer 而非 Academic Rewrite | 用户指定，且 Humanizer 专门针对 AI 检测 | — Pending |
-| isUltra=true | 用户要求使用强力模式 | — Pending |
-| 直接覆盖 main.tex | 用户偏好，减少手动步骤 | — Pending |
+| 使用 Humanizer 而非 Academic Rewrite | 用户指定，且 Humanizer 专门针对 AI 检测 | ✅ Confirmed (Phase 1) |
+| isUltra=true | 用户要求使用强力模式 | ✅ Confirmed (Phase 1) |
+| 直接覆盖 main.tex | 用户偏好，减少手动步骤 | ✅ Done (Phase 1) |
 | 处理后创建全局 skill | 用户希望复用此工作流 | — Pending |
 
 ## Evolution
@@ -77,4 +76,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-04-24 after initialization*
+*Last updated: 2026-04-24 after Phase 1 completion*
