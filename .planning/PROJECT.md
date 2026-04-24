@@ -22,10 +22,11 @@
 - [x] 处理完成后直接覆盖 main.tex *(Phase 1)*
 - [x] 自动编译 PDF (latexmk) *(Phase 2)*
 - [x] PDF 输出与原论文格式一致 *(Phase 2)*
+- [x] 创建全局可复用的 humanizer skill (/skill-creator) *(Phase 3)*
 
 ### Active
 
-- [ ] 创建全局可复用的 humanizer skill (/skill-creator)
+*(No active requirements — all requirements validated)*
 
 ### Out of Scope
 
@@ -57,7 +58,7 @@
 | 使用 Humanizer 而非 Academic Rewrite | 用户指定，且 Humanizer 专门针对 AI 检测 | ✅ Confirmed (Phase 1) |
 | isUltra=true | 用户要求使用强力模式 | ✅ Confirmed (Phase 1) |
 | 直接覆盖 main.tex | 用户偏好，减少手动步骤 | ✅ Done (Phase 1) |
-| 处理后创建全局 skill | 用户希望复用此工作流 | — Pending |
+| 处理后创建全局 skill | 用户希望复用此工作流 | ✅ Done (Phase 3) |
 
 ## Evolution
 
@@ -77,4 +78,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-04-24 after Phase 2 completion*
+*Last updated: 2026-04-24 after Phase 3 completion (milestone complete)*
