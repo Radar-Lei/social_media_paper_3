@@ -1,0 +1,246 @@
+{
+  "description": "Reddit results with year-clustered SE (fixing GPT reviewer CRITICAL issue)",
+  "issue": "Scripts 13/14 used HC1 SE but paper claims year-clustered SE",
+  "fix": "All Reddit specifications re-run with cov_type='cluster' on dst_year",
+  "bootstrap_method": "Webb (2023) six-point wild cluster bootstrap, 999 replications",
+  "results": {
+    "spring_14sub_agg": {
+      "coef": 2.99523809523804,
+      "se": 2.371367381078559,
+      "pval": 0.20655870580274371,
+      "n": 280,
+      "n_clusters": 14,
+      "wild_bootstrap": {
+        "observed_coef": 2.99523809523804,
+        "n_boot": 999,
+        "n_clusters": 14,
+        "webb_pval_abs": 0.5355355355355356,
+        "webb_pval_symmetric": 0.9289289289289289
+      }
+    },
+    "spring_3city": {
+      "coef": 0.3349206349206448,
+      "se": 0.442639800235806,
+      "pval": 0.44926332757773235,
+      "n": 840,
+      "n_clusters": 14,
+      "wild_bootstrap": {
+        "observed_coef": 0.3349206349206448,
+        "n_boot": 999,
+        "n_clusters": 14,
+        "webb_pval_abs": 0.5825825825825826,
+        "webb_pval_symmetric": 0.8348348348348349
+      }
+    },
+    "fall_14sub_agg": {
+      "coef": -4.328571428571479,
+      "se": 1.500259134624345,
+      "pval": 0.003911453845866851,
+      "n": 280,
+      "n_clusters": 14,
+      "wild_bootstrap": {
+        "observed_coef": -4.328571428571479,
+        "n_boot": 999,
+        "n_clusters": 14,
+        "webb_pval_abs": 0.5205205205205206,
+        "webb_pval_symmetric": 0.958958958958959
+      }
+    },
+    "asymmetry_test": {
+      "post": {
+        "coef": -4.328571428571422,
+        "se": 1.4777329361573814,
+        "pval": 0.003398385593194547
+      },
+      "spring": {
+        "coef": -1.8666666666666316,
+        "se": 4.125485083665404,
+        "pval": 0.6509289567095803
+      },
+      "spring_post": {
+        "coef": 7.323809523809405,
+        "se": 2.925137909532565,
+        "pval": 0.012288536643094103,
+        "wild_bootstrap": {
+          "observed_coef": 7.323809523809405,
+          "n_boot": 999,
+          "n_clusters": 14,
+          "webb_pval_abs": 0.5385385385385385,
+          "webb_pval_symmetric": 0.922922922922923
+        }
+      },
+      "n": 560,
+      "n_clusters": 14
+    },
+    "sensitivity_table": {
+      "A_agg_ols": {
+        "coef": 2.99523809523804,
+        "se": 2.371367381078559,
+        "pval": 0.20655870580274371,
+        "n": 280,
+        "desc": "Aggregated OLS, year+DOW FE",
+        "wild_bootstrap": {
+          "observed_coef": 2.99523809523804,
+          "n_boot": 999,
+          "n_clusters": 14,
+          "webb_pval_abs": 0.5355355355355356,
+          "webb_pval_symmetric": 0.9289289289289289
+        }
+      },
+      "B_sub_panel": {
+        "coef": 0.21394557823122845,
+        "se": 0.16817579936422777,
+        "pval": 0.20331827617682807,
+        "n": 3920,
+        "desc": "Subreddit panel, sub*year+DOW FE",
+        "wild_bootstrap": {
+          "observed_coef": 0.21394557823122845,
+          "n_boot": 999,
+          "n_clusters": 14,
+          "webb_pval_abs": 0.5355355355355356,
+          "webb_pval_symmetric": 0.9289289289289289
+        }
+      },
+      "C_3city": {
+        "coef": 0.3349206349206448,
+        "se": 0.442639800235806,
+        "pval": 0.44926332757773235,
+        "n": 840,
+        "desc": "3-city matched panel",
+        "wild_bootstrap": {
+          "observed_coef": 0.3349206349206448,
+          "n_boot": 999,
+          "n_clusters": 14,
+          "webb_pval_abs": 0.5825825825825826,
+          "webb_pval_symmetric": 0.8348348348348349
+        }
+      }
+    },
+    "negctrl_spring_commute": {
+      "coef": 2.99523809523804,
+      "se": 2.371367381078559,
+      "pval": 0.20655870580274371,
+      "pct": 5.130401092962936,
+      "mean": 58.38214285714286
+    },
+    "negctrl_spring_non_commute": {
+      "coef": 13.333333333332753,
+      "se": 11.13797113831105,
+      "pval": 0.2312651977006237,
+      "pct": 2.1487057884598215,
+      "mean": 620.5285714285715
+    },
+    "negctrl_spring_total": {
+      "coef": 16.32857142857077,
+      "se": 11.284909768593522,
+      "pval": 0.1479141237803296,
+      "pct": 2.405113232857158,
+      "mean": 678.9107142857143
+    },
+    "negctrl_spring_safety": {
+      "coef": 0.9238095238095017,
+      "se": 1.2242291515824617,
+      "pval": 0.4504859811042693,
+      "pct": 4.143970949481904,
+      "mean": 22.292857142857144
+    },
+    "negctrl_fall_commute": {
+      "coef": -4.328571428571479,
+      "se": 1.500259134624345,
+      "pval": 0.003911453845866851,
+      "pct": -7.409671700189607,
+      "mean": 58.417857142857144
+    },
+    "negctrl_fall_non_commute": {
+      "coef": 29.347619047618622,
+      "se": 14.787261599552478,
+      "pval": 0.04718282061975482,
+      "pct": 4.644424222899137,
+      "mean": 631.8892857142857
+    },
+    "negctrl_fall_total": {
+      "coef": 25.019047619047136,
+      "se": 14.717922099046003,
+      "pval": 0.08914907425784957,
+      "pct": 3.624335613201783,
+      "mean": 690.3071428571428
+    },
+    "negctrl_fall_safety": {
+      "coef": -1.2000000000000237,
+      "se": 0.6418128297840695,
+      "pval": 0.061524937025581004,
+      "pct": -5.7416267942584875,
+      "mean": 20.9
+    }
+  },
+  "hc1_vs_year_clustered_comparison": {
+    "spring_14sub_agg": {
+      "hc1_coef": 2.99523809523804,
+      "hc1_pval": 0.05399653109477213,
+      "yc_coef": 2.99523809523804,
+      "yc_pval": 0.20655870580274371
+    },
+    "spring_3city": {
+      "hc1_coef": 0.3349206349206448,
+      "hc1_pval": 0.24838431620556056,
+      "yc_coef": 0.3349206349206448,
+      "yc_pval": 0.44926332757773235
+    },
+    "fall_14sub_agg": {
+      "hc1_coef": -4.328571428571479,
+      "hc1_pval": 0.001857319166747142,
+      "yc_coef": -4.328571428571479,
+      "yc_pval": 0.003911453845866851
+    },
+    "asymmetry_spring_post": {
+      "hc1_coef": 7.323809523809405,
+      "hc1_pval": 0.004059275900374342,
+      "yc_coef": 7.323809523809405,
+      "yc_pval": 0.012288536643094103
+    },
+    "sensitivity_A": {
+      "hc1_pval": 0.05399653109477213,
+      "yc_pval": 0.20655870580274371
+    },
+    "sensitivity_B": {
+      "hc1_pval": 0.03212275981221728,
+      "yc_pval": 0.20331827617682807
+    },
+    "sensitivity_C": {
+      "hc1_pval": 0.24838431620556056,
+      "yc_pval": 0.44926332757773235
+    },
+    "negctrl_spring_commute": {
+      "hc1_pval": 0.05399653109477213,
+      "yc_pval": 0.20655870580274371
+    },
+    "negctrl_spring_non_commute": {
+      "hc1_pval": 0.21596211718131997,
+      "yc_pval": 0.2312651977006237
+    },
+    "negctrl_spring_total": {
+      "hc1_pval": 0.1416494091593264,
+      "yc_pval": 0.1479141237803296
+    },
+    "negctrl_spring_safety": {
+      "hc1_pval": 0.38800139262577293,
+      "yc_pval": 0.4504859811042693
+    },
+    "negctrl_fall_commute": {
+      "hc1_pval": 0.001857319166747142,
+      "yc_pval": 0.003911453845866851
+    },
+    "negctrl_fall_non_commute": {
+      "hc1_pval": 0.006873836347556973,
+      "yc_pval": 0.04718282061975482
+    },
+    "negctrl_fall_total": {
+      "hc1_pval": 0.0266329268647503,
+      "yc_pval": 0.08914907425784957
+    },
+    "negctrl_fall_safety": {
+      "hc1_pval": 0.12283253032621391,
+      "yc_pval": 0.061524937025581004
+    }
+  }
+}

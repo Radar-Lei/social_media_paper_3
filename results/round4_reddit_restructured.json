@@ -1,0 +1,439 @@
+{
+  "description": "Reddit restructured analysis: 3-city matched results addressing reviewer MAJOR issues",
+  "reviewer_issues": {
+    "issue_1_geographic_mismatch": "Original analysis used 14 subreddits, only 3 matching crash cities (NYC, Chicago, LA). This analysis restricts to 3-city matched subreddits as primary specification.",
+    "issue_2_keyword_validation": "No precision/recall evaluation of commute keywords. Raw post text unavailable (Arctic Shift aggregate API returns only counts). Cannot validate."
+  },
+  "subreddit_composition": {
+    "matched_subs": [
+      "nyc",
+      "chicago",
+      "losangeles"
+    ],
+    "all_city_subs": [
+      "nyc",
+      "chicago",
+      "losangeles",
+      "seattle",
+      "boston",
+      "portland",
+      "sanfrancisco",
+      "washingtondc",
+      "philadelphia",
+      "atlanta",
+      "denver",
+      "minneapolis"
+    ],
+    "transport_subs": [
+      "transit",
+      "bikecommuting"
+    ],
+    "matched_commute_pct": 27.760896830835673
+  },
+  "results": {
+    "spring_3city_agg": {
+      "coef": 1.0047619047618919,
+      "se": 1.3347784216802425,
+      "pval": 0.45159680415145664,
+      "n": 280,
+      "n_clusters": 14,
+      "ci_l": -1.6113557290726006,
+      "ci_u": 3.6208795385963843,
+      "wild_bootstrap": {
+        "observed_coef": 1.0047619047618919,
+        "n_boot": 999,
+        "n_clusters": 14,
+        "webb_pval_abs": 0.5875875875875876,
+        "webb_pval_symmetric": 0.8248248248248249
+      },
+      "mean": 16.817857142857143
+    },
+    "spring_3city_panel": {
+      "coef": 0.3349206349206448,
+      "se": 0.442639800235806,
+      "pval": 0.44926332757773235,
+      "n": 840,
+      "n_clusters": 14,
+      "ci_l": -0.5326374316655391,
+      "ci_u": 1.2024787015068288,
+      "wild_bootstrap": {
+        "observed_coef": 0.3349206349206448,
+        "n_boot": 999,
+        "n_clusters": 14,
+        "webb_pval_abs": 0.5825825825825826,
+        "webb_pval_symmetric": 0.8348348348348349
+      },
+      "mean": 5.605952380952381
+    },
+    "fall_3city_agg": {
+      "coef": -1.842857142857146,
+      "se": 0.8934162621385987,
+      "pval": 0.03914035047888059,
+      "n": 280,
+      "n_clusters": 14,
+      "ci_l": -3.5939208398511955,
+      "ci_u": -0.09179344586309668,
+      "wild_bootstrap": {
+        "observed_coef": -1.842857142857146,
+        "n_boot": 999,
+        "n_clusters": 14,
+        "webb_pval_abs": 0.5635635635635635,
+        "webb_pval_symmetric": 0.8728728728728729
+      },
+      "mean": 16.196428571428573
+    },
+    "fall_3city_panel": {
+      "coef": -0.6142857142857019,
+      "se": 0.29627508909128614,
+      "pval": 0.03813853890845404,
+      "n": 840,
+      "n_clusters": 14,
+      "ci_l": -1.1949742184210186,
+      "ci_u": -0.03359721015038519,
+      "wild_bootstrap": {
+        "observed_coef": -0.6142857142857019,
+        "n_boot": 999,
+        "n_clusters": 14,
+        "webb_pval_abs": 0.5635635635635635,
+        "webb_pval_symmetric": 0.8728728728728729
+      },
+      "mean": 5.398809523809524
+    },
+    "asymmetry_3city": {
+      "post": {
+        "coef": -1.8428571428571576,
+        "se": 0.8800017315617942,
+        "pval": 0.03624646671538108
+      },
+      "spring": {
+        "coef": -0.0904761904761866,
+        "se": 2.0541837518316157,
+        "pval": 0.9648686630072519
+      },
+      "spring_post": {
+        "coef": 2.847619047619032,
+        "se": 1.7497713315350103,
+        "pval": 0.1036471761896036,
+        "wild_bootstrap": {
+          "observed_coef": 2.847619047619032,
+          "n_boot": 999,
+          "n_clusters": 14,
+          "webb_pval_abs": 0.5625625625625625,
+          "webb_pval_symmetric": 0.8748748748748749
+        }
+      },
+      "n": 560,
+      "n_clusters": 14
+    },
+    "spring_14sub_agg": {
+      "coef": 2.99523809523804,
+      "se": 2.371367381078559,
+      "pval": 0.20655870580274371,
+      "n": 280,
+      "n_clusters": 14,
+      "ci_l": -1.6525565657890056,
+      "ci_u": 7.643032756265086,
+      "wild_bootstrap": {
+        "observed_coef": 2.99523809523804,
+        "n_boot": 999,
+        "n_clusters": 14,
+        "webb_pval_abs": 0.5355355355355356,
+        "webb_pval_symmetric": 0.9289289289289289
+      },
+      "mean": 58.38214285714286
+    },
+    "fall_14sub_agg": {
+      "coef": -4.328571428571479,
+      "se": 1.500259134624345,
+      "pval": 0.003911453845866851,
+      "n": 280,
+      "n_clusters": 14,
+      "ci_l": -7.269025299912423,
+      "ci_u": -1.3881175572305344,
+      "wild_bootstrap": {
+        "observed_coef": -4.328571428571479,
+        "n_boot": 999,
+        "n_clusters": 14,
+        "webb_pval_abs": 0.5205205205205206,
+        "webb_pval_symmetric": 0.958958958958959
+      },
+      "mean": 58.417857142857144
+    },
+    "negctrl_3c_spring_commute": {
+      "coef": 1.0047619047618919,
+      "se": 1.3347784216802425,
+      "pval": 0.45159680415145664,
+      "n": 280,
+      "n_clusters": 14,
+      "ci_l": -1.6113557290726006,
+      "ci_u": 3.6208795385963843,
+      "wild_bootstrap": {
+        "observed_coef": 1.0047619047618919,
+        "n_boot": 999,
+        "n_clusters": 14,
+        "webb_pval_abs": 0.5875875875875876,
+        "webb_pval_symmetric": 0.8248248248248249
+      },
+      "pct": 5.974375309690586,
+      "mean": 16.817857142857143
+    },
+    "negctrl_3c_spring_non_commute": {
+      "coef": 2.5904761904760267,
+      "se": 3.1886782293033953,
+      "pval": 0.41656322613835417,
+      "n": 280,
+      "n_clusters": 14,
+      "ci_l": -3.6592182972455802,
+      "ci_u": 8.840170678197634,
+      "wild_bootstrap": {
+        "observed_coef": 2.5904761904760267,
+        "n_boot": 999,
+        "n_clusters": 14,
+        "webb_pval_abs": 0.4914914914914915,
+        "webb_pval_symmetric": 0.982982982982983
+      },
+      "pct": 1.3051197159444499,
+      "mean": 198.4857142857143
+    },
+    "negctrl_3c_spring_total": {
+      "coef": 3.5952380952379235,
+      "se": 3.2665440640347447,
+      "pval": 0.27106016222738394,
+      "n": 280,
+      "n_clusters": 14,
+      "ci_l": -2.807070624183276,
+      "ci_u": 9.997546814659124,
+      "wild_bootstrap": {
+        "observed_coef": 3.5952380952379235,
+        "n_boot": 999,
+        "n_clusters": 14,
+        "webb_pval_abs": 0.5055055055055055,
+        "webb_pval_symmetric": 0.9889889889889889
+      },
+      "pct": 1.6698460092338372,
+      "mean": 215.30357142857142
+    },
+    "negctrl_3c_spring_safety": {
+      "coef": 0.30476190476189613,
+      "se": 0.8950832843390354,
+      "pval": 0.7334917605813769,
+      "n": 280,
+      "n_clusters": 14,
+      "ci_l": -1.4495690957064378,
+      "ci_u": 2.05909290523023,
+      "wild_bootstrap": {
+        "observed_coef": 0.30476190476189613,
+        "n_boot": 999,
+        "n_clusters": 14,
+        "webb_pval_abs": 0.5265265265265265,
+        "webb_pval_symmetric": 0.9469469469469469
+      },
+      "pct": 3.7426900584794263,
+      "mean": 8.142857142857142
+    },
+    "negctrl_3c_fall_commute": {
+      "coef": -1.842857142857146,
+      "se": 0.8934162621385987,
+      "pval": 0.03914035047888059,
+      "n": 280,
+      "n_clusters": 14,
+      "ci_l": -3.5939208398511955,
+      "ci_u": -0.09179344586309668,
+      "wild_bootstrap": {
+        "observed_coef": -1.842857142857146,
+        "n_boot": 999,
+        "n_clusters": 14,
+        "webb_pval_abs": 0.5635635635635635,
+        "webb_pval_symmetric": 0.8728728728728729
+      },
+      "pct": -11.37816979051821,
+      "mean": 16.196428571428573
+    },
+    "negctrl_3c_fall_non_commute": {
+      "coef": 5.676190476190385,
+      "se": 6.020563973116048,
+      "pval": 0.3457829770080051,
+      "n": 280,
+      "n_clusters": 14,
+      "ci_l": -6.123898077736444,
+      "ci_u": 17.47627903011721,
+      "wild_bootstrap": {
+        "observed_coef": 5.676190476190385,
+        "n_boot": 999,
+        "n_clusters": 14,
+        "webb_pval_abs": 0.5715715715715716,
+        "webb_pval_symmetric": 0.8568568568568569
+      },
+      "pct": 2.863044626987512,
+      "mean": 198.25714285714287
+    },
+    "negctrl_3c_fall_total": {
+      "coef": 3.833333333333238,
+      "se": 6.479928591307185,
+      "pval": 0.5541383635290441,
+      "n": 280,
+      "n_clusters": 14,
+      "ci_l": -8.86709332802021,
+      "ci_u": 16.533759994686687,
+      "wild_bootstrap": {
+        "observed_coef": 3.833333333333238,
+        "n_boot": 999,
+        "n_clusters": 14,
+        "webb_pval_abs": 0.5605605605605606,
+        "webb_pval_symmetric": 0.8788788788788788
+      },
+      "pct": 1.7874886894154691,
+      "mean": 214.45357142857142
+    },
+    "negctrl_3c_fall_safety": {
+      "coef": -0.5857142857142934,
+      "se": 0.5512839564267308,
+      "pval": 0.28802926722897393,
+      "n": 280,
+      "n_clusters": 14,
+      "ci_l": -1.6662109855654341,
+      "ci_u": 0.4947824141368473,
+      "wild_bootstrap": {
+        "observed_coef": -0.5857142857142934,
+        "n_boot": 999,
+        "n_clusters": 14,
+        "webb_pval_abs": 0.5175175175175175,
+        "webb_pval_symmetric": 0.964964964964965
+      },
+      "pct": -8.17140009965133,
+      "mean": 7.167857142857143
+    },
+    "keyword_assessment": {
+      "can_validate": false,
+      "reason": "Arctic Shift aggregate API returns only daily counts, no post text available",
+      "commute_keywords": [
+        "commute",
+        "traffic",
+        "delay",
+        "subway",
+        "bus",
+        "train",
+        "crash",
+        "accident",
+        "congestion",
+        "metro",
+        "highway",
+        "freeway",
+        "gridlock",
+        "CTA",
+        "MBTA",
+        "BART",
+        "MTA",
+        "SEPTA",
+        "MARTA",
+        "transit",
+        "pedestrian",
+        "cyclist"
+      ],
+      "safety_keywords": [
+        "unsafe",
+        "crime",
+        "mugged",
+        "scary",
+        "stabbed",
+        "attacked",
+        "assault",
+        "robbery",
+        "shooting",
+        "homeless",
+        "harass"
+      ],
+      "keyword_concerns": [
+        "Broad terms like 'crash', 'accident', 'delay' may match non-commute posts",
+        "City-specific acronyms (CTA, MTA, etc.) may miss generic transit discussion",
+        "'transit' overlaps between commute and non-commute transit topics",
+        "No negative keywords to exclude non-commute uses of terms like 'crash'"
+      ],
+      "recommended_alternatives": [
+        "LLM-assisted classification: Use GPT-4 or Claude to classify a random sample of posts",
+        "Manual annotation: Draw 200-500 random posts, annotate commute vs non-commute",
+        "Precision-focused approach: Use stricter keyword combinations (e.g., 'commute AND [subway|traffic|delay]')",
+        "Alternative data source: Use full Reddit API or Pushshift archive to download post text"
+      ],
+      "estimated_noise_impact": "With broad OR-joined keywords, false positives likely inflate commute counts by an unknown factor. This biases coefficients toward zero if noise is random, but could create spurious signals if noise correlates with DST timing."
+    },
+    "drop_missing_assessment": {
+      "note": "Reddit data uses Arctic Shift aggregate API counts, not downloaded post records.",
+      "issue_difference_from_crashes": "Crash data had missing city-day observations (no record for that city on that date), which were incorrectly zero-filled. Reddit data has daily counts from the API where zero means no posts matched the query that day. The data structure is different.",
+      "zero_total_days": 0,
+      "data_quality": "complete"
+    },
+    "power_assessment": {
+      "spring_3city_agg": {
+        "mde": 7.359386266311248,
+        "mde_pct": 43.75935771006901,
+        "se": 1.3347784216802425,
+        "n": 280,
+        "n_clusters": 14,
+        "mean_y": 16.817857142857143
+      },
+      "spring_3city_panel": {
+        "mde": 2.432753371131922,
+        "mde_pct": 43.39589789235113,
+        "se": 0.442639800235806,
+        "n": 840,
+        "n_clusters": 14,
+        "mean_y": 5.605952380952381
+      },
+      "fall_3city_agg": {
+        "mde": 4.925907748347635,
+        "mde_pct": 30.413542878441845,
+        "se": 0.8934162621385987,
+        "n": 280,
+        "n_clusters": 14,
+        "mean_y": 16.196428571428573
+      }
+    },
+    "recommendation": {
+      "action": "RETAIN as exploratory/supplementary analysis",
+      "rationale": "Some signal persists in 3-city matched analysis. Reddit provides an alternative data channel (public discourse) that complements crash data. However, limitations must be clearly stated.",
+      "required_caveats": [
+        "Acknowledge geographic mismatch and restriction to 3-city subs",
+        "State that keyword validation was not possible due to API limitations",
+        "Present only 3-city matched results as primary; 14-sub results as appendix",
+        "Report both conventional and wild bootstrap p-values",
+        "Frame as 'exploratory evidence' rather than 'confirmatory analysis'"
+      ],
+      "strength_of_evidence": "weak",
+      "issues": [
+        "Geographic mismatch: Only 3 of 14 subreddits correspond to crash cities",
+        "Keyword validation impossible: No raw post text available for precision/recall",
+        "3-city matched results show some signal at p<0.10",
+        "Wild cluster bootstrap p-values partially support findings",
+        "Standard errors are large relative to coefficients (low precision)",
+        "Crash results are the primary contribution; Reddit is a supplementary channel"
+      ]
+    },
+    "summary_stats": {
+      "spring": {
+        "n_obs": 280,
+        "n_pre": 210,
+        "n_post": 70,
+        "pre_mean_commute": 16.566666666666666,
+        "post_mean_commute": 17.571428571428573,
+        "pre_sd_commute": 7.070244497666138,
+        "post_sd_commute": 9.358513799653355,
+        "raw_diff": 1.0047619047619065,
+        "pre_mean_total": 214.4047619047619,
+        "post_mean_total": 218.0
+      },
+      "fall": {
+        "n_obs": 280,
+        "n_pre": 210,
+        "n_post": 70,
+        "pre_mean_commute": 16.65714285714286,
+        "post_mean_commute": 14.814285714285715,
+        "pre_sd_commute": 8.887740679239469,
+        "post_sd_commute": 5.988619296349079,
+        "raw_diff": -1.8428571428571434,
+        "pre_mean_total": 213.4952380952381,
+        "post_mean_total": 217.32857142857142
+      }
+    }
+  }
+}

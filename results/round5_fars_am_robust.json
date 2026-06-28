@@ -1,0 +1,844 @@
+{
+  "description": "AM-specific robustness tests for FARS DST analysis",
+  "am_event_study_spring": [
+    {
+      "delta": -14,
+      "coef": -0.0297,
+      "se": 0.0296,
+      "p": 0.3156,
+      "ci_low": -0.0877,
+      "ci_high": 0.0283
+    },
+    {
+      "delta": -13,
+      "coef": -0.0584,
+      "se": 0.0411,
+      "p": 0.1549,
+      "ci_low": -0.139,
+      "ci_high": 0.0221
+    },
+    {
+      "delta": -12,
+      "coef": -0.0478,
+      "se": 0.0469,
+      "p": 0.3083,
+      "ci_low": -0.1397,
+      "ci_high": 0.0441
+    },
+    {
+      "delta": -11,
+      "coef": -0.0227,
+      "se": 0.0382,
+      "p": 0.5523,
+      "ci_low": -0.0977,
+      "ci_high": 0.0522
+    },
+    {
+      "delta": -10,
+      "coef": -0.0179,
+      "se": 0.047,
+      "p": 0.7039,
+      "ci_low": -0.1099,
+      "ci_high": 0.0742
+    },
+    {
+      "delta": -9,
+      "coef": -0.023,
+      "se": 0.036,
+      "p": 0.5231,
+      "ci_low": -0.0934,
+      "ci_high": 0.0475
+    },
+    {
+      "delta": -8,
+      "coef": -0.0019,
+      "se": 0.0244,
+      "p": 0.9395,
+      "ci_low": -0.0497,
+      "ci_high": 0.046
+    },
+    {
+      "delta": -7,
+      "coef": -0.0408,
+      "se": 0.0303,
+      "p": 0.1772,
+      "ci_low": -0.1001,
+      "ci_high": 0.0185
+    },
+    {
+      "delta": -6,
+      "coef": 0.0046,
+      "se": 0.0421,
+      "p": 0.9123,
+      "ci_low": -0.0779,
+      "ci_high": 0.0872
+    },
+    {
+      "delta": -5,
+      "coef": -0.0515,
+      "se": 0.0419,
+      "p": 0.2193,
+      "ci_low": -0.1336,
+      "ci_high": 0.0307
+    },
+    {
+      "delta": -4,
+      "coef": -0.006,
+      "se": 0.0447,
+      "p": 0.8927,
+      "ci_low": -0.0936,
+      "ci_high": 0.0816
+    },
+    {
+      "delta": -3,
+      "coef": -0.0271,
+      "se": 0.0506,
+      "p": 0.5915,
+      "ci_low": -0.1262,
+      "ci_high": 0.072
+    },
+    {
+      "delta": -2,
+      "coef": -0.023,
+      "se": 0.0407,
+      "p": 0.5731,
+      "ci_low": -0.1028,
+      "ci_high": 0.0569
+    },
+    {
+      "delta": -1,
+      "coef": 0.0,
+      "se": 0.0,
+      "p": 1.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    },
+    {
+      "delta": 0,
+      "coef": -0.013,
+      "se": 0.0234,
+      "p": 0.5788,
+      "ci_low": -0.0588,
+      "ci_high": 0.0329
+    },
+    {
+      "delta": 1,
+      "coef": 0.0102,
+      "se": 0.0418,
+      "p": 0.8073,
+      "ci_low": -0.0718,
+      "ci_high": 0.0922
+    },
+    {
+      "delta": 2,
+      "coef": 0.006,
+      "se": 0.0482,
+      "p": 0.9004,
+      "ci_low": -0.0884,
+      "ci_high": 0.1005
+    },
+    {
+      "delta": 3,
+      "coef": 0.0311,
+      "se": 0.0429,
+      "p": 0.4692,
+      "ci_low": -0.0531,
+      "ci_high": 0.1152
+    },
+    {
+      "delta": 4,
+      "coef": 0.0322,
+      "se": 0.0529,
+      "p": 0.5421,
+      "ci_low": -0.0714,
+      "ci_high": 0.1359
+    },
+    {
+      "delta": 5,
+      "coef": 0.0308,
+      "se": 0.0364,
+      "p": 0.3966,
+      "ci_low": -0.0405,
+      "ci_high": 0.1022
+    },
+    {
+      "delta": 6,
+      "coef": -0.013,
+      "se": 0.0254,
+      "p": 0.6085,
+      "ci_low": -0.0627,
+      "ci_high": 0.0367
+    },
+    {
+      "delta": 7,
+      "coef": -0.0204,
+      "se": 0.0276,
+      "p": 0.4595,
+      "ci_low": -0.0745,
+      "ci_high": 0.0337
+    },
+    {
+      "delta": 8,
+      "coef": 0.064,
+      "se": 0.0505,
+      "p": 0.205,
+      "ci_low": -0.035,
+      "ci_high": 0.163
+    },
+    {
+      "delta": 9,
+      "coef": -0.0348,
+      "se": 0.0467,
+      "p": 0.4563,
+      "ci_low": -0.1263,
+      "ci_high": 0.0567
+    },
+    {
+      "delta": 10,
+      "coef": 0.0014,
+      "se": 0.0416,
+      "p": 0.9733,
+      "ci_low": -0.0801,
+      "ci_high": 0.0829
+    },
+    {
+      "delta": 11,
+      "coef": 0.0026,
+      "se": 0.0477,
+      "p": 0.9573,
+      "ci_low": -0.0909,
+      "ci_high": 0.096
+    },
+    {
+      "delta": 12,
+      "coef": 0.0327,
+      "se": 0.035,
+      "p": 0.3498,
+      "ci_low": -0.0358,
+      "ci_high": 0.1012
+    },
+    {
+      "delta": 13,
+      "coef": 0.0297,
+      "se": 0.0257,
+      "p": 0.2477,
+      "ci_low": -0.0207,
+      "ci_high": 0.08
+    },
+    {
+      "delta": 14,
+      "coef": -0.0705,
+      "se": 0.0263,
+      "p": 0.0073,
+      "ci_low": -0.122,
+      "ci_high": -0.019
+    }
+  ],
+  "am_pre_trend_ftest_spring": {
+    "f_stat": 0.9,
+    "f_pval": 0.5587,
+    "n_pre_periods": 13,
+    "interpretation": "No evidence of differential pre-trends (parallel trends holds)"
+  },
+  "am_placebo_dates": {
+    "shift_-14": {
+      "label": "Placebo AM shift=-14d",
+      "coef": -0.0447,
+      "se": 0.0282,
+      "t": -1.586,
+      "p": 0.1127,
+      "ci_low": -0.0999,
+      "ci_high": 0.0105,
+      "mean_y": 0.207,
+      "pct_effect": -21.63,
+      "n": 16269,
+      "r2": 0.2096,
+      "n_clusters": 51
+    },
+    "shift_-7": {
+      "label": "Placebo AM shift=-7d",
+      "coef": 0.0257,
+      "se": 0.0153,
+      "t": 1.683,
+      "p": 0.0924,
+      "ci_low": -0.0042,
+      "ci_high": 0.0557,
+      "mean_y": 0.211,
+      "pct_effect": 12.19,
+      "n": 16269,
+      "r2": 0.2198,
+      "n_clusters": 51
+    },
+    "shift_+7": {
+      "label": "Placebo AM shift=+7d",
+      "coef": -0.0057,
+      "se": 0.0102,
+      "t": -0.558,
+      "p": 0.5768,
+      "ci_low": -0.0257,
+      "ci_high": 0.0143,
+      "mean_y": 0.222,
+      "pct_effect": -2.56,
+      "n": 16269,
+      "r2": 0.2193,
+      "n_clusters": 51
+    },
+    "shift_+14": {
+      "label": "Placebo AM shift=+14d",
+      "coef": -0.0851,
+      "se": 0.0323,
+      "t": -2.634,
+      "p": 0.0084,
+      "ci_low": -0.1484,
+      "ci_high": -0.0218,
+      "mean_y": 0.224,
+      "pct_effect": -38.04,
+      "n": 16269,
+      "r2": 0.2299,
+      "n_clusters": 51
+    }
+  },
+  "am_bandwidth_sensitivity": {
+    "bw_7": {
+      "label": "Spring AM bw=7",
+      "coef": 0.0764,
+      "se": 0.0144,
+      "t": 5.301,
+      "p": 0.0,
+      "ci_low": 0.0482,
+      "ci_high": 0.1047,
+      "mean_y": 0.217,
+      "pct_effect": 35.15,
+      "n": 8415,
+      "r2": 0.2149,
+      "n_clusters": 51
+    },
+    "bw_10": {
+      "label": "Spring AM bw=10",
+      "coef": 0.0615,
+      "se": 0.0144,
+      "t": 4.274,
+      "p": 0.0,
+      "ci_low": 0.0333,
+      "ci_high": 0.0898,
+      "mean_y": 0.221,
+      "pct_effect": 27.9,
+      "n": 11781,
+      "r2": 0.2231,
+      "n_clusters": 51
+    },
+    "bw_14": {
+      "label": "Spring AM bw=14",
+      "coef": 0.0557,
+      "se": 0.0205,
+      "t": 2.721,
+      "p": 0.0065,
+      "ci_low": 0.0156,
+      "ci_high": 0.0958,
+      "mean_y": 0.215,
+      "pct_effect": 25.86,
+      "n": 16269,
+      "r2": 0.223,
+      "n_clusters": 51
+    },
+    "bw_21": {
+      "label": "Spring AM bw=21",
+      "coef": 0.0375,
+      "se": 0.009,
+      "t": 4.185,
+      "p": 0.0,
+      "ci_low": 0.02,
+      "ci_high": 0.0551,
+      "mean_y": 0.216,
+      "pct_effect": 17.38,
+      "n": 24123,
+      "r2": 0.2209,
+      "n_clusters": 51
+    }
+  },
+  "control_state_exclusion": {
+    "drop_az_am": {
+      "label": "Spring AM (drop AZ, HI-only control)",
+      "coef": 0.0302,
+      "se": 0.0092,
+      "t": 3.275,
+      "p": 0.0011,
+      "ci_low": 0.0121,
+      "ci_high": 0.0482,
+      "mean_y": 0.213,
+      "pct_effect": 14.12,
+      "n": 15950,
+      "r2": 0.2266,
+      "n_clusters": 50
+    },
+    "drop_hi_am": {
+      "label": "Spring AM (drop HI, AZ-only control)",
+      "coef": 0.0812,
+      "se": 0.0092,
+      "t": 8.823,
+      "p": 0.0,
+      "ci_low": 0.0632,
+      "ci_high": 0.0993,
+      "mean_y": 0.219,
+      "pct_effect": 37.06,
+      "n": 15950,
+      "r2": 0.2216,
+      "n_clusters": 50
+    },
+    "drop_az_total": {
+      "label": "Spring Total (drop AZ)",
+      "coef": 0.062,
+      "se": 0.0319,
+      "t": 1.944,
+      "p": 0.0519,
+      "ci_low": -0.0005,
+      "ci_high": 0.1244,
+      "mean_y": 1.62,
+      "pct_effect": 3.82,
+      "n": 15950,
+      "r2": 0.6847,
+      "n_clusters": 50
+    },
+    "drop_hi_total": {
+      "label": "Spring Total (drop HI)",
+      "coef": -0.0558,
+      "se": 0.0319,
+      "t": -1.751,
+      "p": 0.08,
+      "ci_low": -0.1183,
+      "ci_high": 0.0067,
+      "mean_y": 1.665,
+      "pct_effect": -3.35,
+      "n": 15950,
+      "r2": 0.6789,
+      "n_clusters": 50
+    }
+  },
+  "fall_am": {
+    "did": {
+      "label": "Fall AM (6-10)",
+      "coef": -0.0999,
+      "se": 0.0549,
+      "t": -1.82,
+      "p": 0.0688,
+      "ci_low": -0.2075,
+      "ci_high": 0.0077,
+      "mean_y": 0.264,
+      "pct_effect": -37.91,
+      "n": 16269,
+      "r2": 0.2224,
+      "n_clusters": 51
+    },
+    "event_study": [
+      {
+        "delta": -14,
+        "coef": -0.0931,
+        "se": 0.0755,
+        "p": 0.2175,
+        "ci_low": -0.2412,
+        "ci_high": 0.0549
+      },
+      {
+        "delta": -13,
+        "coef": 0.0587,
+        "se": 0.064,
+        "p": 0.3593,
+        "ci_low": -0.0668,
+        "ci_high": 0.1841
+      },
+      {
+        "delta": -12,
+        "coef": 0.0445,
+        "se": 0.0908,
+        "p": 0.624,
+        "ci_low": -0.1335,
+        "ci_high": 0.2225
+      },
+      {
+        "delta": -11,
+        "coef": -0.0311,
+        "se": 0.1041,
+        "p": 0.7653,
+        "ci_low": -0.2351,
+        "ci_high": 0.173
+      },
+      {
+        "delta": -10,
+        "coef": 0.0035,
+        "se": 0.0796,
+        "p": 0.9651,
+        "ci_low": -0.1525,
+        "ci_high": 0.1595
+      },
+      {
+        "delta": -9,
+        "coef": -0.0086,
+        "se": 0.0824,
+        "p": 0.9171,
+        "ci_low": -0.1701,
+        "ci_high": 0.153
+      },
+      {
+        "delta": -8,
+        "coef": 0.0278,
+        "se": 0.0258,
+        "p": 0.2806,
+        "ci_low": -0.0227,
+        "ci_high": 0.0784
+      },
+      {
+        "delta": -7,
+        "coef": -0.0616,
+        "se": 0.0766,
+        "p": 0.4211,
+        "ci_low": -0.2117,
+        "ci_high": 0.0885
+      },
+      {
+        "delta": -6,
+        "coef": 0.0995,
+        "se": 0.0644,
+        "p": 0.1222,
+        "ci_low": -0.0267,
+        "ci_high": 0.2257
+      },
+      {
+        "delta": -5,
+        "coef": 0.013,
+        "se": 0.0878,
+        "p": 0.8824,
+        "ci_low": -0.1591,
+        "ci_high": 0.185
+      },
+      {
+        "delta": -4,
+        "coef": 0.0153,
+        "se": 0.1024,
+        "p": 0.8812,
+        "ci_low": -0.1854,
+        "ci_high": 0.2161
+      },
+      {
+        "delta": -3,
+        "coef": 0.009,
+        "se": 0.0804,
+        "p": 0.9104,
+        "ci_low": -0.1485,
+        "ci_high": 0.1666
+      },
+      {
+        "delta": -2,
+        "coef": -0.0475,
+        "se": 0.0803,
+        "p": 0.5536,
+        "ci_low": -0.2048,
+        "ci_high": 0.1098
+      },
+      {
+        "delta": -1,
+        "coef": 0.0,
+        "se": 0.0,
+        "p": 1.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      {
+        "delta": 0,
+        "coef": -0.0709,
+        "se": 0.0762,
+        "p": 0.3522,
+        "ci_low": -0.2202,
+        "ci_high": 0.0784
+      },
+      {
+        "delta": 1,
+        "coef": 0.0141,
+        "se": 0.0644,
+        "p": 0.826,
+        "ci_low": -0.112,
+        "ci_high": 0.1403
+      },
+      {
+        "delta": 2,
+        "coef": 0.0464,
+        "se": 0.09,
+        "p": 0.6062,
+        "ci_low": -0.1299,
+        "ci_high": 0.2227
+      },
+      {
+        "delta": 3,
+        "coef": -0.0849,
+        "se": 0.1025,
+        "p": 0.4074,
+        "ci_low": -0.2857,
+        "ci_high": 0.1159
+      },
+      {
+        "delta": 4,
+        "coef": -0.0522,
+        "se": 0.0791,
+        "p": 0.5097,
+        "ci_low": -0.2073,
+        "ci_high": 0.1029
+      },
+      {
+        "delta": 5,
+        "coef": -0.1106,
+        "se": 0.0773,
+        "p": 0.1523,
+        "ci_low": -0.2621,
+        "ci_high": 0.0408
+      },
+      {
+        "delta": 6,
+        "coef": 0.0019,
+        "se": 0.0309,
+        "p": 0.9522,
+        "ci_low": -0.0588,
+        "ci_high": 0.0625
+      },
+      {
+        "delta": 7,
+        "coef": -0.095,
+        "se": 0.0755,
+        "p": 0.2083,
+        "ci_low": -0.2429,
+        "ci_high": 0.053
+      },
+      {
+        "delta": 8,
+        "coef": 0.0123,
+        "se": 0.0649,
+        "p": 0.8497,
+        "ci_low": -0.1148,
+        "ci_high": 0.1394
+      },
+      {
+        "delta": 9,
+        "coef": -0.0223,
+        "se": 0.087,
+        "p": 0.798,
+        "ci_low": -0.1928,
+        "ci_high": 0.1482
+      },
+      {
+        "delta": 10,
+        "coef": -0.096,
+        "se": 0.1015,
+        "p": 0.3442,
+        "ci_low": -0.295,
+        "ci_high": 0.1029
+      },
+      {
+        "delta": 11,
+        "coef": -0.0169,
+        "se": 0.0776,
+        "p": 0.8273,
+        "ci_low": -0.1691,
+        "ci_high": 0.1352
+      },
+      {
+        "delta": 12,
+        "coef": -0.0717,
+        "se": 0.0779,
+        "p": 0.3579,
+        "ci_low": -0.2244,
+        "ci_high": 0.0811
+      },
+      {
+        "delta": 13,
+        "coef": 0.0167,
+        "se": 0.0291,
+        "p": 0.5657,
+        "ci_low": -0.0403,
+        "ci_high": 0.0737
+      },
+      {
+        "delta": 14,
+        "coef": -0.1191,
+        "se": 0.0748,
+        "p": 0.1111,
+        "ci_low": -0.2656,
+        "ci_high": 0.0274
+      }
+    ],
+    "pre_trend_ftest": {
+      "f_stat": 2.374,
+      "f_pval": 0.0145,
+      "n_pre_periods": 13,
+      "interpretation": "Some evidence of differential pre-trends (concern)"
+    }
+  },
+  "fall_pm": {
+    "did": {
+      "label": "Fall PM (16-19)",
+      "coef": 0.123,
+      "se": 0.0219,
+      "t": 5.605,
+      "p": 0.0,
+      "ci_low": 0.08,
+      "ci_high": 0.166,
+      "mean_y": 0.35,
+      "pct_effect": 35.17,
+      "n": 16269,
+      "r2": 0.2855,
+      "n_clusters": 51
+    }
+  },
+  "multiplicity_correction": {
+    "bonferroni": {
+      "spring_total": {
+        "raw_p": 0.9535,
+        "bonferroni_p": 1.0,
+        "n_tests": 4,
+        "coef": 0.0031,
+        "se": 0.0528,
+        "pct_effect": 0.19,
+        "significant_after_correction": false
+      },
+      "spring_am": {
+        "raw_p": 0.0065,
+        "bonferroni_p": 0.026,
+        "n_tests": 4,
+        "coef": 0.0557,
+        "se": 0.0205,
+        "pct_effect": 25.86,
+        "significant_after_correction": true
+      },
+      "spring_pm": {
+        "raw_p": 0.4351,
+        "bonferroni_p": 1.0,
+        "n_tests": 4,
+        "coef": -0.0143,
+        "se": 0.0184,
+        "pct_effect": -5.72,
+        "significant_after_correction": false
+      },
+      "fall_total": {
+        "raw_p": 0.8335,
+        "bonferroni_p": 1.0,
+        "n_tests": 4,
+        "coef": -0.0083,
+        "se": 0.0396,
+        "pct_effect": -0.42,
+        "significant_after_correction": false
+      }
+    },
+    "holm_bonferroni": {
+      "spring_am": {
+        "raw_p": 0.0065,
+        "holm_p": 0.026,
+        "rank": 1
+      },
+      "spring_pm": {
+        "raw_p": 0.4351,
+        "holm_p": 1.0,
+        "rank": 2
+      },
+      "fall_total": {
+        "raw_p": 0.8335,
+        "holm_p": 1.0,
+        "rank": 3
+      },
+      "spring_total": {
+        "raw_p": 0.9535,
+        "holm_p": 1.0,
+        "rank": 4
+      }
+    },
+    "family_outcomes": [
+      "spring_total",
+      "spring_am",
+      "spring_pm",
+      "fall_total"
+    ],
+    "n_tests": 4
+  },
+  "baselines": {
+    "spring_total_bw14": {
+      "label": "Spring Total",
+      "coef": 0.0031,
+      "se": 0.0528,
+      "t": 0.058,
+      "p": 0.9535,
+      "ci_low": -0.1004,
+      "ci_high": 0.1066,
+      "mean_y": 1.637,
+      "pct_effect": 0.19,
+      "n": 16269,
+      "r2": 0.6801,
+      "n_clusters": 51
+    },
+    "spring_am_bw14": {
+      "label": "Spring AM",
+      "coef": 0.0557,
+      "se": 0.0205,
+      "t": 2.721,
+      "p": 0.0065,
+      "ci_low": 0.0156,
+      "ci_high": 0.0958,
+      "mean_y": 0.215,
+      "pct_effect": 25.86,
+      "n": 16269,
+      "r2": 0.223,
+      "n_clusters": 51
+    },
+    "spring_pm_bw14": {
+      "label": "Spring PM (16-19)",
+      "coef": -0.0143,
+      "se": 0.0184,
+      "t": -0.781,
+      "p": 0.4351,
+      "ci_low": -0.0504,
+      "ci_high": 0.0217,
+      "mean_y": 0.251,
+      "pct_effect": -5.72,
+      "n": 16269,
+      "r2": 0.2498,
+      "n_clusters": 51
+    },
+    "fall_total_bw14": {
+      "label": "Fall Total",
+      "coef": -0.0083,
+      "se": 0.0396,
+      "t": -0.21,
+      "p": 0.8335,
+      "ci_low": -0.086,
+      "ci_high": 0.0693,
+      "mean_y": 1.963,
+      "pct_effect": -0.42,
+      "n": 16269,
+      "r2": 0.6876,
+      "n_clusters": 51
+    },
+    "fall_am_bw14": {
+      "label": "Fall AM (6-10)",
+      "coef": -0.0999,
+      "se": 0.0549,
+      "t": -1.82,
+      "p": 0.0688,
+      "ci_low": -0.2075,
+      "ci_high": 0.0077,
+      "mean_y": 0.264,
+      "pct_effect": -37.91,
+      "n": 16269,
+      "r2": 0.2224,
+      "n_clusters": 51
+    },
+    "fall_pm_bw14": {
+      "label": "Fall PM (16-19)",
+      "coef": 0.123,
+      "se": 0.0219,
+      "t": 5.605,
+      "p": 0.0,
+      "ci_low": 0.08,
+      "ci_high": 0.166,
+      "mean_y": 0.35,
+      "pct_effect": 35.17,
+      "n": 16269,
+      "r2": 0.2855,
+      "n_clusters": 51
+    }
+  }
+}

@@ -1,0 +1,197 @@
+% Research Framework TikZ Figure — DST × Traffic Crash Analysis
+% Include in main.tex via \input{fig_framework}
+%
+% Required in preamble (main.tex):
+%   \usepackage{tikz}
+%   \usetikzlibrary{positioning,arrows.meta,calc,backgrounds,fit}
+%
+\begin{figure*}[t]
+\centering
+\resizebox{0.85\textwidth}{!}{%
+\begin{tikzpicture}[
+    >=stealth,
+    node distance=1.0cm and 2.2cm,
+    % --- Style definitions ---
+    shock/.style={
+        rectangle, rounded corners=5pt, draw=red!70!black, line width=1.4pt,
+        fill=red!10, minimum width=6cm, minimum height=1.1cm,
+        font=\small\bfseries, align=center, text=red!80!black
+    },
+    databox/.style={
+        rectangle, rounded corners=3pt, draw=#1!70, line width=0.9pt,
+        fill=#1!8, minimum width=5.2cm, minimum height=1.1cm,
+        font=\small\bfseries, align=center
+    },
+    controlbox/.style={
+        rectangle, rounded corners=3pt, draw=teal!70, line width=0.8pt,
+        fill=teal!8, minimum width=5.2cm, minimum height=0.8cm,
+        font=\footnotesize, align=center, text=teal!80!black
+    },
+    methodbox/.style={
+        rectangle, rounded corners=3pt, draw=black!50, line width=0.7pt,
+        fill=gray!6, minimum width=5.2cm, minimum height=0.9cm,
+        font=\footnotesize, align=center
+    },
+    resultbox/.style={
+        rectangle, rounded corners=3pt, draw=#1!70, line width=1pt,
+        fill=#1!8, minimum width=5.2cm, minimum height=1.2cm,
+        font=\footnotesize, align=center
+    },
+    robustbox/.style={
+        rectangle, rounded corners=3pt, draw=black!40, line width=0.7pt,
+        fill=gray!5, minimum width=11cm, minimum height=0.9cm,
+        font=\footnotesize, align=center
+    },
+    finding/.style={
+        rectangle, rounded corners=5pt, draw=purple!60, line width=1.3pt,
+        fill=purple!6, minimum width=11cm, minimum height=1.2cm,
+        font=\small\bfseries, align=center, text=purple!80!black
+    },
+    weatherbox/.style={
+        rectangle, rounded corners=3pt, draw=black!40, line width=0.6pt,
+        fill=yellow!6, minimum width=3.2cm, minimum height=0.7cm,
+        font=\footnotesize, align=center, text=black!70
+    },
+    arrow/.style={->, line width=0.8pt, black!60},
+    darrow/.style={->, line width=0.6pt, dashed, black!40},
+    trigarrow/.style={<->, line width=0.8pt, dashed, purple!50},
+    annot/.style={font=\scriptsize\itshape, text=black!50},
+]
+
+% ============================================================
+% ROW 0: Exogenous Shock
+% ============================================================
+\node[shock] (dst) {DST Spring-Forward Transition\\[-1pt]
+    {\footnotesize Federal law --- exogenous, twice-yearly}};
+
+% ============================================================
+% ROW 1: Data Sources (left = city, right = FARS)
+% ============================================================
+\node[databox=blue!70!black, below left=1.8cm and 3.8cm of dst] (city_data) {
+    City-Level Police Crashes\\[-1pt]
+    {\footnotesize 7 US cities, 2012--2025, ${\sim}$4.8M records}\\[-1pt]
+    {\scriptsize NYC, Chicago, LA, Seattle, Boston, Denver, Tempe}
+};
+
+\node[databox=orange!80!black, below right=1.8cm and 3.8cm of dst] (fars_data) {
+    FARS National Fatal Crashes\\[-1pt]
+    {\footnotesize 51 states, 2012--2022, 375,658 records}\\[-1pt]
+    {\scriptsize All police-reported fatal crashes (NHTSA)}
+};
+
+% Branch labels
+\node[annot, above left=0.02cm and 0.0cm of city_data.north east] {Illustrative};
+\node[annot, above right=0.02cm and 0.0cm of fars_data.north west] {Primary};
+
+% ============================================================
+% ROW 2: Non-DST Controls
+% ============================================================
+\node[controlbox, below=0.7cm of city_data] (city_ctrl) {
+    Non-DST Control: Tempe, AZ\\[-1pt]
+    {\scriptsize Arizona does not observe DST}
+};
+
+\node[controlbox, below=0.7cm of fars_data] (fars_ctrl) {
+    Non-DST Controls: Arizona + Hawaii\\[-1pt]
+    {\scriptsize Two states that do not observe DST}
+};
+
+% ============================================================
+% Weather controls (center, dashed input)
+% ============================================================
+\node[weatherbox] at ($(city_ctrl)!0.5!(fars_ctrl) + (0,0.35)$) (weather) {
+    Weather Controls (NOAA)\\[-1pt]
+    {\scriptsize Temperature, precipitation}
+};
+
+% ============================================================
+% ROW 3: DiD Method
+% ============================================================
+\node[methodbox, below=0.7cm of city_ctrl] (city_did) {
+    Difference-in-Differences\\[-1pt]
+    {\scriptsize City$\times$year + DOW FE; SE clustered city$\times$year}
+};
+
+\node[methodbox, below=0.7cm of fars_ctrl] (fars_did) {
+    Difference-in-Differences\\[-1pt]
+    {\scriptsize State + year + DOW FE; SE clustered state}
+};
+
+% ============================================================
+% ROW 4: Results
+% ============================================================
+\node[resultbox=blue!70!black, below=0.9cm of city_did] (city_res) {
+    {\small\bfseries City-Level Results}\\[2pt]
+    Total effect: \textbf{null} ($p{=}0.916$)\\[-1pt]
+    Pre-trend test: fails (illustrative only)\\[-1pt]
+    {\scriptsize Prior $+2.9\%$ claim not robust to controls}
+};
+
+\node[resultbox=orange!80!black, below=0.9cm of fars_did] (fars_res) {
+    {\small\bfseries FARS National Results}\\[2pt]
+    Total effect: \textbf{null} ($p{=}0.954$)\\[-1pt]
+    AM 6--10 fatal: \textbf{$+$26\%} ($p{=}0.007$)\\[-1pt]
+    {\scriptsize Pre-trend validated; survives Bonferroni}
+};
+
+% ============================================================
+% Triangulation arrow between results
+% ============================================================
+\draw[trigarrow]
+    (city_res.east) -- node[above, font=\scriptsize\itshape, text=purple!60] {triangulate}
+    (fars_res.west);
+
+% ============================================================
+% ROW 5: Robustness
+% ============================================================
+\node[robustbox, below=1.2cm of $(city_res.south)!0.5!(fars_res.south)$] (robust) {
+    Robustness: bandwidth sensitivity, leave-one-out, randomization inference,
+    placebo tests, quasi-Poisson, wild bootstrap
+};
+
+% ============================================================
+% ROW 6: Key Finding
+% ============================================================
+\node[finding, below=0.9cm of robust] (conclusion) {
+    Key Finding: Seasonal Confounding + Morning Vulnerability\\[2pt]
+    {\footnotesize Fall-back effect vanishes with non-DST controls
+    (prior estimates = seasonal confounding)}\\[-1pt]
+    {\footnotesize Spring-forward morning fatal crashes $+$26\% ---
+    sleep-loss mechanism, robust across specifications}
+};
+
+% ============================================================
+% ARROWS
+% ============================================================
+% Shock to data
+\draw[arrow] (dst.south west) -- ++(0,-0.5) -| (city_data.north);
+\draw[arrow] (dst.south east) -- ++(0,-0.5) -| (fars_data.north);
+
+% Data to controls
+\draw[arrow] (city_data.south) -- (city_ctrl.north);
+\draw[arrow] (fars_data.south) -- (fars_ctrl.north);
+
+% Controls to DiD
+\draw[arrow] (city_ctrl.south) -- (city_did.north);
+\draw[arrow] (fars_ctrl.south) -- (fars_did.north);
+
+% DiD to results
+\draw[arrow] (city_did.south) -- (city_res.north);
+\draw[arrow] (fars_did.south) -- (fars_res.north);
+
+% Weather to methods (dashed)
+\draw[darrow] (weather.west) -| ([xshift=3pt]city_did.north east);
+\draw[darrow] (weather.east) -| ([xshift=-3pt]fars_did.north west);
+
+% Results to robustness
+\draw[arrow] (city_res.south) -- ++(0,-0.35) -| ([xshift=-2cm]robust.north);
+\draw[arrow] (fars_res.south) -- ++(0,-0.35) -| ([xshift=2cm]robust.north);
+
+% Robustness to conclusion
+\draw[arrow] (robust.south) -- (conclusion.north);
+
+\end{tikzpicture}%
+}
+\caption{Research framework. DST spring-forward transitions serve as an exogenous shock to traffic safety. City-level police crash data (illustrative) and FARS national fatal crash data (primary) are analyzed using difference-in-differences with non-DST states as controls. Both analyses converge on a null total effect, while FARS reveals a robust $+$26\% increase in morning (AM 6--10) fatal crashes. Robustness checks include bandwidth sensitivity, leave-one-out, randomization inference, placebo tests, and quasi-Poisson models.}
+\label{fig:framework}
+\end{figure*}

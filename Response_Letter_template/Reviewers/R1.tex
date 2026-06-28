@@ -1,0 +1,34 @@
+% Reviewer 1
+\reviewer
+\begin{recommendation}
+Prepare A Major Revision For A New Review
+\end{recommendation}
+\vspace{0.5cm}
+\begin{revcomment}
+\hspace{1em} This paper is interesting, easy to understand (although the language needs improvement for precision), and the topic is very important. Although the results show some advantages relative to some alternative methods, the benefits do not seem to be significant. Particularly when it is not clear the level of effort involved in implementing the proposed method. More important, the proposed method takes advantage of knowledge regarding the traffic system such as flow propagation and network-level interdependencies in time and space. The more we use information from the system under study, the better. However, the more we use traffic and network information and characteristics, the more we move towards dynamic traffic assignment and traffic flow propagation which can we used to estimate network states under incomplete information including structural missing data.
+
+\hspace{1em} This paper makes no reference to dynamic traffic assignment and the corresponding advantage of the proposed method versus that approach to estimate network states with already applications in literature and practice for planning and real-time network-wide forecasting. A relevant question is, if we already can estimate network states under incomplete information using dynamic traffic assignment, including either meso and micro traffic flow simulation, what is the advantage and application of the proposed approach? The proposed approach also suffers from training and hyperparameter tuning which could be equivalent to developing and calibrating and DTA model. One of the advantages of DTA is that it works for any time of network and topology. It is a very well stablished methodology with applications in practice.
+\end{revcomment}
+\begin{revresponse}
+DTA models are widely used in transportation planning and traffic simulation. They typically operate by using aggregated OD demand and rely on behavioral assumptions to solve, e.g., shortest path problems, often employing travel time-flow functions like the BPR function to capture congestion effects. In contrast, the proposed STN-FD is a purely data-driven method. It leverages the observed traffic data from each sensor to complete both the imputation and prediction tasks. While DTA models offer explainability based on established traffic flow theories, they heavily depend on behavioral assumptions and the accuracy of OD demand estimation, which can be challenging to obtain and validate in real-time. On the other hand, STN-FD directly learns from historical data, potentially capturing complex spatial-temporal dependencies that might not be fully represented by simplified behavioral rules in DTA. While STN-FD involves training and hyperparameter tuning, these are one-time offline computational costs. Once trained, the model can also provide fast and efficient predictions for real-time applications. Moreover, the STN-FD’s architecture, based on graph neural networks and Transformers, is designed to capture dynamical spatial-temporal dependencies, allowing it adapt to any time of network and different topology. 
+
+We have included a discussion on the potential future work of merging the proposed method and DTA in addressing structurally missing data in traffic prediction, as shown in Lines 934-943 on Pages 11 in the revised manuscript: 
+\begin{changes}
+    Future research could also explore the integration of the proposed STN-FD framework with DTA models. By leveraging the robust theoretical foundations of DTA and the adaptive learning capabilities of STN-FD, such an integrated approach could significantly enhance the accuracy and reliability of traffic predictions, especially in scenarios with incomplete or structurally missing data. This hybrid model could use DTA to provide initial traffic estimates that STN-FD could refine and update in real-time, offering a powerful tool for traffic management and planning.
+\end{changes}
+\end{revresponse}
+
+\begin{revcomment}
+	Expand your literature review and motivation considering simulation-based dynamic traffic assignment and traffic flow simulation.
+\end{revcomment}
+\begin{revresponse}
+To acknowledge the relevance of simulation-based DTA and traffic flow simulation in addressing traffic state estimation with incomplete traffic data, we have added the following paragraph in Line 144-177 on Page 2 in the revised manuscript:
+\begin{changes}
+\begin{refsection}
+Dynamic Traffic Assignment (DTA) models, widely used in transportation planning and traffic simulation studies, offer another possible solution to handle the traffic state prediction under structurally missing data cases. These models typically take the aggregated origin-destination (OD) demand as input and, based on behavioral assumptions, solve the shortest path problems, usually with travel time-flow functions such as the Bureau of Public Roads (BPR) function to describe the impact of congestion \cite{tong1999stochastic,liu2002analytical,wang2019multiclass}. However, the accuracy of DTA models depends seriously on the quality of input OD demand, which may be difficult to estimate precisely, especially in real-time applications. Besides, traditional DTA models normally assume that information regarding the state of the network is perfect—which is not true for scenarios with structurally missing data. Simulation-based DTA models, including Dynasmart \cite{mahmassani2002dynasmart} and Aimsun \cite{casas2010traffic}, build a more flexible framework by embedding traffic flow simulation into the DTA process. This allows a more detailed description of traffic dynamics and handling of various traffic management strategies within the simulation. In this respect, simulation-based platforms allow the analysis of methods for estimating time-dependent origin-destination matrices from static data \cite{hu2011empirical}, the assimilation of real-time data to enhance state estimation \cite{kucharski2017real}, and the evaluation of the impacts produced by traffic events and information dissemination on driver behavior \cite{castiglione2021assignment}. These recent advances underscore the dynamic traffic assignment based on simulation that can be applied in real-world traffic operated under incomplete information. However, the computational costs of performing multiple simulations under the DTA framework can become a limiting factor, especially for large networks and real-time processing applications. Therefore, there is a growing need for computationally efficient, data-driven strategies that can handle structurally missing data without resorting to resource-intensive simulations.
+\vspace{0.5cm}
+\printbibliography[heading=subbibliography]
+\end{refsection}
+\end{changes}
+
+\end{revresponse}

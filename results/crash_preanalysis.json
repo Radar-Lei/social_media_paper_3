@@ -1,0 +1,12 @@
+{
+  "spring_weekday_total_diff": 30.41904761904766,
+  "spring_weekday_total_pct": 5.043104809423066,
+  "spring_weekday_am_diff": 2.904761904761898,
+  "spring_weekday_am_pct": 2.342370017663768,
+  "spring_total_ttest_p": 0.8010213732678395,
+  "spring_am_ttest_p": 0.09723877852914141,
+  "fall_weekday_total_diff": -16.514285714285734,
+  "fall_weekday_am_diff": -5.376190476190487,
+  "n_crashes_total": 758243,
+  "avg_pooled_crashes_per_day": 579.8023255813954
+}

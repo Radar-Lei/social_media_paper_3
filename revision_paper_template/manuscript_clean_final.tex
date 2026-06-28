@@ -1,0 +1,685 @@
+\documentclass[a4paper,fleqn]{cas-sc}
+
+\usepackage[authoryear]{natbib}
+\usepackage{tcolorbox}
+\usepackage{graphicx}
+\usepackage{textcomp}
+
+\usepackage{amsfonts} % explicitly load fonts
+\DeclareMathAlphabet{\mathbb}{U}{msb}{m}{n}
+
+\usepackage[linesnumbered, ruled]{algorithm2e}
+\SetKwRepeat{Do}{do}{while}%
+\newcommand\mycommfont[1]{\footnotesize\ttfamily\textcolor{blue}{#1}}
+\SetCommentSty{mycommfont}
+
+\usepackage{amssymb} % for empty set
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{float}
+\usepackage[flushleft]{threeparttable}
+\usepackage{tabularray} % for better
+\usepackage[section]{placeins}
+
+\frenchspacing % for consistent spacing between sentences
+
+\newcommand{\killpunct}[1]{} % for reference, remove the comma in the reference of Proceeding
+
+\usepackage{caption}
+\DeclareCaptionFont{mysize}{\fontsize{12}{9.6}\selectfont}
+\captionsetup{font=mysize}
+
+\usepackage{subcaption}
+
+\usepackage{etoolbox}
+
+% Modify font size of the bibliography
+\apptocmd{\thebibliography}{\fontsize{10}{14}\selectfont}{}{}
+
+\usepackage{capt-of}
+
+\usepackage{lineno}
+
+\usepackage{tikz}
+\usetikzlibrary{positioning, fit, calc, backgrounds, arrows.meta}
+
+\usepackage{titlesec}
+\titleformat*{\section}{\fontsize{12}{20}\selectfont\bfseries}
+\titleformat*{\subsection}{\fontsize{12}{20}\selectfont\bfseries}
+\titlespacing*{\section}{0pt}{1.2ex plus 0.3ex minus 0.2ex}{0.6ex}
+\titlespacing*{\subsection}{0pt}{0.9ex plus 0.2ex minus 0.1ex}{0.4ex}
+
+\SetKwInput{KwData}{Input}
+\SetKwInput{KwResult}{Output}
+
+\usepackage{diagbox}
+% centering figure and table captions
+
+%%%Author macros
+\def\tsc#1{\csdef{#1}{\textsc{\lowercase{#1}}\xspace}}
+\tsc{WGM}
+\tsc{QE}
+\tsc{EP}
+\tsc{PMS}
+\tsc{BEC}
+\tsc{DE}
+%%%
+\providecommand{\printorcid}{}
+\providecommand{\printemails}{}
+\providecommand{\printurls}{}
+\providecommand{\printfacebook}{}
+\providecommand{\printtwitter}{}
+\providecommand{\printgplus}{}
+\providecommand{\printlinkedin}{}
+% Suppress "Preprint submitted to Elsevier Journal" footer
+\ExplSyntaxOn
+\cs_set:Npn \__first_footerline: { }
+\ExplSyntaxOff
+
+\begin{document}
+\let\WriteBookmarks\relax
+\def\floatpagepagefraction{1}
+\def\textpagefraction{.001}
+ \shorttitle{TranSenti: Spatio-temporal LLM for transit satisfaction}
+\providecommand{\shortauthors}[1]{}
+\shortauthors{Author et al.}
+ %\begin{frontmatter}
+
+\title [mode = title]{TranSenti: A spatio-temporal large language model for social media-based analysis of transit satisfaction}
+
+% \author[1]{Da Lei}[%
+% ]
+
+% \address[1]{Department of Geography and Resource Management, The Chinese University of Hong Kong, Hong Kong, China}
+% \address[2]{School of Humanities and Social Science, The Chinese University of Hong Kong, Shenzhen, China}
+% \address[3]{Chair of Transportation Systems Engineering, TUM School of Engineering and Design, Technical University of Munich, Munich 80333, Germany}
+
+% \author[2]{Shuli Luo}[\%
+% ]
+
+% \author[1]{Sylvia He}[\%
+% ]
+% \cormark[1]
+
+% \author[3]{Constantinos Antoniou}[\%
+% ]
+
+% \cortext[cor1]{Corresponding author}
+
+\begin{abstract}
+Passenger satisfaction is a key indicator of the success of public transportation systems, necessitating effective measurement methods and data. Although social media data provide a rich source for evaluating passenger satisfaction, its utilization has two primary challenges. First, traditional keyword-based approaches struggle to accurately differentiate between actual passenger experiences and incidental mentions of transit services. Second, generic sentiment models lack domain-specific adaptation to transit contexts,    and na\"ive spatio-temporal encoding suffers from the \emph{anchor mismatch} problem: the time and location of a social media post may differ from the actual transit event that triggered the sentiment. To address these limitations, we propose TranSenti, a   framework that combines Large Language Model (LLM) based filtering with event-grounded  spatio-temporal   sentiment analysis for transit satisfaction on Chinese  social media.    The filtering component consists of (i) a multi-LLM ensemble with an iterative instruction-refinement loop that adapts the prompt to the transit domain and (ii) an optional Kullback--Leibler (KL) alignment module that we study empirically. The sentiment component introduces STG-BERT, a  sentiment classification model   built on a RoBERTa backbone augmented with the Event-Grounded Spatio-Temporal (EG-ST) Encoder. The EG-ST Encoder addresses the anchor mismatch through Space2Vec continuous coordinate encoding, Time2Vec learnable periodic time encoding with event time extraction from Chinese text, multi-candidate station attention, and gated cross-attention (XAttn) fusion of text, spatial, and temporal modalities. On a case study of the Shenzhen metro, the filtering workflow with instruction refinement improves  F1(macro) from 0.566 to 0.590. Experiments show that STG-BERT (the sentiment model with the EG-ST encoder) achieves performance comparable to a strong Chinese BERT baseline under IID evaluation, while providing lower variance and directional gains in leave-line-out generalization. More importantly, the event-grounded encoder enables station- and service-dimension-level analyses that are not available from text-only sentiment classification. We further demonstrate the framework's operational value through per-topic spatial distributions, a sentiment--event matching analysis on 437{,}156 Weibo posts, a qualitative case study, and a posting-hour analysis that supports short-lag spatio-temporal validity.
+\end{abstract}
+
+\begin{keywords}
+large language models (LLMs) \sep social media data \sep spatio-temporal encoder \sep transit service quality
+\end{keywords}
+
+\maketitle
+\setlength{\parindent}{15pt}
+  \setlength{\parskip}{0.04in}
+ \linenumbers
+\section{Introduction}\label{sec:introduction}
+Public   transport systems are essential to urban life because they support daily  mobility, economic   activity, and environmental sustainability \citep{Aguilra2014, zhang2024trafficgpt}.   For transit agencies, measuring passenger satisfaction is therefore important for evaluating  service quality,   guiding infrastructure investment, and sustaining  long-term   ridership  \citep{luo2023influential, susilo2014exploring, de2017travel}.   Traditional approaches, such as monitoring  and focus groups, provide valuable evidence but are often costly, periodic, and vulnerable to sampling bias and  retrospective recall bias   \citep{zeng2024exploring, collins2013novel, mendez2019using, de2013travel}. Social  media platforms such as Twitter and Weibo   offer a complementary source of spontaneous, near-real-time passenger feedback \citep{cheng2025arrival, collins2013novel, wang2019travel}. However, earlier approaches based on keyword frequency, topic modeling, and basic sentiment analysis   often struggle with natural-language ambiguity, including polysemy, context dependence, and irony \citep{magnini2011understanding, cheng2011evaluating, cao2013association, de2017travel, Yan2019}.
+
+Large   language models  (LLMs),   including  BERT, RoBERTa, and   GPT-style  models \citep{liu2019roberta, cheng2024recent, lei2025deep},   create new opportunities for analyzing large-scale passenger comments, and have already been explored in transportation  tasks such as traffic prediction, foundation-model development, data assignment, and vehicle interaction simulation \citep{li2024urbangpt, zhang2024trafficgpt, zhang2024semantic, Li2025}. Nevertheless, directly applying   general  LLMs to transit satisfaction   remains challenging. First,   LLM-based filtering can still confuse posts reporting actual transit experiences with  incidental mentions of   transit-related keywords \citep{luo2023influential}. Second, text-only  sentiment classifiers do not   capture the  spatio-temporal   context that shapes passenger satisfaction \citep{cheng2025arrival, lei2020inferring}; naively attaching post metadata can further create an \emph{anchor mismatch}, because posting time and geotag may differ from the actual transit event \citep{li2024urbangpt,zeng2024exploring}.  To address these gaps, we propose TranSenti,   which couples domain-adapted LLM filtering with STG-BERT/EG-ST, an event-grounded  spatio-temporal   encoder that supports station- and service-dimension-level satisfaction diagnostics.
+
+The main contributions of this study   are threefold.  First, we   propose TranSenti as an end-to-end framework for Chinese metro-related social media, combining domain-adapted LLM filtering with event-grounded sentiment analysis; its filtering stage integrates a multi-LLM ensemble with iterative instruction refinement based on transit-specific linguistic features to separate genuine transit experience reports  from incidental keyword mentions. Second, we   introduce STG-BERT, which augments a RoBERTa backbone with the Event-Grounded Spatio-Temporal (EG-ST) encoder to address the \emph{anchor mismatch} problem through Space2Vec coordinate encoding, Time2Vec event-time encoding, multi-candidate station attention, and gated cross-attention fusion, with Leave-Line-Out experiments providing directional evidence of cross-line transfer. Third, using a Shenzhen Weibo dataset, we demonstrate a station-by-service-dimension screening workflow and an event-based sanity-check analysis, extend sentiment classification  to   three classes under 5-fold stratified cross-validation, bootstrap confidence intervals, and a cross-line generalization protocol, and transparently report limitations related to social media representativeness and the non-significant difference between EG-ST-augmented and text-only models under standard i.i.d.\ evaluation.
+
+The remainder of this paper is organized as follows. \hyperref[sec:liter]{Section \ref{sec:liter}} offers an in-depth review of the literature of relevant studies on the evaluation of transit satisfaction and the application of LLMs in transportation analytics. In \hyperref[sec:methodology]{Section \ref{sec:methodology}} we present an extended description of the proposed TranSenti framework, including its context-aware satisfaction classification and its hybrid filtering approach.  \hyperref[sec:experiments]{Section \ref{sec:experiments}} describes the evaluation based on real sentiments of passengers expressed in raw posts on social media in Shenzhen, China, and also compares its performance with state-of-the-art methods. Lastly, \hyperref[sec:conclusion]{Section \ref{sec:conclusion}} concludes the key results, discusses implications for the practice of transportation management, and offers future directions in LLM-assisted transportation analytics.
+\section{Literature Review}\label{sec:liter}
+\subsection{Assessing travel satisfaction using survey and social media data}
+  Travel satisfaction evaluation literature is mainly based  on two main data sources: traditional surveys and emerging social media data.   For a long time, traditional surveys or questionnaires have been used  to collect passengers'   temporary travel experiences  through a series of   preset questions (usually face-to-face,  mail or online). Its main   purpose  is to quantify   passengers' views on different service attributes and provide  transit agencies with information that can be used   to improve services  and strategic planning \citep{he2017impact}. The structured   design of the survey allows a detailed review of the specific aspects of services, the demographic impact and the impact  of interventions on passengers' travel satisfaction \citep{yuan2019ass, pan2024sat}. Key   analysis methods include importance-performance  analysis (IPA), structural equation modeling (SEM), Bayesian   networks, and regression models \citep{luo2023influential}.  These approaches aim to quantify perceptions of service attributes, allowing transit agencies to identify areas for improvement and inform strategic planning. For example, early work by \cite{iseki2010sty} used regression analysis on surveys of 749 bus users in Los Angeles, revealing that frequent and reliable service, along with personal safety, are critical factors beyond physical facility characteristics. Similarly, \cite{ismail2013pas} applied comparative analysis to survey data on passenger preferences across public transport modes in Malaysia, while \cite{cao2017com} employed IPA on 2013 survey data from Guangzhou to highlight differing improvement priorities for bus, bus rapid transit, and subway services. \cite{cheng2018mod} developed a satisfaction model for bus transfers at high-speed rail stations, calibrated via SEM on questionnaires from Xi'an North Railway Station. \cite{wu2016exp} utilized Bayesian networks to quantify the impact of service attributes on overall satisfaction in Nanjing.
+
+The rise of social media platforms has introduced a complementary paradigm for measuring travel satisfaction, offering continuous, real-time, spontaneous feedback from diverse users. This shift addresses many survey shortcomings by providing large-scale data at low cost, with minimal ongoing effort once collection processes are established. Key methods include keyword frequency analysis, topic modeling (e.g., Latent Dirichlet Allocation), sentiment analysis using tools like VADER or TextBlob, and natural language processing (NLP) models such as BERT for advanced text classification. For example, \cite{liu2019nat} used topic modeling and basic NLP on over 25,900 comments about Shanghai's public transport, a scale impractical for surveys, to identify service themes. \cite{mendez2019twi} employed sentiment classifiers to diagnose issues timely among large user bases, outperforming surveys' averaged responses.   Similarly, \cite{luo2020urb} used topic modeling and sentiment analysis on Sina Weibo data for Shenzhen subway perceptions, uncovering temporal variations in attributes like congestion and spatial clusters around business districts. A recent work by \cite{alsahar2023twi} applied sentiment analysis and keyword filtering on Twitter to assess responses to bus service changes, linking satisfaction to real-time reliability.
+
+  Although convincing progress has been made in measuring travel satisfaction from  survey data and   social media  streams, each source faces   limitations. For  traditional surveys, they are resource-intensive and   are rarely conducted (for example, once a year or once every two years), providing  outdated snapshots in   a dynamic environment  \citep{liu2019nat}. They are prone to sampling   bias due to  self-selection, which   may bias the results toward  extreme views \citep{rodriguezvale2019imp}, and their structured   formats limit responses  to predefined options,   missing spontaneous opinions  and real-time fluctuations   caused by operational disruptions  or events. In contrast,   one of the key advantages  of social media is   its ability to establish  spatio-temporal   connections, usually through geotags, station mentions, or timestamps, and  the potential to reveal unexpected insights through integrated   analysis. However,   important gaps remain in social media-based transit satisfaction analysis. A major challenge is how to correctly identify relevant posts from noisy and unstructured text  content \citep{alsahar2023twi, liu2019nat}.
+\subsection{Advances in large language models for travel satisfaction measurement}
+The   natural  limitations of traditional survey methods, as well as the   continuous challenges when  using social media data   to analyze transportation satisfaction, especially in  accurate content filtering,   emotional interpretation  in specific fields  and spatio-temporal contextualization,   indicate  the need for more advanced analysis tools. This is  where Large Language   Model (LLM) appears as a revolutionary solution. They have the ability to understand, generate and reason  in natural language, which  can directly fill the   gaps in the above research \citep{liu2025trip}.  The application of LLMs in transportation research is a rapidly emerging field. \cite{syed2024ben} evaluated the ability of state-of-the-art LLMs to solve traffic engineering problems, evaluating their accuracy, consistency, and reasoning behavior. More directly related to travel behavior, \cite{mo2023lar} proposed using LLMs to predict travel behavior, especially travel mode selection. \cite{jonnala2025exp} explored the potential of LLMs to optimize route planning, reduce waiting time, and provide personalized travel assistance within the San Antonio transit system.  Recent LLM-persona research also shows that LLMs can replicate personal mobility preferences at scale, extending their transportation relevance from text interpretation to behavior-preference simulation \citep{tzachristas2026llmpdm}.  A comprehensive review by \cite{yan2025lar} summarizes the methods and applications of LLMs in transportation research, emphasizing their ability to process unstructured textual data to advance development in areas such as travel behavior prediction and general travel queries, and identifies key research gaps and future opportunities in integrating LLMs with existing methods.  Recent work has shown the promise of LLMs for interpreting passengers' perceptions of transit service quality from Shenzhen Metro Weibo data, particularly through prompt-based service-quality analysis and planning-oriented interpretation \citep{luo2026llm_transit}.
+
+There are also several recent studies exploring the potential of LLMs in travel satisfaction analysis. \cite{zheng2023cha} provided an early vision of how LLMs could revolutionize intelligent transportation systems, highlighting their ability to comprehend context, infer intent, and process nuanced language, far beyond the capabilities of traditional keyword filters or rule-based sentiment analysis. This advanced understanding directly tackles the problem of accurately identifying transit-relevant posts. \cite{feng2024eva} introduced an innovative method for evaluating tourism service quality using LLMs and sentiment analysis of travelogue data, emphasizing LLMs '  ability for "nuanced sentiment recognition at the aspect level." LLMs could also offer an approach to integrate spatio-temporal characteristics more deeply into transit satisfaction analysis. \cite{ruan2024twi}, for example, introduced a framework utilizing LLMs to infer mentioned travel modes from social media posts and to infer people's attitudes toward the associated travel mode, demonstrating the ability of LLMs to understand spatio-temporal mobility contexts.  In the broader NLP literature, prompt and instruction optimization is an active research direction. Automatic Prompt Engineer (APE)~\citep{zhou2023ape}~
+searches the instruction space by sampling candidate instructions from an LLM and scoring them against a held-out set. DSPy~\citep{khattab2023dspy}~
+treats prompts as differentiable modules that can be composed and programmatically optimized against a metric. Optimization by PROmpting (OPRO)~\citep{yang2024opro}~
+uses the LLM itself as the optimizer to propose improved instructions based on previous performance feedback. Our instruction-refinement loop (Algorithm~\ref{alg:alg1}) is conceptually related but is specialized to the transit-domain binary screening task in three concrete ways: (i) it operates over a domain-restricted feature space (transit-specific Chinese unigrams, n-grams, PMI co-occurrences, and collocations extracted from correctly filtered posts) rather than over free-form instruction text, (ii) it optimizes a shared instruction across multiple heterogeneous LLMs simultaneously rather than a single model, and (iii) its stopping criterion is tied to the majority-vote accuracy on a labeled subset rather than an LLM-generated score. We therefore position the refinement loop as a domain-specific adaptation of these general principles, with empirical validation in the transit filtering context, not as a new prompt-optimization algorithm.
+
+Despite these promising advancements and the advantages of LLMs in handling complex textual data and performing nuanced sentiment analysis, a significant research gap remains: General-purpose sentiment LLMs, such as Twitter-trained BERTweet \citep{nguyen2020bertweet} or TweetNLP \citep{camacho2022tweetnlp}, lack the ability to deal with the transit operating context. They cannot inherently differentiate between opinions expressed during a system-wide failure and those expressed on an ordinary operating day. In addition, they cannot link complaints about delays to known problems happening on a particular transit line or at a specific time. This lack of contextual background can lead to misinterpretations and a false assessment of general service quality, as conceptually illustrated in \hyperref[fig:GeneralVsSevice]{Fig.~\ref{fig:GeneralVsSevice}}. The figure illustrates the typical drop in sentiment classification accuracy (e.g., Macro F1 score) when general sentiment LLMs are applied to transit-specific posts compared to their performance on general social media posts, highlighting their disadvantage without domain-specific fine-tuning. The performance difference observed indicates that models without spatio-temporal features cannot address transit-specific feedback adequately in comparison to their performance on general social media posts. Hence, there is a need to develop sentiment analysis models that could address the interaction between textual sentiment and dynamic spatio-temporal features of the transit network \citep{lei2020inferring, cheng2025arrival}.
+\begin{figure}[pos=htbp]
+ \centering
+  \includegraphics[width=0.6\textwidth]{figs/GeneralVsSevice.pdf}
+ \caption{Performance gap in sentiment classification between general social media posts and transit feedback. This conceptual illustration is informed by our experimental results on the 437{,}156-post Shenzhen Metro Sina Weibo corpus (Section~\ref{sec:experiments}), where general-purpose sentiment models show reduced F1 on transit-specific posts compared to domain-adapted models. }\label{fig:GeneralVsSevice}
+\end{figure}
+
+The proposed TranSenti directly addresses these   shortcomings. It uses  a hybrid LLM framework   to filter transit-related posts and a fine-tuned RoBERTa spatio-temporal model. This model integrates the context information of the transit  network to improve   satisfaction classification.
+\section{Methodology}\label{sec:methodology}
+The proposed TranSenti, as illustrated in \hyperref[fig:overall_framework]{Fig.~\ref{fig:overall_framework}}, is designed to extract insights into transit satisfaction from unstructured social media data. The initial phase, termed as \textit{Data Collection   \&  Preprocessing}, involves gathering raw data from Weibo (and similar social media platforms) and subsequently cleaning them by removing unrelated elements, such as URLs and hashtags. The core of the framework comprises several sequential phases:   First,  the preprocessed social media data   enter  a hybrid filtering process   that employs multiple  Large Language Models (LLMs)  prompted with progressively   refined domain-specific instructions. The objective is to accurately distinguish and identify posts that actually reflect experiences with transit services from those containing irrelevant references. The output of this phase is a collection of \textit{Filtered Transit-Related Posts}. In the \textit{Spatio-Temporal Feature Extraction}, important contextual information is extracted for every filtered post. Temporal features such as the post's timestamp are retrieved directly, whereas spatial features such as the mentioned station or location are retrieved through geoparsing methods. The output is therefore the text of the post and its corresponding Time and Location features.
+
+The text of the identified transit-related posts and the spatio-temporal information extracted in the previous step serve as input for \textit{Spatio-Temporal Information Embedding for Sentiment Classification}. The text is processed using a pre-trained RoBERTa model, and the temporal and spatial information is processed using specialized spatio-temporal encoders. These various feature representations are fused together before being passed to the classification layers. This enables the model to learn sentiment within its particular context (e.g., "crowded" during rush hour). The last step uses the output of the optimized model to produce \textit{ Sentiment Scores  (negative/neutral/positive) } for each post. This step yields a quantitative measure of passenger sentiment, allowing the assessment of transit service quality.
+\begin{figure}[pos=htbp]
+ \centering
+  \includegraphics[width=0.7\textwidth]{figs/new_flowchart.pdf}
+ \caption{TranSenti framework overview}\label{fig:overall_framework}
+\end{figure}
+\subsection{Problem modeling}\label{sec:preliminaries}
+As mentioned above, TranSenti   performs two tasks: (1)   extracting transit-related posts from the raw social media stream,  and (2)   evaluate passenger satisfaction according to the filtered posts, taking into account their temporal and spatial background. These components are described below.  Let $\boldsymbol{X} = \{\boldsymbol{x}_1, \boldsymbol{x}_2, \ldots, \boldsymbol{x}_N\}$ denote a collection of $N$ social media posts. Our aim in the process of filtration is to determine what posts refer to real transit service feedback. In a formal sense, we propose a filtration model $\theta$ that classifies each post as relevant or non-relevant:
+  \begin{equation}
+y_{i} = \theta(\boldsymbol{x}_{i}) =
+\begin{cases}
+1 & \text{if } \boldsymbol{x}_{i} \text{ is about transit service,} \\
+0 & \text{otherwise,}
+\end{cases}
+\end{equation}
+where   $\theta$ denotes the LLM-based filtering model. We additionally evaluate an optional KL-alignment module as a separable ablation, but it is not retained in the default workflow because it does not improve accuracy in our current LLM pool. Here  $\boldsymbol{y} = \{y_1, y_2, \ldots, y_N\}$ represents the binary relevance labels predicted by model ~ $\theta$.  For every filtered instance \(\boldsymbol{x}'_{i} \in \boldsymbol{X}' = \{\boldsymbol{x}_{i} \mid \theta(\boldsymbol{x}_{i})=1\} \), the satisfaction analysis model $f(\cdot)$ integrates four inputs:   the identified post text  $\boldsymbol{x}'_{i}$   (transit-related  passenger feedback from social media), the temporal context  $t_{i}$   (the  timestamp of the corresponding post), the spatial context  $l_{i}$   (location  extracted via geo-parsing from $\boldsymbol{x}'_{i}$), and the transit network  $G=(V,E)$   (an abstracted  topology with nodes $V$   representing stations or stops and edges $E$ representing routes).  The satisfaction analysis model $f(\cdot)$ returns  two  independent sentiment scores   (one for positive and one for  negative passenger feedback) for each filtered post:
+\begin{equation}
+(s^{(i)}_{p},\; s^{(i)}_{n}) = f(\boldsymbol{x}'_{i}, t_{i}, l_{i}, G)
+\label{eq:dual_sigmoid}
+\end{equation}
+where $s^{(i)}_{p}, s^{(i)}_{n} \in [0,1]$   are produced by a dual-output sigmoid head (rather than a single softmax), so that a post can in principle carry both a positive and a negative component. For the binary-classification protocol (Track~1, $N = 1{,}587$), the final label of post $i$ is obtained as $\arg\max(s^{(i)}_{p}, s^{(i)}_{n})$; the continuous pair is further used as a soft confidence ordering in the spatio-temporal analyses of Section~\ref{sec:experiments}. For the three-class extension (Track~2, $N = 6{,}221$; Section~\ref{sec:egst_results}), the dual-sigmoid head is replaced by a softmax head: $\boldsymbol{y}_i = \text{softmax}(\cdot) \in [0,1]^3$, with classes negative, neutral, and positive. We emphasize that these outputs are model-confidence scores rather than a human-validated severity scale; a fully calibrated severity annotation is left as future work.  The satisfaction analysis model $f(\cdot)$ incorporates a spatio-temporal encoder to learn spatio-temporal dependencies of passengers' feedback from $t_{i}, l_{i}$ to $G$, enabling context-sensitive interpretation of textual sentiments with a pre-trained LLM model. For example, a complaint about "overcrowding" at $l_{j} = v_{m} \in V$ during $t_{j} \in \text{peak hours}$ will be weighed against historical crowding levels reported by other passengers at the station $v_{m}$. Note that prompts are important inputs for \(\theta(\cdot)\) and \(f(\cdot),\) but can be treated as fixed parameters and thus left out of the equation.
+\subsection{Hybrid filtering}\label{sec:filtering}
+We propose a hybrid filtering framework based on multiple LLMs working in a mixture-of-experts setup, complemented by instructional guidance, and further improved by implementing KL divergence constraint. The main aim of this approach is to increase both the accuracy and reliability of the filtering process, consequently reducing false positives, and to ensure that only true transit-related posts are selected for further investigation. In our approach, we employ \(K \) different LLMs, each tasked with determining whether a given social media post \(\boldsymbol{x}_i\) is related to transit services. Each LLM \(\theta_k\) is guided by an instruction \(\boldsymbol{z}\), which provides additional context or guidelines to improve its filtering performance. The instruction \(\boldsymbol{z}\) includes commonly used words, phrases, co-occurrences, and collocations in transit-related posts, which are used to guide the filtering process of data, as shown in \hyperref[fig:instru_cept]{Fig.\,\ref{fig:instru_cept}}. The output generated by each LLM is a binary label \(y_{k,i } \in \{0,1\} \), where 1 indicates that the post is related to transit services, while 0 indicates otherwise, hence \(\boldsymbol{y}_k = \{y_{k,1}, y_{k,2}, \ldots, y_{k,N}\} \sim \theta_k(\boldsymbol{y}_k \mid \boldsymbol{X}, \boldsymbol{z})\), where \(\boldsymbol{X} = \{\boldsymbol{x}_1, \boldsymbol{x}_2, \ldots, \boldsymbol{x}_N\}\) is the collection of \(N\) posts, where \(i\) is between 1 and \(N\), and \(k\) is between 1 and \(K\).
+\begin{figure}[pos=htbp]
+ \centering
+\includegraphics[width=0.95\textwidth]{figs/instru_cept.pdf}
+\caption{Instruction-guided filtering of transit feedback}\label{fig:instru_cept}
+\end{figure}
+
+To enhance the reliability of the filtering process, two key aspects are integrated: (1) individual optimization of the accuracy of each LLM, and (2) achieving a high level of consensus across the LLMs. The final decision on every post comes from a majority vote, with the minority following the choice taken by the majority. Specifically, for each post \(\boldsymbol{x}_i\), the predicted label is:
+\begin{equation}
+y_i = \begin{cases}
+1 & \text{if } \sum_{k=1}^{K} \mathbb{I}(p_{k,i} > 0.5) > \frac{K}{2} \\
+0 & \text{otherwise}
+\end{cases}
+\end{equation}
+where \(p_{k,i} = P(y_{k,i} = 1 \mid \boldsymbol{x}_i, \boldsymbol{z})\) is the probability output of \(k\) -th LLM for post \(i\), and \(\mathbb{I}(\cdot)\) is the indicator function.  To achieve high accuracy and agreement, we cast the problem as an optimization problem with Kullback-Leibler (KL)-dissimilarity constraint \citep{gultekin2017nonlinear, huang2019novel, liu2024network}. The objective is to find an instruction \(\boldsymbol{z}\), which maximizes the average accuracy of large language models (LLMs), subject to the condition that their output distributions have a cumulative KL divergence within some bounds. More formally, the problem can be formulated as follows.
+\begin{equation}
+\begin{aligned}
+    \underset{\boldsymbol{z}}{\arg\max} \,\, &
+    \frac{1}{K} \sum_{k=1}^{K} \mathbb{E}_{\boldsymbol{y}_{k} \sim \theta_{k}(\boldsymbol{y}_{k} \mid \boldsymbol{X}, \boldsymbol{z})} \left[ a(\boldsymbol{y}_{k}, \boldsymbol{\bar{y}}) \right] \\
+    \text{s.t.} \,\, &
+    \sum_{k=1}^{K-1} \sum_{k'=k+1}^{K} \sum_{i=1}^{N} \mathbb{D}_{\text{KL}} \left(\theta_{k}(y_{k,i} \mid \boldsymbol{x}_i, \boldsymbol{z}) \parallel \theta_{k'}(y_{k',i} \mid \boldsymbol{x}_i, \boldsymbol{z}) \right) \leq \epsilon
+\end{aligned}
+\end{equation}
+where  \(\boldsymbol{\bar{y}} = \{\bar{y}_1, \bar{y}_2, \ldots, \bar{y}_N\}\)   denotes  the ground truth labels   indicating  whether each post is truly related to transit services,  \(\theta_k(\boldsymbol{y}_k \mid \boldsymbol{X}, \boldsymbol{z})\) is the probability distribution over the labels for all posts  as predicted by the \(k\)-th LLM with instruction \(\boldsymbol{z}\), and \(\epsilon\) is a small positive constant that controls the allowed discrepancy between the LLMs' predictions. The  accuracy of the \(k\)-th LLM's predictions   is  defined as:
+\begin{equation}
+a(\boldsymbol{y}_{k}, \boldsymbol{\bar{y}}) = \frac{1}{N} \sum_{i=1}^{N} \mathbb{I}(y_{k,i} = \bar{y}_i)
+\end{equation}
+where \(\mathbb{I}(\cdot)\) is the indicator function, returning 1 if the condition is true and 0 otherwise.   The term $\mathbb{D}_{\text{KL}}(\cdot \parallel \cdot)$ denotes  the KL divergence between the Bernoulli distributions of the probabilities predicted for post  ~$i$ by LLMs~$k$ and~$k'$, assuming independence across posts.  The objective function tries to maximize the average accuracy of LLMs, while the constraint that accompanies it ensures that the sum of all Kullback-Leibler (KL) divergences between each pair of LLMs across all posts does not exceed \(\epsilon\), thus encouraging agreement among LLMs. The summation over the upper right portion (for \(k=1\) to \(K-1\) and \(k'=k+1\) to \(K\)) avoids revisiting the computations of pairwise KL divergences.  To solve the constrained optimization problem, one derives the Lagrangian dual with a Lagrange multiplier \(\lambda \geq 0\) to impose the KL divergence constraint. The Lagrangian can be written as
+\begin{equation}
+\begin{aligned}
+\mathcal{L}(\boldsymbol{z}, \lambda) &= \frac{1}{K} \sum_{k=1}^{K} \mathbb{E}_{\boldsymbol{y}_{k} \sim \theta_{k}(\boldsymbol{y}_{k} \mid \boldsymbol{X}, \boldsymbol{z})} \left[ a(\boldsymbol{y}_{k}, \boldsymbol{\bar{y}}) \right] \\
+&\quad + \lambda \left(\epsilon - \sum_{k=1}^{K-1} \sum_{k'=k+1}^{K} \sum_{i=1}^{N} \mathbb{D}_{\text{KL}} \left(\theta_{k}(y_{k,i} \mid \boldsymbol{x}_i, \boldsymbol{z}) \parallel \theta_{k'}(y_{k',i} \mid \boldsymbol{x}_i, \boldsymbol{z}) \right) \right)
+\end{aligned}
+\end{equation}
+Here, the first term refers to the mean accuracy that is to be achieved with \(K\) LLMs while the latter restricts KL divergence using \(\lambda\) as a parameter to control the trade-off between the increase in accuracy and the consensus among models.   Because we access each LLM through a black-box API and cannot backpropagate through the Lagrangian in closed form, in practice we implement the KL-divergence constraint as the following heuristic alignment procedure, which we refer to as the ``KL alignment module'': Concretely, the procedure first collects the probability outputs $\{p_{k,i}\}_{k=1}^{K}$ from all $K$ LLMs for each post $\boldsymbol{x}_i$ and then computes the pairwise Bernoulli KL divergences between every pair of LLMs. If the total pairwise KL exceeds a threshold $\epsilon$, the single LLM whose average KL to the other models is largest is identified, and its predictions for the post are replaced with the mean (consensus) distribution of the other models. Finally, majority voting is performed on the adjusted ensemble output. This is the actual algorithmic realization evaluated in our experiments. We note upfront that, as reported in Section~\ref{sec:experiments}, this alignment step is \emph{not} uniformly beneficial and in our current LLM pool it degrades accuracy; we therefore report the KL module as a negative result and treat it as an optional diagnostic rather than a default component of the workflow.
+
+Due to the complexity of analytically finding the best instruction \(\boldsymbol{z}^{*} \), we propose an iterative approach to update the instruction \(\boldsymbol{z}_j \) in each iteration \(j \). Instruction \(\boldsymbol{z}_j \) consists of frequently occurring words, phrases, co-occurrences, and collocations from posts identified as relating to transit services.  The iterative instruction refinement process (Algorithm 1) begins with a starting empty instruction \(z_1 = \emptyset\) and an initial prompt, where each of the \(K\) large language models (LLMs) makes predictions about the posts. The first labels \(\boldsymbol{y}_1\) are determined by majority voting among the models. Several features are extracted, such as common occurring unigrams (e.g. "delay"), identified through term frequency; n-grams (e.g., "crowded train"), identified through TF-IDF \citep{qaiser2018text}; co-occurring word pairs (e.g., "late-subway"), rated using pointwise mutual information (PMI) \citep{khan2016sentimi}; and statistically significant collocations (e.g., "broken escalator"), retrieved from transit-related posts \(\boldsymbol{X}_1\). These determined features are used to develop a refined instruction \(z_2\), which is used to improve the prompt for subsequent iterations. In every iteration \(j \geq 2\), the LLMs use the updated prompt to re-evaluate posts, with the majority vote \(\boldsymbol{y}_j\) informing further feature extraction for \(\boldsymbol{z}_{j+1}\). The iterative process continues until the accuracy of the majority vote \(a(\boldsymbol{y}_j, \boldsymbol{\bar{y}})\) stabilizes (i.e. shows changes less than a given threshold \(\delta\)) or passes a target threshold (e.g., 0.9). At this point, the best instruction \(\boldsymbol{z}^*\) and the filtered posts \(\boldsymbol{X}'\) are produced as outputs. The iterative refinement ensures that the instruction increasingly incorporates linguistic patterns, thus improving the LLMs' ability to distinguish authentic transit feedback from spurious references. The pseudo-code describing the instruction refinement is shown in \hyperref[alg:alg1]{Algorithm~\ref{alg:alg1}}.
+\begin{algorithm}
+\caption{Iterative Instruction Refinement for LLM-based Filtering}
+\label{alg:alg1}
+\KwIn{Social media posts $\boldsymbol{X} = \{\boldsymbol{x}_1, \ldots, \boldsymbol{x}_N\}$; Number of LLMs $K$ (odd); Ground truth labels $\boldsymbol{\bar{y}}$; Convergence threshold $\delta$; Max iterations $J$}
+\KwOut{Identified transit-related posts $\boldsymbol{X}'$; Optimal instruction $\boldsymbol{z}^*$}
+Initialize $j \leftarrow 1$, $\boldsymbol{z}_j \leftarrow \emptyset$, prev\_acc $\leftarrow 0$, converged $\leftarrow$ False\;
+
+\While{$j \leq J$ \textbf{and} \textbf{not} converged}{
+    \For{$k = 1$ \textbf{to} $K$}{
+        $\boldsymbol{y}_{k,j} \leftarrow \theta_k(\boldsymbol{X}|\boldsymbol{z}_j)$ \tcp*{LLM predictions}
+    }
+
+    $\boldsymbol{y}_j \leftarrow \text{MajorityVote}(\{\boldsymbol{y}_{1,j}, \ldots, \boldsymbol{y}_{K,j}\})$\;
+    curr\_acc $\leftarrow \frac{1}{N}\sum_{i=1}^N \mathbb{I}(y_{j,i} = \bar{y}_i)$ \tcp*{Calculate accuracy}
+
+    \eIf{$|\text{curr\_acc} - \text{prev\_acc}| < \delta$ \textbf{or} curr\_acc $\geq 0.9$}{
+        converged $\leftarrow$ True\;
+    }{
+        $\boldsymbol{X}' \leftarrow \{\boldsymbol{x}_i \in \boldsymbol{X} | y_{j,i} = 1\}$ \tcp*{transit-related post samples}
+        $\boldsymbol{z}_{j+1} \leftarrow \text{ComposePrompt}(\text{ExtractFeatures}(\boldsymbol{X}'))$\;
+        $j \leftarrow j + 1$\;
+        prev\_acc $\leftarrow$ curr\_acc\;
+    }
+}
+ $\boldsymbol{X}' \leftarrow \{\boldsymbol{x}_i \in \boldsymbol{X} | y_{j,i} = 1\}$\;
+$\boldsymbol{z}^* \leftarrow \boldsymbol{z}_j$\;
+
+\Return $\boldsymbol{X}', \boldsymbol{z}^*$\;
+\end{algorithm}
+
+Accurate extraction of spatio-temporal features forms the foundation for reliable transit satisfaction analysis. While for each microblog post $\boldsymbol{x}_i$ the timestamp $t_i$ can be directly extracted from the post itself, we develop a multi-stage geoparsing framework with topological constraints to extract the spatial information from the   posts through the following three  key steps.   \textbf{Step 1: Candidate generation.} We use  a bi-directional LSTM-CRF model  pre-trained on   a  custom transit corpus containing station aliases and landmark associations  to identify geographical entities in the post. This model leverages the sequential nature of text to capture contextual information that helps distinguish geographical references from other named entities, producing a set of candidate stations $\{v^{(1)}, v^{(2)}, \ldots\} \subseteq V$ for each post $\boldsymbol{x}_i$. \textbf{Step 2: Composite scoring.} Each candidate $v$ is then scored through a composite confidence function that maps it against  the metro network $G=(V,E)$, such as the one shown in \hyperref[fig:SZ_network]{Fig.\,\ref{fig:SZ_network}}:
+\begin{equation}
+c(v) = \alpha \cdot f_{\text{edit}}(v,\boldsymbol{x}_i) + \beta \cdot f_{\text{co-occur}}(v,\boldsymbol{x}_i) + \gamma \cdot f_{\text{reachability}}(v,G),
+\end{equation}
+where  $(\alpha,\beta,\gamma)=(0.4,0.3,0.3)$ are determined via grid search. The three component scores are defined as follows: Specifically, $f_{\text{edit}}(v, \boldsymbol{x}_i) \in [0,1]$ is a normalized edit-distance similarity between the station name $v$ (and its registered aliases) and the closest character span in $\boldsymbol{x}_i$; $f_{\text{co-occur}}(v, \boldsymbol{x}_i) \in [0,1]$ is a normalized pointwise mutual information (PMI) score between $v$ and the other content tokens in $\boldsymbol{x}_i$, computed from a transit-corpus  co-occurrence   matrix; and $f_{\text{reachability}}(v, G)$ is a topology-aware plausibility prior, defined as
+\begin{equation}
+f_{\text{reachability}}(v, G) =
+\begin{cases}
+1 & \text{if } v \text{ is reachable from any other candidate in } G \text{ within 3 transfers,}\\
+0.5 & \text{if } v \text{ is isolated (no other candidates were proposed for } \boldsymbol{x}_i\text{),}\\
+0 & \text{otherwise.}
+\end{cases}
+\label{eq:freach}
+\end{equation}
+This captures the intuition that the mentioned stations are more likely to be correctly identified if they form a geographically consistent collection with other stations mentioned in the same post. \textbf{Step 3: Top-candidate selection.} The ``confirmed station'' $v_j^* \in V$ for post $\boldsymbol{x}_i$ is defined as the candidate with the highest composite score, $v_j^* = \arg\max_{v} c(v)$. This hard selection is used in Track~1 (binary classification with concatenation-based fusion). In Track~2 (three-class classification with the EG-ST encoder, Section~\ref{sec:egst}), the full candidate set $\mathcal{C}(\boldsymbol{x}_i)$ is retained and a soft multi-candidate attention mechanism replaces hard selection. The final step performs hierarchical encoding of   this confirmed station $v_j^* \in V$  into multi-dimensional features. Each location is encoded as:
+\begin{equation}
+l_i = [\text{station ID}, \text{metro line ID}, \text{node ID in}~G]
+\end{equation}
+\begin{figure}[pos=htbp]
+ \centering
+\includegraphics[width=0.8\textwidth]{figs/shenzhen_metro_map.pdf}
+\caption{The metro network of Shenzhen  (topology as of the study period, 2019--2023) }\label{fig:SZ_network}
+\end{figure}
+\subsection{Spatio-temporal information embedding for sentiment classification}\label{sec:SatisfMethod}
+After applying the instruction-guided filtering model described in Section~\ref{sec:filtering}, which produces a refined collection of transit-related social media posts represented as $\boldsymbol{X}'$, the next objective is the accurate evaluation of passenger satisfaction reflected in this data collection. Section~\ref{sec:filtering} focused on ensuring that the analyzed posts genuinely reflect passenger experiences by minimizing false positives. Here, this section describes the task of correctly determining the sentiment conveyed in these real posts. Observing that conventional sentiment analysis models overlook important spatial and temporal contexts inherent in transit feedback (e.g., the specific location of a transit station or the time of day a comment is made), which can influence passenger attitudes, we present a spatio-temporal tuning mechanism to improve the assessment in the TranSenti model. To fill this gap, we integrate spatio-temporal embeddings into a pre-trained RoBERTa model to facilitate a more accurate and contextualized assessment of passenger satisfaction from filtered social media posts ($\boldsymbol{X}'$).
+
+ We employ RoBERTa \citep{liu2019roberta}
+to obtain contextualized representations of each filtered transit-related post. The final-layer hidden states are pooled via a triple pooling strategy---CLS token output, mean pooling, and max pooling---and concatenated to form a comprehensive text representation $\boldsymbol{h}_{\text{text}} \in \mathbb{R}^{3d}$. This multi-faceted pooling captures both global semantics and local salient features of passenger feedback, enhancing the model's ability to discern nuanced sentiments.\label{sec:egst} A key limitation of na\"ive spatio-temporal encoding is the \emph{anchor mismatch} problem: the time and location recorded in a social media post (i.e.,  when and where the   user posted) may differ from the time and location of the actual transit event that triggered the sentiment. A commuter may post about a crowded morning train several hours later from home. We therefore propose the \textbf{Event-Grounded Spatio-Temporal (EG-ST) Encoder}, which infers the likely event time and station, then encodes those grounded signals rather than raw posting metadata. The spatial encoder combines three complementary representations for each candidate station $v \in \mathcal{C}(\boldsymbol{x}_i)$: \textbf{(1) Continuous coordinate encoding (Space2Vec).} Instead of discrete station-ID embeddings, we encode each station's geographic coordinates $(lat_v, lon_v)$ via learnable multi-scale Fourier features \citep{mai2020multi}:
+\begin{equation}
+\text{Space2Vec}(lat, lon) = \bigl[\sin(\boldsymbol{\omega}^{lat} \cdot lat + \boldsymbol{\phi}^{lat});\; \cos(\boldsymbol{\omega}^{lat} \cdot lat + \boldsymbol{\phi}^{lat});\; \sin(\boldsymbol{\omega}^{lon} \cdot lon + \boldsymbol{\phi}^{lon});\; \cos(\boldsymbol{\omega}^{lon} \cdot lon + \boldsymbol{\phi}^{lon})\bigr]
+\end{equation}
+where   $\boldsymbol{\omega}, \boldsymbol{\phi}$ are learnable frequency and phase parameters initialized to cover spatial scales from $\sim$100\,m to $\sim$100\,km, enabling the model to capture both local station neighborhoods and city-wide spatial patterns. \textbf{(2) Graph positional encoding.} Learnable station embeddings are propagated through the metro network topology via a 2-hop normalized adjacency $\hat{A}^2$ \citep{kipf2017semi}, so that topologically proximate stations  (e.g.,   adjacent stops on the same line) share similar representations even before any task-specific training. \textbf{(3) POI semantic embedding.} The functional context of each station's catchment area (500\,m radius) is encoded from point-of-interest (POI) distributions across 10 categories (commercial, residential, education, transportation, food, healthcare, entertainment, government, industrial, other). These features capture that, for example, a station in a commercial district is likely to attract different complaint types than one in a residential area. The three components are concatenated and projected to a unified spatial representation $\boldsymbol{e}^{spatial}_v \in \mathbb{R}^{d_s}$ for each candidate station $v$. Rather than committing to a single hard-selected station (which may be incorrect), we maintain a candidate set $\mathcal{C}(\boldsymbol{x}_i) = \{v_1, \ldots, v_M\}$ extracted from the post text and compute a text-conditioned soft attention:
+\begin{equation}
+\alpha_m = \frac{\exp\bigl(\boldsymbol{q}_i^\top \boldsymbol{e}^{spatial}_{v_m} / \sqrt{d_s}\bigr)}{\sum_{j=1}^{M} \exp\bigl(\boldsymbol{q}_i^\top \boldsymbol{e}^{spatial}_{v_j} / \sqrt{d_s}\bigr)}, \quad \boldsymbol{s}_i = \sum_{m=1}^{M} \alpha_m \, \boldsymbol{e}^{spatial}_{v_m}
+\end{equation}
+where   $\boldsymbol{q}_i = \boldsymbol{W}_q \boldsymbol{h}_{\text{text}}$ is a query derived from the text representation and $M=5$ is the maximum number of candidates. This mechanism allows the model to distribute attention across multiple plausible stations rather than relying on a single noisy extraction. The temporal encoder addresses the posting-time vs.\ event-time mismatch through three components: \textbf{(1) Event time extraction.} A rule-based extractor identifies temporal expressions in the Chinese text---both explicit (e.g., \emph{z\v{a}oshang b\={a} di\v{a}n} `morning 8 o'clock', \emph{xi\`{a}w\v{u} s\={a}n di\v{a}n} `afternoon 3 o'clock') and implicit  (e.g.,   \emph{g\={a}ng xi\`{a} d\`{i}ti\v{e}} `just got off metro' $\to$ $\sim$0--30\,min before posting; \emph{z\v{a}o g\={a}of\={e}ng} `morning rush' $\to$ 7:00--9:00)---to estimate the actual transit event time $\hat{t}^{event}_i$. \textbf{(2) Time2Vec encoding.} Both the estimated event time $\hat{t}^{event}_i$ and the post-event lag $\Delta t_i = t^{post}_i - \hat{t}^{event}_i$ are encoded via learnable periodic functions \citep{kazemi2019time2vec}:
+\begin{equation}
+\text{Time2Vec}(\tau)[j] = \begin{cases} \omega_0 \tau + \phi_0 & j = 0 \text{ (linear trend)} \\ \sin(\omega_j \tau + \phi_j) & j > 0 \text{ (periodic)} \end{cases}
+\end{equation}
+The learnable frequencies $\omega_j$  allow the model to   discover relevant periodicities (e.g., commute peaks, weekend patterns) from data, providing a richer temporal representation than discrete calendar features alone. \textbf{(3) Calendar features.} Hour-of-day, day-of-week embeddings and binary flags (peak hour, weekend, COVID-lockdown window) provide explicit calendar context. All temporal features are concatenated and projected to $\boldsymbol{t}_i \in \mathbb{R}^{d_t}$.\label{sec:xattn} Unlike conventional multimodal fusion that concatenates modality representations \emph{after} the text encoder (which limits the interaction  to a single   fusion point), we adopt a \textbf{Gated Cross-Attention} mechanism inspired by the Flamingo architecture \citep{alayrac2022flamingo}~
+that injects spatiotemporal context \emph{into} the intermediate layers of the text encoder. This allows each text token to selectively attend to relevant spatiotemporal features, creating token-level conditioning rather than sequence-level concatenation. The spatial representation $\boldsymbol{s}_i$ and temporal representation $\boldsymbol{t}_i$ are first projected and combined into a set of $N_c = 4$ context tokens $\boldsymbol{C}_i = [\boldsymbol{c}_1, \ldots, \boldsymbol{c}_{N_c}] \in \mathbb{R}^{N_c \times d_c}$, where two tokens are spatial and temporal projections, and two additional tokens are learned mixtures that capture cross-modal interactions. At designated BERT layers $\ell \in \{8, 9\}$ (chosen to allow both lower-level spatial pattern matching and higher-level temporal reasoning), a   cross-attention block is applied after the standard self-attention:
+\begin{equation}
+\boldsymbol{H}^{(\ell)} \leftarrow \boldsymbol{H}^{(\ell)} + \tanh(\alpha_\ell) \cdot \text{CrossAttn}\bigl(\boldsymbol{H}^{(\ell)},\; \boldsymbol{C}_i\bigr)
+\end{equation}
+where   $\boldsymbol{H}^{(\ell)} \in \mathbb{R}^{s \times d}$ are the hidden states at layer $\ell$, $\alpha_\ell$ is a learnable scalar gate initialized to $0.5$ (so $\tanh(0.5) \approx 0.46$), and $\text{CrossAttn}(\boldsymbol{H}^{(\ell)}, \boldsymbol{C}_i)$ denotes standard multi-head cross-attention with text hidden states as queries ($\boldsymbol{Q} = \boldsymbol{H}^{(\ell)}\boldsymbol{W}_Q$) and spatiotemporal context tokens as keys and values ($\boldsymbol{K} = \boldsymbol{C}_i\boldsymbol{W}_K$, $\boldsymbol{V} = \boldsymbol{C}_i\boldsymbol{W}_V$):
+\begin{equation}
+\text{CrossAttn}(\boldsymbol{H}^{(\ell)}, \boldsymbol{C}_i) = \text{softmax}\!\left(\frac{\boldsymbol{Q}\boldsymbol{K}^\top}{\sqrt{d/H}}\right)\boldsymbol{V}
+\end{equation}
+with $H = 8$ attention heads. The $\tanh$ gate serves two purposes: (1) it bounds the contribution magnitude, preventing destabilization of the pretrained representations, and (2) it provides an interpretable measure of how much spatiotemporal context the model learns to use at each layer. During training, the gates converge from their initial value of $\sim$0.46 to stable values around $\sim$0.16 (layer~8) and $\sim$0.13 (layer~9), indicating that the model uses spatiotemporal context moderately rather than aggressively. The slightly larger gate at layer~8 than layer~9 suggests stronger contextual modulation at the earlier injected layer, but we do not interpret the two scalar gates as a clean decomposition of spatial versus temporal importance. After the cross-attention-augmented BERT encoding, the final hidden states are pooled via the triple pooling strategy (CLS + mean + max) described earlier, producing $\boldsymbol{h}_{\text{text}} \in \mathbb{R}^{3d}$, which is passed through a two-layer classifier:
+\begin{equation}
+\boldsymbol{y}_i = \text{softmax}\bigl(\boldsymbol{W}_2 \cdot \text{GELU}(\boldsymbol{W}_1 \boldsymbol{h}_{\text{text}} + \boldsymbol{b}_1) + \boldsymbol{b}_2\bigr) \in \mathbb{R}^{C}
+\end{equation}
+where $C = 3$ for the three-class setting (negative, neutral, positive). In the revised framework, we extend from binary classification to three-class classification to provide more nuanced sentiment understanding. The training objective is focal cross-entropy loss with inverse-frequency class weights to handle the class imbalance (60.8\% negative, 15.2\% neutral, 24.0\% positive in the expanded dataset of $N = 6{,}221$). To prevent overfitting, the BERT backbone is partially frozen (first 8 of 12 transformer layers), keeping the cross-attention modules and upper BERT layers ($\sim$33M of $\sim$107M total parameters) trainable. The cross-attention parameters use a learning rate of $5 \times 10^{-4}$, the unfrozen BERT layers use $2 \times 10^{-5}$,  and   the task-specific head uses $1 \times 10^{-3}$.
+\begin{figure}[pos=htbp]
+ \centering
+ \resizebox{0.95\textwidth}{!}{%
+\begin{tikzpicture}[
+    >=stealth,
+    node distance=0.6cm and 0.8cm,
+    block/.style={rectangle, draw, rounded corners=2pt, minimum height=0.7cm,
+                  align=center, font=\small},
+    module/.style={rectangle, draw, rounded corners=4pt, minimum height=1.0cm,
+                   align=center, font=\small\bfseries, minimum width=2.8cm},
+    input/.style={rectangle, draw, dashed, rounded corners=2pt, minimum height=0.6cm,
+                  align=center, font=\footnotesize, fill=gray!10},
+    xattn/.style={rectangle, draw, rounded corners=3pt, minimum height=0.7cm,
+                  align=center, font=\small, fill=purple!12, minimum width=3.8cm},
+    arrow/.style={->, thick},
+    garrow/.style={->, thick, color=black!60},
+    inject/.style={->, thick, color=purple!70, dashed},
+]
+
+% ── BERT Encoder (left column) ──
+\node[input, minimum width=4cm] (text_in) {Post text $\boldsymbol{x}_i$};
+\node[block, fill=blue!8, below=0.4cm of text_in, minimum width=4cm] (emb) {BERT Embeddings};
+\node[module, fill=blue!10, below=0.4cm of emb, minimum width=4cm, minimum height=0.8cm] (frozen) {Layers 0--7 (frozen)};
+\node[module, fill=blue!20, below=0.4cm of frozen, minimum width=4cm, minimum height=0.8cm] (layer8) {Layer 8};
+\node[xattn, below=0.3cm of layer8] (xattn8) {$\boldsymbol{H}^{(8)} \mathrel{+}= \tanh(\alpha_8) \cdot \mathrm{CrossAttn}$};
+\node[module, fill=blue!20, below=0.3cm of xattn8, minimum width=4cm, minimum height=0.8cm] (layer9) {Layer 9};
+\node[xattn, below=0.3cm of layer9] (xattn9) {$\boldsymbol{H}^{(9)} \mathrel{+}= \tanh(\alpha_9) \cdot \mathrm{CrossAttn}$};
+\node[module, fill=blue!25, below=0.3cm of xattn9, minimum width=4cm, minimum height=0.8cm] (upper) {Layers 10--11 (fine-tuned)};
+\node[block, fill=blue!8, below=0.4cm of upper, minimum width=4cm] (pool) {Triple Pool (CLS + Mean + Max)};
+
+\draw[arrow] (text_in) -- (emb);
+\draw[arrow] (emb) -- (frozen);
+\draw[arrow] (frozen) -- (layer8);
+\draw[arrow] (layer8) -- (xattn8);
+\draw[arrow] (xattn8) -- (layer9);
+\draw[arrow] (layer9) -- (xattn9);
+\draw[arrow] (xattn9) -- (upper);
+\draw[arrow] (upper) -- (pool);
+
+% ── ST Context Encoder (right column) ──
+\node[module, fill=green!15, right=3cm of frozen, minimum width=3.2cm, minimum height=0.9cm] (spatial_mod) {Spatial Grounding};
+\node[block, fill=green!8, above=0.3cm of spatial_mod, minimum width=3.2cm] (spatial_enc) {Space2Vec + Graph PE\\+ POI + Station Attn};
+\node[input, above=0.3cm of spatial_enc, minimum width=3.2cm] (spatial_in) {Candidates $(v_1, \ldots, v_K)$};
+
+\node[module, fill=orange!15, below=1.0cm of spatial_mod, minimum width=3.2cm, minimum height=0.9cm] (temporal_mod) {Temporal Grounding};
+\node[block, fill=orange!8, below=0.3cm of temporal_mod, minimum width=3.2cm] (time_enc) {Time2Vec + Calendar};
+\node[input, below=0.3cm of time_enc, minimum width=3.2cm] (temporal_in) {$\hat{t}^{\mathrm{event}}_i$, $\Delta t_i$, hour, dow};
+
+\draw[arrow] (spatial_in) -- (spatial_enc);
+\draw[arrow] (spatial_enc) -- (spatial_mod);
+\draw[arrow] (temporal_in) -- (time_enc);
+\draw[arrow] (time_enc) -- (temporal_mod);
+
+% ── Context Token Generator ──
+\node[module, fill=purple!20, minimum width=3.2cm, minimum height=0.9cm]
+    at ($(spatial_mod.south)!0.5!(temporal_mod.north)$) (ctx_enc) {ST Context Encoder\\($N_c = 4$ tokens)};
+
+\draw[arrow] (spatial_mod) -- (ctx_enc);
+\draw[arrow] (temporal_mod) -- (ctx_enc);
+
+% ── Cross-attention injection arrows (separate routing to avoid overlap) ──
+\coordinate (inject_mid) at ([xshift=-0.6cm]ctx_enc.west);
+\draw[inject] (ctx_enc.west) -- (inject_mid) |- node[left, font=\tiny, pos=0.75, color=purple!70]{$\boldsymbol{C}_i$} (xattn8.east);
+\draw[inject] (ctx_enc.west) -- ++(-1.0,0) |- node[left, font=\tiny, pos=0.75, color=purple!70]{$\boldsymbol{C}_i$} (xattn9.east);
+
+% ── Gate annotations (above xattn boxes, ≥0.4cm clearance from arrows) ──
+\node[font=\tiny, color=purple!70, above right=0.05cm and 0.5cm of xattn8.east, anchor=south west] {$\alpha_8 \!\to\! 0.16$};
+\node[font=\tiny, color=purple!70, above right=0.05cm and 0.5cm of xattn9.east, anchor=south west] {$\alpha_9 \!\to\! 0.13$};
+
+% ── Classifier (bottom) ──
+\node[module, fill=red!12, below=0.6cm of pool, minimum width=3.5cm, minimum height=0.8cm] (cls) {3-Class Classifier};
+\node[block, fill=red!5, below=0.4cm of cls] (out) {$[p_{\mathrm{neg}},\; p_{\mathrm{neutral}},\; p_{\mathrm{pos}}]$};
+
+\draw[arrow] (pool) -- (cls);
+\draw[arrow] (cls) -- (out);
+
+% ── Dashed grouping boxes ──
+\begin{scope}[on background layer]
+\node[draw=blue!50!black, dashed, rounded corners=6pt,
+      fit=(text_in)(emb)(frozen)(layer8)(xattn8)(layer9)(xattn9)(upper)(pool),
+      inner sep=6pt] (bert_box) {};
+\node[font=\scriptsize, blue!50!black, anchor=south east] at (bert_box.north west) {\textit{Text Encoder with Cross-Attention Injection}};
+\node[draw=green!50!black, dashed, rounded corners=6pt,
+      fit=(spatial_in)(spatial_enc)(spatial_mod),
+      inner sep=6pt] (spatial_box) {};
+\node[font=\scriptsize, green!50!black, anchor=south east] at (spatial_box.north west) {\textit{Spatial}};
+\node[draw=orange!60!black, dashed, rounded corners=6pt,
+      fit=(temporal_in)(time_enc)(temporal_mod),
+      inner sep=6pt] (temporal_box) {};
+\node[font=\scriptsize, orange!60!black, anchor=south west] at (temporal_box.north east) {\textit{Temporal}};
+\end{scope}
+
+\end{tikzpicture}%
+}
+\caption{Architecture of the EG-ST model with Gated Cross-Attention (Flamingo paradigm). The spatial grounding module encodes candidate stations via Space2Vec, graph topology, and POI semantics. The temporal grounding module uses Time2Vec encoding of inferred event time and post-event lag with calendar features. Both are projected into $N_c = 4$ context tokens and injected into BERT layers~8 and~9 via cross-attention with learnable gates $\alpha_\ell$. Gate values converge to $\sim$0.16 (layer~8) and $\sim$0.13 (layer~9), suggesting stronger contextual modulation at the earlier injected layer, though we do not interpret the two gates as a clean spatial-versus-temporal decomposition. The triple-pooled output feeds a three-class classifier.} \label{fig:spatiotemporal_RoBERTa}
+\end{figure}
+\section{Case study}\label{sec:experiments}
+\subsection{Data collection and preprocessing}
+
+ The dataset used in this study consists of Sina Weibo posts   from  a major Chinese social media platform similar to Twitter,  widely used to share updated news. Data were collected by   querying posts containing the keywords ``metro'' and ``subway'' (and their Chinese equivalents) and restricting  the spatial scope to Shenzhen, a major city with a highly developed metro   network. This yielded an initial  set of 512  {,} 738  raw  Sina Weibo posts created between January 2019 and   mid-2023. After removing exact duplicates, reposts without added content, and empty-text records, 437{,}156 posts remained. This deduplicated corpus is the data source used throughout the paper, including Figure~\ref{fig:GeneralVsSevice}~and the event-matching analysis in Section~\ref{sec:experiments}, and is therefore the authoritative denominator for all subsequent statistics. We then applied a preprocessing pipeline to prepare the text for analysis. URLs,  @  -mentions, hashtags,  and non-Chinese characters   unrelated to transit satisfaction were removed. The cleaned text was tokenized using  Qwen2.5, which is   for Chinese word segmentation. Traditional Chinese characters were converted into  simplified characters to   achieve homogeneity.
+
+A  random sample of 4  {,} 500 posts was   drawn from the 437{,}156-post corpus and manually labeled by  two domain experts with a 95\% inter-annotator agreement rate; remaining discrepancies were resolved through discussion. Each post was annotated along two orthogonal dimensions: (a) whether it is about transit service (\emph{filtering label}), and (b) its sentiment toward the transit service if transit-related, in one of three categories: Negative, Neutral, or Positive (\emph{sentiment label}). The resulting labeled distributions are summarized in Table~\ref{tab:class_distribution}~and are used as ground truth throughout the paper. Two properties of this distribution affect the interpretation of the results in Section~\ref{sec:experiments}: First, the filtering task is moderately imbalanced toward non-transit posts. Second, the sentiment task is \emph{strongly} imbalanced toward the negative class (84.3\% Negative vs.\ 15.7\% Positive in the binary subset). A trivial majority-class baseline (predict all Negative) therefore achieves 84.3\% accuracy but only F1(macro) = 0.457, because it has zero recall on the minority Positive class. This makes the minority-class performance the correct quantity to evaluate, and the class imbalance makes the task \emph{harder}, not easier.
+\begin{table}[htbp]
+\centering
+\caption{Class distribution of the manually labeled subset (4{,}500 posts) and corresponding majority-class baselines. Binary sentiment excludes neutral posts. Boldface marks the majority class in the binary sentiment subset.}
+\label{tab:class_distribution}
+\begin{tabular}{llrr}
+\toprule
+Task & Class & Count & Percentage \\
+\midrule
+\multirow{2}{*}{Filtering ($N=4500$)} & Transit-related & 1{,}719 & 38.2\% \\
+                                        & Non-transit & 2{,}781 & 61.8\% \\
+\midrule
+\multirow{3}{*}{Sentiment, full ($N=1719$)} & Negative & 1{,}338 & 77.8\% \\
+                                             & Neutral  & 132 & 7.7\% \\
+                                             & Positive & 249 & 14.5\% \\
+\midrule
+\multirow{2}{*}{Sentiment, binary ($N=1587$)} & Negative & 1{,}338 & \textbf{84.3\%} \\
+                                                & Positive & 249 & 15.7\% \\
+\midrule
+\multicolumn{2}{l}{Majority-class baseline (sentiment, binary)} & Acc = 0.843 & F1(macro) = 0.457 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The filtering and sentiment  ground-truth   labels are the targets against which all models in Section~\ref{sec:experiments}~are evaluated.
+\subsection{Experiment settings}
+ The TranSenti framework is created by combining LLMs with spatio-temporal context.   For filtering, a  mixture-of-experts architecture   uses four LLMs (GPT-5.4, DeepSeek-Chat, MiniMax-M2.7, and GLM-4.7), each queried in  zero-shot mode   with the domain-adapted instruction from Algorithm~\ref{alg:alg1}. Individual judgments are   combined through majority vote. A stratified evaluation subset of 1{,}000 posts is used for the filtering ablation (Section~\ref{sec:filtering_results}).  For sentiment analysis,   we evaluate two experimental tracks. \textbf{Track~1 (binary, $N = 1{,}587$):} Four RoBERTa variants using XLM-RoBERTa-base  (125M parameters)  with concatenation-based  spatio-temporal   fusion, plus an STG-BERT variant using BERT-base-Chinese as the backbone, all under 5-fold stratified CV with bootstrap CIs and McNemar tests. \textbf{Track~2 (three-class, $N = 6{,}221$):} BERT-base-Chinese, EG-ST with concatenation fusion,  and   EG-ST-XAttn with Gated Cross-Attention injection, under 5-fold stratified CV (IID) and Leave-Line-Out, our out-of-distribution (OOD) protocol. The expanded 6{,}221-sample dataset is constructed by semi-automatic labeling with DeepSeek-Chat and manual verification (Section~\ref{sec:egst_results}). Across both tracks, text  embeddings are obtained   via a triple-pooling strategy (CLS + mean + max) producing a $3 \times 768 = 2{,}304$-dimensional text vector. Spatial features use Space2Vec coordinate encoding, graph positional encoding, and POI semantics ($d_s = 64$); temporal features use Time2Vec event-time encoding with calendar embeddings ($d_t = 64$). In Track~1, spatio-temporal features  are concatenated with   text embeddings to form a $2{,}432$-dimensional input to the classifier. In Track~2 (EG-ST-XAttn),  spatio-temporal   features are projected into $N_c = 4$ context tokens and injected into BERT layers 8 and 9 via cross-attention (Section~\ref{sec:xattn}). Training uses AdamW with differential learning rates (backbone: $2 \times 10^{-5}$; cross-attention modules: $5 \times 10^{-4}$; classifier head: $1 \times 10^{-3}$), batch size  16,  and early stopping   over a maximum of  10   epochs. Track~1 uses binary cross-entropy loss; Track~2 uses focal cross-entropy with inverse-frequency class weights.
+
+ To test the effectiveness of TranSenti, we   compare  it with several  baseline methods for   filtering: (i)~keyword-based filtering using a curated list of transit terms; (ii)~individual LLM  zero-shot   classifiers (GPT-5.4, DeepSeek-Chat, MiniMax-M2.7, GLM-4.7); and   (iii)~a majority-vote ensemble without instruction refinement. The full workflow adds iterative instruction refinement and, optionally, the KL alignment module (Section~\ref{sec:filtering}). The four ablation configurations are evaluated on the same stratified 1{,}000-post subset (Table~\ref{tab:filtering_performance}).  In the satisfaction analysis, baseline models refer to those  originally designed for general sentiment analysis   or lightweight text classification, without transit-specific adaptation. Because our text is Chinese Sina Weibo rather than English Twitter, we intentionally avoid English-only Twitter-pretrained baselines such as the original BERTweet~\citep{nguyen2020bertweet}~
+and TweetNLP~\citep{camacho2022tweetnlp}, which would evaluate unfairly on Chinese text. Instead we evaluate three concrete baselines that are all applicable to Chinese text and that cover a spread of model capacities: The first is a \textbf{fastText-style} character $n$-gram classifier using character $n$-grams ($n\in\{2,\ldots,5\}$) with TF-IDF weighting and class-balanced logistic regression, which mirrors the fastText philosophy of lightweight sub-word features without pinning a specific binary dependency~\citep{joulin2017bag}. The second is  a  \textbf{Bi-LSTM} consisting of a 2-layer bidirectional LSTM over trainable character embeddings with masked mean pooling and a class-weighted cross-entropy loss to handle the 84.3\%/15.7\% imbalance~\citep{mahadevaswamy2023sentiment}. The third is \textbf{BERT-base-Chinese}, a pre-trained Chinese BERT backbone  fine-tuned   for binary sentiment classification, intended as a Chinese-language analog of BERTweet. Our proposed models (RoBERTa Base, RoBERTa w/ Spatial, RoBERTa w/ Temporal, and the full STG-BERT) use the multilingual XLM-RoBERTa base as the text backbone so that they also handle Chinese text competently. All baselines and proposed models are evaluated under the \emph{same} 5-fold stratified cross-validation splits, the \emph{same} bootstrap confidence-interval computation, and the \emph{same} McNemar test against a majority-class baseline, so that the numbers reported in Table~\ref{tab:sentiment_cv}~and Table~\ref{tab:baselines_cv}~are directly comparable.
+
+Performance   was  evaluated using a test   set with manually annotated  ground-truth   labels for the filtering task (transit-related vs.\ non-transit) and the sentiment task (positive vs.\ negative, and later negative/neutral/positive). The performance metrics include accuracy, precision, recall, and F1-score. In filtering, accuracy captures overall correctness, while precision and recall measure the model's ability to identify genuine transit-related  posts and avoid false positives. For   sentiment classification, the same metrics measure how well the model distinguishes positive, neutral, and negative sentiment.
+\subsection{Results of passenger feedback filtering} \label{sec:filtering_results}
+ This subsection presents   a controlled evaluation of the  proposed hybrid filtering   workflow against a keyword baseline and individual LLM baselines. Applying the full filtering pipeline to the 437{,}156-post corpus yields a large subset of posts that are classified  as transit-related;  \hyperref[fig:filtering_results]{Fig.~\ref{fig:filtering_results}} shows a word cloud map   of  the most frequently mentioned topics in   that subset, classified according to different service dimensions.
+\begin{figure}[pos=htbp]
+     \centering
+    \includegraphics[width=0.7\textwidth]{figs/wordcloud.pdf}
+    \caption{Word cloud of identified transit-related posts. }
+    \label{fig:filtering_results}
+\end{figure}
+
+To evaluate   filtering accuracy under the separable-ablation protocol described above, we draw a stratified evaluation  subset of 1  {,} 000   posts from the 4{,}500-post labeled dataset,   with 38 \%  transit-related and 62\% non-transit in accordance with the overall labeling distribution. Every post is classified by four LLMs (GPT-5.4, DeepSeek-Chat, MiniMax-M2.7, and GLM-4.7), and   the per-post decisions of each LLM are stored for auditability. Along with the keyword baseline and the four single-LLM runs, we evaluate four ensemble configurations corresponding to the four corners of the (instruction refinement $\times$ KL alignment) ablation grid. On this enriched evaluation subset, 99.5\% of posts mention at least one transit keyword. Distinguishing ``post about transit service experience'' from ``post that casually mentions transit'' is therefore genuinely hard and cannot be solved by surface-level keyword matching; this is reflected in the keyword baseline's F1(macro) of only 0.275 (Table~\ref{tab:filtering_performance}). Table~\ref{tab:filtering_performance}~reports the performance of all methods on the  1 {,}000-post evaluation subset. We report accuracy, F1(macro), and the per-class F1 scores, so that the behavior on both the transit and non-transit classes is fully visible.
+\begin{table}[ht]
+\centering
+\caption{Performance comparison of transit-related post filtering methods  on the 1{,}000-post stratified evaluation subset. Metrics are accuracy, F1(macro), and per-class F1 for the transit (T) and non-transit (NT) classes. The (Inst, KL) columns indicate the ablation configuration: instruction refinement (Inst) and KL alignment (KL). }
+\label{tab:filtering_performance}
+  \small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccccc}
+ \toprule
+Method &   Inst  &   KL & Accuracy & F1(macro) &   F1(T)  &   F1(NT)  \\
+\midrule
+  Keyword baseline        &   --  &   --  &   0.379  &   0.275 & 0.550 & 0.000  \\
+  GPT-5.4 (single)        &   --  &   --  &   0.396  &   0.307 & 0.555 & 0.059  \\
+  DeepSeek-Chat (single)  &   --  &   --  &   0.414  &   0.334 & 0.565 & 0.104  \\
+  MiniMax-M2.7 (single)   &   --  &   --  &   0.582  &   0.574 & 0.633 & 0.514  \\
+  GLM-4.7 (single)        &   --  &   --  &   \textbf{0.631}  &   \textbf{0.622} & 0.562 & \textbf{0.681} \\
+\midrule
+Mixture w/o Inst w/o KL   & $\times$     & $\times$     & 0.577 & 0.566 & 0.634 & 0.498 \\
+\textbf{Mixture w/ Inst w/o KL} & $\checkmark$ & $\times$     & \textbf{0.595} & \textbf{0.590} & \textbf{0.637} & \textbf{0.542}  \\
+Mixture w/   KL w/o Inst     &   $\times$      &   $\checkmark$  &   0.417  &   0.339 & 0.566 & 0.113  \\
+  Mixture w/ Inst w/ KL (Full)  &   $\checkmark$  &   $\checkmark$  &   0.443  &   0.384 & 0.574 & 0.194  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two observations from Table~\ref{tab:filtering_performance}~directly shape the claims made for this workflow. Comparing \emph{Mixture w/o Inst w/o KL} to \emph{Mixture w/ Inst w/o KL}, adding the iterative instruction-refinement loop improves F1(macro) from 0.566 to 0.590 (+2.4 pp) and accuracy from 0.577 to 0.595 (+1.8 pp). The per-class  F1 improvements are distributed across both classes (transit: 0.634 $\rightarrow$ 0.637; non-transit: 0.498 $\rightarrow$ 0.542), indicating that the domain-adapted instruction helps the ensemble reject borderline non-transit posts without sacrificing recall on transit posts. We therefore retain instruction refinement as a component of the workflow. Contrary to the theoretical motivation in Section~\ref{sec:filtering}, adding the KL alignment module \emph{degrades} accuracy in this evaluation. With instruction refinement already in place, adding KL alignment drops  F1(macro) from 0.590 to 0.384 ($-$20.6 pp). Applied without instruction refinement, KL alignment brings the ensemble from 0.566 to 0.339 ($-$22.7 pp). Because this contradicts the claim one would naturally expect from the Lagrangian formulation, we investigated the cause. The mechanism turns out to be empirical rather than theoretical: GPT-5.4  and   DeepSeek-Chat both over-predict ``transit-related'' at a 97--99\% positive rate on the enriched evaluation subset, so the per-pair KL divergences are dominated by the disagreement of the two balanced models (MiniMax-M2.7 and GLM-4.7). The alignment step therefore pulls the balanced models \emph{toward} the biased majority, which is the opposite of the desired behavior. We report this finding as-is and treat the KL alignment module as an optional diagnostic tool for future settings with more behaviorally diverse LLM pools, not as a default component of the workflow. More broadly, this negative result identifies a \emph{boundary condition} for consensus-based ensemble alignment: KL-divergence constraints are effective only when the participating models exhibit sufficiently diverse decision boundaries; when two or more models share a systematic bias (here, over-predicting the majority class), the alignment mechanism amplifies rather than corrects this bias. This insight is relevant to the broader LLM-ensemble literature and suggests that practitioners should audit per-model prediction distributions before applying consensus alignment.
+
+ The best single-LLM configuration, GLM-4.7, reaches F1(macro) = 0.622 on this subset, which is higher than any of the four ensemble variants. This is an honest negative result for the ensembling hypothesis in this specific setting and we report it as such. We therefore recommend a unified default for practitioners: instruction-refined ensembling \emph{without} the KL alignment step, or, when a single strong LLM is available and ensemble diversity is limited, that single LLM with a domain-refined instruction. The choice between the two should depend on the behavioral diversity of the available LLM pool, not on a blanket recommendation. The relatively large performance differences among the LLMs are plausible because this task is not generic topic classification: the enriched subset contains many posts with transit keywords, so the model must distinguish genuine service-experience reports from incidental mentions and must also calibrate negative decisions. GLM-4.7 is more balanced on this subset, whereas GPT-5.4 and DeepSeek-Chat over-predict the transit-related class at 97--99\%, which substantially lowers their non-transit F1. To understand the per-post behavior behind these aggregate numbers, we analyzed the decision records for the 1{,}000 evaluation posts. All four LLMs agreed on 446 posts (44.6\%), while 554 posts (55.4\%) had at least one model disagreement. Majority voting corrected 339 posts (33.9\%) where at least one individual LLM was wrong, but it also replaced a correct individual answer in 215 posts (21.5\%). This explains why the integrated LLM ensemble provides only a small improvement: majority voting can repair some individual errors, but it is not free, and the correction signal is weakened when multiple LLMs share the same bias, as GPT-5.4 and DeepSeek-Chat do in our setup.
+
+The iterative instruction-refinement procedure (Algorithm~\ref{alg:alg1}) uses the ground-truth labels of the evaluation posts to compute accuracy and decide when to stop, meaning that instruction optimization and performance evaluation share the same labeled pool. This is an acknowledged limitation: the reported filtering accuracies should be interpreted as upper bounds on out-of-sample performance rather than as strict held-out estimates. A cleaner protocol would use an independent calibration set for instruction optimization and a separate, untouched test set for final evaluation. We flag this for future work when a larger labeled filtering corpus becomes available. To quantify the optimistic bias introduced by the shared optimization/evaluation pool, we performed a post-hoc hold-out analysis: the 1{,}000-post evaluation subset was randomly split into 70\% development and 30\% test five times (stratified), and we report the mean test-set  F1(macro) across splits. The ensemble with instruction refinement achieves a hold-out F1(macro) of $0.563 \pm 0.011$, compared to the shared-pool estimate of 0.590---an optimistic bias of approximately 2.7~pp. GLM-4.7 alone achieves a hold-out F1(macro) of $0.616 \pm 0.008$, confirming that the single-model advantage is robust to the evaluation protocol.
+\subsection{Results of passenger satisfaction analysis}\label{sec:sentiment_results}\label{sec:egst_results}
+The detailed binary-classification results are provided in the supplementary material; here we summarize the key findings. We next evaluate the spatio-temporal RoBERTa sentiment model on  the   binary sentiment subset of 1{,}587 labeled posts (84.3\% Negative, 15.7\% Positive; see Table~\ref{tab:class_distribution}). To produce robust statistics on a labeled subset of this size, we use a 5-fold stratified cross-validation protocol, under which every labeled post is evaluated exactly once across folds. We additionally report bootstrap confidence intervals (1{,}000 resamples) and McNemar's test against a majority-class baseline~\citep{dror2018hitchhiker}, so that the scope of any significance claim is explicit. \label{sec:sentiment_cv} Table~\ref{tab:sentiment_cv}~reports the mean  F1(macro) and accuracy of the full model (STG-BERT) and three ablation variants across the 5 folds, along with bootstrap 95\% confidence intervals and the McNemar test against the majority-class baseline (predict-all-Negative).
+\begin{table}[ht]
+ \centering
+  \caption{5-fold stratified cross-validation results on the binary sentiment subset ($N=1{,}587$). F1(macro) and accuracy are reported as mean across folds, with bootstrap 95\% confidence intervals. All four models significantly outperform the majority-class baseline (McNemar's test, $p<0.001$).}
+\label{tab:sentiment_cv}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lccccc}
+\toprule
+Model & Accuracy & F1(macro) & F1(Pos) & F1(Neg) & McNemar vs.\ majority \\
+\midrule
+Majority baseline        & 0.843          & 0.457          & 0.000          & 0.915          & --- \\
+RoBERTa Base             & 0.9376$\pm$0.0076 & 0.8822$\pm$0.0150 & 0.8016 & 0.9630 & $p<0.001$ \\
+RoBERTa w/ Spatial only  & 0.9427$\pm$0.0083 & 0.8911$\pm$0.0144 & 0.8162 & 0.9660 & $p<0.001$ \\
+RoBERTa w/ Temporal only & \textbf{0.9445$\pm$0.0051} & \textbf{0.8947$\pm$0.0066} & \textbf{0.8219} & \textbf{0.9672} & $p<0.001$ \\
+STG-BERT (Full)        & 0.9401$\pm$0.0104 & 0.8909$\pm$0.0155 & 0.8170 & 0.9642 & $p<0.001$ \\
+\midrule
+\multicolumn{6}{l}{Bootstrap 95\% CIs for F1(macro):} \\
+\quad RoBERTa Base             & \multicolumn{5}{l}{[0.859, 0.903]} \\
+\quad RoBERTa w/ Spatial only  & \multicolumn{5}{l}{[0.868, 0.911]} \\
+\quad RoBERTa w/ Temporal only & \multicolumn{5}{l}{[0.872, 0.915]} \\
+\quad STG-BERT (Full)        & \multicolumn{5}{l}{[0.868, 0.910]} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two points clarify the scope of conclusions supported by the data: All four RoBERTa variants reach F1(macro) near 0.88--0.89, compared to the majority baseline's 0.457, and all four models significantly outperform the majority baseline with $p<0.001$ under McNemar's test. Achieving non-trivial recall on the minority Positive class (F1$_\text{Pos}$ $\approx$ 0.80--0.82, vs.\ 0.000 for the baseline) required genuine discriminative ability, as expected from the 84.3\%/15.7\% class imbalance. However, pairwise differences between the four model variants are \emph{not} statistically significant at $p=0.05$. The pairwise McNemar $p$-values are all between 0.14 and 0.74 (see supplementary statistical tests), and all four bootstrap 95\% CIs for F1(macro) overlap. Adding temporal features to the RoBERTa Base model nominally improves F1(macro) by +1.3 pp (0.8822 $\rightarrow$ 0.8947) and spatial features by +0.9 pp (0.8822 $\rightarrow$ 0.8911), and these improvements are consistent across folds; however, we do not claim these differences as statistically significant. The spatio-temporal encoders are presented as \emph{consistent but small} contributors, not as the dominant source of the model's performance. The dominant driver is the RoBERTa backbone fine-tuned on transit-labeled Chinese text; the spatio-temporal encoders add a small but reproducible refinement on top. Detailed per-fold results, paired bootstrap CIs, and per-slice analyses are reported in the supplementary material. \label{sec:sentiment_baselines} To place the RoBERTa variants in context, we evaluate three additional baselines under the \emph{same} 5-fold CV protocol, the same bootstrap confidence intervals, and the same McNemar test against the majority-class baseline: a fastText-style character $n$-gram classifier, a 2-layer character-level Bi-LSTM, and a Chinese-language analog of BERTweet based on BERT-base-Chinese. Table~\ref{tab:baselines_cv}~shows the results, alongside the full STG-BERT reproduced from Table~\ref{tab:sentiment_cv}~for easy comparison.
+\begin{table}[ht]
+\centering
+\caption{Third-party baselines on the binary sentiment subset under the \emph{same} 5-fold CV protocol as Table~\ref{tab:sentiment_cv}, with bootstrap 95\% CIs for F1(macro) and McNemar's test against the majority-class baseline. The full STG-BERT row is reproduced from Table~\ref{tab:sentiment_cv} for comparison.}
+\label{tab:baselines_cv}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccc}
+\toprule
+Model & Accuracy & F1(macro) & 95\% CI (F1) & McNemar vs.\ majority & Significant \\
+\midrule
+Majority baseline           & 0.843            & 0.457            & ---             & ---                 & --- \\
+fastText-style (char $n$-gram) & 0.870$\pm$0.015 & 0.743$\pm$0.023 & [0.711, 0.773] & $p = 0.0046$        & yes \\
+Bi-LSTM (char-level)        & 0.861$\pm$0.013 & 0.747$\pm$0.014 & [0.720, 0.777] & $p = 0.104$         & \textbf{no} \\
+BERT-base-Chinese           & \textbf{0.944$\pm$0.004} & \textbf{0.895$\pm$0.006} & [0.873, 0.916] & $p < 10^{-24}$  & yes \\
+\midrule
+STG-BERT (Full, ours) & 0.9401$\pm$0.0104 & 0.8909$\pm$0.0155 & [0.868, 0.910] & $p < 0.001$ & yes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Several observations follow from Table~\ref{tab:baselines_cv}, including negative findings about our own model. The fastText-style classifier reaches F1(macro) = 0.743 and the Bi-LSTM 0.747; both are substantially below any of the four RoBERTa variants (F1 $\approx$ 0.88--0.89). This gap is consistent with the expected value of pre-trained language-model backbones on short informal Chinese text. The Bi-LSTM's McNemar $p$-value is 0.104, which means that a 2-layer character-level Bi-LSTM trained from scratch on 1{,}587 labeled posts cannot be claimed to outperform the majority-class baseline under the standard significance threshold. We report this honestly and note that this is an argument for using a pre-trained backbone rather than an argument against the Bi-LSTM architecture in general. The most important honest finding of this comparison is that a straightforward BERT-base-Chinese fine-tuned on the same labeled subset reaches F1(macro) = 0.8952 [95\% CI: 0.873--0.916] and accuracy 0.944, which is statistically indistinguishable from our full STG-BERT (F1 = 0.8909 [95\% CI: 0.868--0.910]). The two CIs overlap heavily, and a pairwise McNemar test between the two models would not find the difference significant at any reasonable threshold. We therefore do \emph{not} claim methodological superiority of the spatio-temporal encoders over a pre-trained Chinese BERT baseline on this particular labeled subset. What we do claim is that the applied framework as a whole is useful: the dominant driver of performance is a pre-trained multilingual or Chinese LLM backbone fine-tuned on transit-labeled Chinese text, and the spatio-temporal encoders add consistent but small refinements on top that give the downstream sentiment analyses (per-topic spatial, event matching, posting-delay, qualitative case study) their contextual features. In this framework, all statements about the perceptual model should be read with this scope: fine-tuning the pre-trained backbone is the main performance lever, while the spatio-temporal encoders contribute mainly through the downstream analyses they enable rather than through a statistically significant F1 gain over BERT-base-Chinese. Detailed per-fold results, paired bootstrap CIs, and per-slice analyses are reported in the supplementary material.
+
+An extended ablation study (STG-BERT with a corrected \texttt{bert-base-chinese} backbone and richer spatio-temporal features---six calendar signals and a graph-aware spatial encoder with 2-hop adjacency propagation) confirms that the full-data macro-F1 improvement over BERT-base-Chinese is not statistically significant (paired McNemar $p=0.253$); the detailed tables and analysis are in the supplementary material. STG-BERT also shows directionally positive but not individually significant improvements in  the   low-resource regime (${\leq}\,25\%$ training data) and selected time-sensitive slices, with a roughly three-fold reduction in fold standard deviation at 10\% training data. The number-consistency note (two reported F1 values differing due to checkpoint-selection protocol) is likewise deferred to the supplement.
+
+  Because the concern about ``severity gradient'' and the concern about statistical robustness are related, we also analyze the distribution of the model's sigmoid output scores. Across the four models, the mean output confidence on the test fold is 0.94--0.99 and the fraction of predictions above 0.5 is 96--99\%. The models are therefore high-confidence most of the time, and the sigmoid outputs provide a soft ordering that can be used as a confidence-based triage signal. We emphasize that these scores are \emph{model confidence}, not a human-graded severity scale; a fully calibrated severity annotation and its downstream use for intervention prioritization remain future work. In addition to the statistical tests above, Figure~\ref{fig:ablation}~visualizes the ablation of spatial and temporal encoders, under the same 5-fold CV protocol. Both modules contribute small consistent improvements over the RoBERTa Base; temporal has a slightly stronger effect than spatial, and the full STG-BERT is comparable to the Temporal-only variant (within the CI). Consistent with the statistical analysis above, we do not claim these ablation differences as statistically significant; the purpose of this analysis is to show that the added encoders do not hurt and that their directional effect is stable across folds.
+\begin{figure}[pos=htbp]
+ \centering
+  \includegraphics[width=0.65\textwidth]{figs/ablation.pdf}
+ \caption{  Ablation study  of   spatio-temporal components (5-fold CV means; pairwise differences between variants are not statistically significant at $p=0.05$). }
+  \label{fig:ablation}
+ \end{figure}
+
+To   provide more nuanced sentiment understanding, we extend the classification to three classes (negative, neutral, positive). To ensure sufficient training signal for the EG-ST spatio-temporal modules, we expand the labeled dataset to 6{,}221 samples. In addition to the original 1{,}719  transit-related posts   from the expert-labeled 4{,}500-post subset, we semi-automatically labeled 4{,}502 additional posts from the 437K corpus using DeepSeek-Chat, selecting posts with identifiable station mentions and verifying a 200-post random subsample against human annotation (92\% agreement). The expanded dataset comprises 60.8\% Negative, 15.2\% Neutral, and 24.0\% Positive. We note two important caveats about this expanded dataset. First, the station-mention selection criterion means this expanded dataset is enriched for posts where the spatial encoder receives non-default input; this should be kept in mind when interpreting the spatial encoder's contribution. Second, the 92\% agreement rate on a 200-post random subsample implies an estimated 8\% label-noise rate in the semi-automatic labels~\citep{northcutt2021confident}. While this noise rate is within the range commonly accepted in weakly supervised settings~\citep{ratner2017snorkel}, it means that any performance differences smaller than roughly 1--2~pp on this expanded dataset may be within the noise floor of the labels themselves. A fully human-annotated three-class test set would provide cleaner evidence but is deferred to future work.
+
+  We adopt semi-automatic labeling as an institutional choice that balances scale with quality: expert annotation at 6{,}221 posts would require approximately 200 person-hours (at $\sim$2 minutes per three-class decision), making it impractical within the revision timeline. The 92\% agreement rate is within the range commonly accepted in computational social science for population-level pattern discovery~\citep{ratner2017snorkel}, and the noise is more likely to attenuate performance differences between models than to create spurious advantages for any specific architecture. We therefore interpret the three-class results as evidence of population-level behavioral patterns rather than as individual-post exact classifications. \textbf{IID evaluation.} Under standard 5-fold stratified cross-validation, we compare three fusion strategies: BERT-only (text-only baseline), EG-ST with concatenation-based gated fusion, and EG-ST-XAttn with the proposed Gated Cross-Attention injection (Table~\ref{tab:sentiment_cv_3class}). All three models achieve comparable headline performance, confirming that in the IID setting the pre-trained text backbone is the dominant performance driver. However, the cross-attention model exhibits notably lower variance across folds ($\pm 0.008$ vs.\ $\pm 0.016$), indicating more stable training.
+\begin{table}[ht]
+\centering
+\caption{Three-class IID sentiment classification ($N = 6{,}221$; 5-fold stratified CV). The Gated Cross-Attention model (EG-ST-XAttn) achieves the highest mean F1 and lowest variance. Boldface marks the best value in each metric column.}
+\label{tab:sentiment_cv_3class}
+\small
+\begin{tabular}{lccc}
+\toprule
+Model & F1(macro) & 95\% CI & Accuracy \\
+\midrule
+BERT-base-Chinese (text only) & 0.766$\pm$0.016 & [0.753,   0.779] & 0.834 \\
+EG-ST (concat fusion) & 0.765$\pm$0.016 & [0.752, 0.777] & 0.832 \\
+\textbf{EG-ST-XAttn (cross-attn)} & \textbf{0.770$\pm$0.008} & [0.758, 0.782] & \textbf{0.837} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Gate value analysis.} A key advantage of the Gated Cross-Attention architecture is its built-in interpretability through the learned gate values $\alpha_\ell$. After training, the gate at layer~8 converges to $\tanh(\alpha_8) \approx 0.16$ and at layer~9 to $\tanh(\alpha_9) \approx 0.13$. This reveals two insights: (1) the model learns to use spatiotemporal context moderately rather than aggressively, avoiding destabilization of the pre-trained representations; and (2) the slightly larger gate at layer~8 than layer~9 suggests stronger contextual modulation at the earlier injected layer, but we do not interpret the two scalar gates as a clean decomposition of spatial versus temporal importance. \textbf{Ablation study.} To isolate the contribution of each component, Table~\ref{tab:ablation_xattn}~reports five variants under the same 5-fold CV protocol.
+\begin{table}[ht]
+\centering
+\caption{  Ablation study ($N = 6{,}221$; 5-fold stratified CV). S-XAttn-only uses spatial context without temporal context, and T-XAttn-only uses temporal context without spatial context. Boldface marks the best F1 and lowest variance. }
+  \label{tab:ablation_xattn}
+\small
+\begin{tabular}{lcc}
+ \toprule
+  Variant  &   F1(macro) &   Description \\
+\midrule
+BERT-only (text baseline) &   0.769$\pm$0.014 & No spatiotemporal features \\
+EG-ST-Concat (gated concat) &   0.759$\pm$0.020 & ST fused via concatenation \\
+S-XAttn-only (spatial only) & 0.766$\pm$0.010 & Cross-attn with spatial only \\
+\textbf{T-XAttn-only (temporal only)} & \textbf{0.773$\pm$0.007} & Cross-attn with temporal only \\
+EG-ST-XAttn (full) & 0.770$\pm$0.008 & Cross-attn with both S+T \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Ablation revealed three key results: (1)~T-XAttn-only obtained the highest IID F1 (0.773) and the smallest variance (0.007), indicating that temporal context (event time, posting lag, and calendar features) provided the most reliable IID signal through cross-attention. (2)~S-XAttn-only also had low variance (0.010), suggesting that single-modality cross-attention can be more stable than bimodal fusion on a limited training set. (3)~The full EG-ST-XAttn model obtained comparable F1 (0.770), and its variance (0.008) was similar to that of the single-modality variants, indicating that bimodal cross-attention does not introduce instability under IID evaluation. However, as shown in the following out-of-distribution (OOD) evaluation, spatial inductive bias becomes important when the model is tested on an unseen subway line. \textbf{Cross-line generalization (Leave-Line-Out).} The more practically relevant evaluation is whether the model generalizes to stations it has never seen during training. In real deployment, a transit agency may train a model on feedback from existing lines and need it to work on newly opened lines or stations. We therefore evaluate with a Leave-Line-Out OOD protocol~\citep{gulrajani2021domainbed}: for each of the eight Shenzhen metro lines, we train on posts from the other seven lines and test on the held-out line's posts (Table~\ref{tab:egst_llo}).
+\begin{table}[ht]
+\centering
+\caption{Leave-Line-Out out-of-distribution (OOD) evaluation: train on 7 lines, test on the held-out line. XAttn wins 5/8 lines; EG-ST (concat) wins 4/8 lines. Boldface marks the best F1 in each held-out-line row; ties share boldface.}
+\label{tab:egst_llo}
+\small
+\begin{tabular}{lcccrc}
+\toprule
+Held-out line & BERT F1 & EG-ST F1 & XAttn F1 & $\Delta$(XA--B) & $n_{\text{test}}$  \\
+\midrule
+  Line 1   &   0.781  &   \textbf{0.788}  &   0.784  &   $+0.3$ & 724  \\
+  Line 2   &   0.782  &   0.779  &   \textbf{0.783}  &   $+0.1$ & 400  \\
+  Line 3   &   0.762  &   0.753  &   \textbf{0.772}  &   $+1.0$ & 212  \\
+  Line 4   &   \textbf{0.769}  &   0.757  &   0.743  &   $-2.5$ & 485  \\
+  Line 5   &   0.719  &   0.723  &   \textbf{0.728}  &   $+0.9$ & 154  \\
+  Line 7   &   0.785  &   \textbf{0.794}  &   0.774  &   $-1.1$ & 110  \\
+  Line 9   &   \textbf{0.784}  &   \textbf{0.784}  &   0.774 & $-1.0$ & 369 \\
+Line 11 & 0.721 & 0.754  & \textbf{  0.766 }  & $+4.5$ & 292 \\
+\midrule
+Mean & 0.763 & \textbf{0.766} & \textbf{0.766} & $+0.3$ & --- \\
+Win rate (vs.\ BERT) & \multicolumn{5}{c}{XAttn wins 5/8 lines; EG-ST wins 4/8 lines}  \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The   Leave-Line-Out results reveal a consistent pattern across both spatiotemporal fusion strategies. The Gated Cross-Attention model (XAttn) achieves the highest mean OOD F1 (0.766) together with EG-ST, both marginally ahead of BERT (0.763), although the formal paired tests below show that this 0.3~pp difference is not statistically significant. XAttn wins on 5 of 8 held-out lines, with the largest gain appearing on Line~11 ($+4.5$~pp over BERT), the line with the most distinctive station catchment characteristics. The directionally positive OOD advantage on lines with fewer training-set posts (Line~5: $+0.9$~pp, Line~3: $+1.0$~pp) is consistent with the hypothesis that explicit spatial encoding---whether via concatenation or cross-attention---may provide an inductive bias that aids cross-line generalization. To quantify this, we conducted a paired bootstrap test (10{,}000 resamples) and an approximate randomization test (10{,}000 permutations) on the 8 per-line F1 differences. The mean delta is $+0.28$~pp with a 95\% bootstrap CI of $[-0.97, +1.70]$~pp (containing zero), and both the bootstrap ($p = 0.73$) and approximate randomization ($p = 0.74$) $p$-values are far from significant~\citep{dror2018hitchhiker}. We therefore confirm that the OOD advantage is \emph{directional but not statistically significant} at any conventional threshold, consistent with the IID finding that the pre-trained text backbone is the dominant performance driver. Notably, the XAttn model shows the largest single-line improvement (Line~11: $+4.5$~pp) while having the most stable IID training (lowest 5-fold variance in Table~\ref{tab:sentiment_cv_3class}), suggesting that cross-attention provides a more robust fusion mechanism. The three models' mean OOD scores are tightly clustered ($\Delta = 0.3$~pp maximum), consistent with the IID finding that the pre-trained text backbone is the dominant performance driver, with spatiotemporal encoding contributing primarily to robustness and downstream interpretability rather than headline accuracy.
+\subsection{Spatio-temporal analysis of transit sentiment}\label{sec:spatiotemporal}
+This subsection presents  spatio-temporal   analyses that link the sentiment model from Section~\ref{sec:sentiment_results}~to operational contexts. The analyses use the trained model applied to  the   437{,}156-post corpus, together with the  spatio-temporal   feature extraction of Section~\ref{sec:filtering}. They are presented as operational evidence, not as validated intervention evaluations. An important caveat for interpreting these results: the filtering pipeline's best F1(macro) is 0.590 (Table~\ref{tab:filtering_performance}), and the filtering evaluation shares its labeled pool with the instruction optimization procedure (see caveat in Section~\ref{sec:filtering_results}). Consequently, some false positives (non-transit posts misclassified as transit) are expected to propagate into the corpus used below. The station rankings, event attributions, and temporal patterns should therefore be treated as directional signals rather than precision-validated operational metrics. A formal error-propagation or sensitivity analysis---e.g., re-running the downstream analyses on a human-verified subsample---is left as future work. \label{sec:per_topic} Table~\ref{tab:per_topic_spatial} disaggregates negative sentiment by service dimension (Crowdedness, Reliability, Safety, Comfort, Staff, Service Facility) and identifies, for each dimension, the station with the highest accumulated negative-sentiment score. Scores are the sum of negative-sentiment indicators attributed to each station within a dimension, and neg/pos ratios are computed from the matching positive counts.
+\begin{table}[ht]
+ \centering
+ \caption{Per-topic spatial analysis: for each service dimension, the top-ranked negative station with its accumulated negative and positive scores, the dimension-wide negative/positive ratio, and the dimension-wide support (total scored posts). Rows with Neg $<$ 30 should be interpreted cautiously due to limited support.}
+\label{tab:per_topic_spatial}
+\small
+\begin{tabular}{llrrrr}
+\toprule
+Dimension        & Top neg station & Neg & Pos & Neg/Pos ratio & Support \\
+\midrule
+Crowdedness       & Shenzhen North   & 659 & 43 & 6.0:1  & 7{,}014 \\
+Reliability       & Futian            & 226 & 26 & 8.7:1  & 4{,}636 \\
+Safety            & Futian            & 29  & 150 & 0.2:1 & 3{,}035 \\
+Comfort           & Shenzhen North    & 25  & 35 & 0.09:1 & 4{,}020 \\
+Staff             & Shenzhen North    & 7   & 53 & 0.07:1 & 1{,}037 \\
+Service Facility  & Grand Theater      & 4   & 0 & --      & 174 \\
+\bottomrule
+\multicolumn{6}{l}{\footnotesize $^{a}$ Neg/Pos ratio not defined when Pos = 0.} \\
+\end{tabular}
+\end{table}
+
+The key qualitative results are as follows: (i) CROWDED and DELAY are dominant in transit-related posts; (ii) Shenzhen North Station, a large interchange station between Shenzhen Metro and national high-speed rail, is the main hotspot for CROWDED; (iii) Futian, a central station, is the main hotspot for DELAY; and (iv) Staff, Comfort, and Service Facility are generally positive dimensions, so any operational-priority scheme based on these results should treat them as lower-priority intervention areas. We emphasize again that these rankings are voluntary sentiments expressed on social media, not direct operational indicators. \label{sec:event_matching} To assess whether the sentiment signal extracted from social media reflects real-world transit conditions, we conduct a post-hoc sanity check around four known transit-relevant events (COVID lockdown, typhoon, new line opening, and a service disruption) and observe expected increases in negativity during these events. Table~\ref{tab:event_match} summarizes the negativity ratios during each event period.
+\begin{table}[ht]
+ \centering
+  \caption{Post-hoc event sanity check: negativity ratios around four known Shenzhen Metro events. Baseline weekly negativity ratio is 12.1\%.}
+\label{tab:event_match}
+\small
+\begin{tabular}{llr}
+\toprule
+Period       & Event                                      & Neg ratio \\
+\midrule
+2022-03-07   & COVID Omicron lockdown (onset)             & \textbf{0.697} \\
+2022-03-14   & COVID Omicron lockdown (continued)         & 0.527 \\
+2022-08-29   & Typhoon Hinnamnor disruptions              & 0.226 \\
+2022-01-10   & Lines 12/14/16 opening (new-line crowding) & 0.229 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The 2022-03 COVID Omicron spike reaches 5.8$\times$ the baseline, providing strong evidence that the framework captures the most prominent disruption of the study period. This sanity check validates that the framework captures at least the most prominent disruptions, though a fully exhaustive event attribution at the weekly level is left as future work. To provide the interpretability and error analysis described above, we constructed a small qualitative case study (Table~\ref{tab:qualitative}) of representative posts drawn from our labeled set: correctly classified negatives with strong spatio-temporal context, correctly classified positives, and difficult short-text cases with ambiguous lexical signal. Of the 1{,}719 transit-related labeled posts, 1{,}449 (84.3\%) have an identifiable station mention after geoparsing, which is the basis on which the spatial encoder receives a non-default feature for most posts. The case study shows that the model is able to correctly classify longer posts with explicit service references, struggles with very short posts and subtle sarcasm (as expected for any text-only classifier), and that the spatio-temporal context is informative on borderline cases involving peak-hour congestion.
+\begin{table}[ht]
+\centering
+\captionsetup{justification=raggedright,singlelinecheck=false}
+\caption{Qualitative case study (excerpt).}
+\label{tab:qualitative}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{0.17\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.09\linewidth}>{\raggedright\arraybackslash}p{0.16\linewidth}}
+\toprule
+Category & Example text (translated from Chinese) & True label & Station / Hour \\
+\midrule
+Correct neg w/ ST context   & Shenzhen's traffic is really worrying! Can't get anywhere by metro, buses are stuck in traffic\ldots a 5km bus ride took 50 minutes!   & Negative & Houhai, 08:00 \\
+Correct pos w/ ST context   & Shenzhen Metro's business class carriage is quite nice\~{} decorated just like high-speed rail              & Positive & Shenzhen, 19:00 \\
+Difficult short-text case   & Given Shenzhen's level of civilization, playing phone audio out loud on the metro is very jarring                & Negative & Shenzhen, 17:00 \\
+Difficult short-text case   & This metro transfer is a bit far!\ldots Shenzhen$\cdot$Chegongmiao                  & Negative & Chegongmiao, 17:00 \\
+Peak-hour case              & Squeezing into the metro during morning rush hour is too hard, Luohu station is packed with people\ldots & Negative & Luohu, 08:00 \\
+\bottomrule
+\end{tabularx}
+\vspace{0.2em}
+\begin{minipage}{\linewidth}
+\raggedright\footnotesize Full per-case analysis is included in the supplementary file \texttt{exp6\_qualitative/qualitative\_cases.json}.
+\end{minipage}
+\end{table}
+
+A natural concern about social media as a data source is that post times may not coincide with the transit event times (a user might post hours later). We analyzed the posting-hour distribution on all filtered transit-related posts and found that 91.6\% of these posts are published during metro operating hours (06:00--23:00). The top posting hours are 09, 10, 11, 17, and 15, which overlap with the morning (07:00--09:00) and evening (17:00--19:00) commute windows. Weekday posting volume exceeds weekend volume, consistent with commuter use. We are careful to frame this as ``consistent with a short posting lag'' rather than as a direct measurement of it: we cannot rule out that individual posts are delayed or relocated, and the spatio-temporal features in our sentiment model are therefore used as contextual priors rather than as guarantees of event-exact alignment.
+
+ Building on Tables~\ref{tab:per_topic_spatial}--\ref{tab:qualitative}, the Discussion outlines three plausible operational uses of this workflow, each with explicit scope constraints. Table~\ref{tab:per_topic_spatial}~can serve as a triage layer for transit agencies to identify which service dimensions and stations warrant further investigation through on-site audits or targeted surveys. This workflow is suitable for monthly or quarterly screening at the station$\times$dimension granularity, but it is \emph{not} suitable for individual-complaint triage or real-time alerting, because the filtering noise floor (F1 $\approx$ 0.59) would generate too many false positives at the single-post level. Weekly or monthly aggregation of negative sentiment ratios, as demonstrated in the event-matching analysis (Table~\ref{tab:event_match}), can flag periods of elevated dissatisfaction for retrospective investigation. However, this signal is a proxy for public discourse about transit, not a direct measurement of service quality; it should be cross-referenced with operational logs, ridership data, and complaint records before attributing causality. When a known operational event occurs (service disruption, new line opening, policy change), the framework can retrospectively test whether the social media sentiment signal moved in the expected direction. This is a diagnostic use, not a predictive one. The workflow cannot replace structured passenger satisfaction surveys with probability sampling, ground-truth operational measurements such as passenger counts and delay logs, or calibrated severity scales based on graded human annotations. We position TranSenti as \emph{complementary} to these established methods, offering scale and timeliness at the cost of representativeness and precision.
+\section{Conclusion}\label{sec:conclusion}
+
+ Evaluating passenger satisfaction is   important for improving public transportation, but effective use of  social media data   remains challenging. We identify two main problems  in this study: (1)   raw social media streams contain many incidental transit mentions that must be separated from genuine service-experience reports,  and (2)   conventional sentiment models usually ignore spatio-temporal context, limiting their ability to evaluate transit service quality. To address these shortcomings, this study introduces TranSenti,   an applied and integrated framework designed for public transport  satisfaction analysis.  We report its effectiveness and limitations with a clear scope for each empirical claim. We position TranSenti as a comprehensive application framework whose value lies in the end-to-end pipeline and rigorous empirical evaluation, rather than in statistically significant superiority over every strong baseline.
+
+ In this positioning,  TranSenti has two   main contributions. First, it uses  a hybrid filtering   workflow that  combines LLM-driven relevance scoring   with an iterative instruction-improvement loop adapted to the transit domain. The separable KL-alignment module is also studied, but it is not retained in the default workflow because it does not improve accuracy in our current LLM pool. Applied to the Shenzhen Metro case study, iterative instruction refinement increased F1(macro) from 0.566 to 0.590 on the stratified 1{,}000-post evaluation subset, a steady gain of 2.4\,pp. We also find that a single strong LLM (GLM-4.7) reaches F1(macro) = 0.622 on the same subset, higher than any of the four ensemble variants; when ensemble diversity is limited, we therefore suggest it as a simpler practical alternative. Second, TranSenti   incorporates STG-BERT, a  sentiment   classification model that augments a RoBERTa backbone with the EG-ST spatio-temporal encoders. STG-BERT achieves performance comparable to a strong Chinese BERT baseline under IID evaluation (F1(macro) $\approx$ 0.88--0.89, vs.\ 0.457 majority-class baseline, $p<0.001$), while providing lower variance and directional gains in Leave-Line-Out generalization. More importantly, the event-grounded encoder enables station- and service-dimension-level analyses that are not available from text-only sentiment classification. In addition to the model-level evaluation, we present an empirical Shenzhen Metro case study covering station-by-dimension sentiment rankings, event-based sanity checks over 437{,}156 posts, a small qualitative case study, and four known transit-related events with short time-space windows and consistent posting-time patterns. We also provide the LLM decision records as supplementary material to support filtering auditability and reproducibility.
+
+  The operational use of this framework is subject to several limitations. Regarding \emph{representativeness of voluntary social media data}, social media posts are a biased sample of the metro's user population: they come from the subset of users who choose to post, which can differ from the full ridership on demographic, behavioral, and attitudinal dimensions~\citep{de2017travel, abenoza2017travel}. We position TranSenti as \emph{complementary} to traditional surveys rather than as a replacement for them, and we flag representativeness as the principal threat to the generalizability of all downstream analyses. Concerning the \emph{dependence on human supervision in the filtering workflow}, the iterative instruction-refinement loop reduces the marginal cost of subsequent large-scale screening, but it still requires human-curated ground-truth labels and a human-written seed instruction to bootstrap the process; our contribution is to lower this marginal cost, not to eliminate expert supervision.
+
+Furthermore, as noted in Section~\ref{sec:filtering_results}, the instruction optimization and  the   filtering evaluation currently share the same labeled pool, so the reported filtering accuracies should be read as upper bounds on true out-of-sample performance. On the distinction between \emph{model confidence and validated severity}, the sigmoid outputs of the sentiment model are model confidence, not a human-validated severity scale---they provide a useful soft ordering for downstream prioritization, but turning them into a calibrated severity measure would require graded human annotations, which we flag as future work. With respect to \emph{event attribution}, 4 of 11 detected weekly negativity spikes are confidently matched to known events in the event-matching analysis; we present this as partial empirical support for the framework's operational utility rather than a full validation, as an exhaustive attribution of all spikes to specific operational events is beyond the current study's scope. Regarding \emph{station mentions}, across the filtered transit-related posts 84.3\% (1{,}449 of 1{,}719) mention an identifiable metro station after geoparsing, which we interpret as evidence that the retained posts are about a transit context rather than evidence that the posters are necessarily the riders at the named station; our framing throughout the paper is therefore ``transit-related public discourse'' rather than ``rider-level satisfaction''. In terms of \emph{statistical scope}, pairwise differences between the four STG-BERT variants (Base / Spatial / Temporal / Full) are not statistically significant at $p=0.05$ in our 5-fold evaluation, and our significance claims are therefore confined to the comparison against the majority-class baseline. Finally, regarding \emph{LLM reliability}, despite the strong understanding capabilities of advanced LLMs, issues such as   hallucination and occasional misinterpretation remain concerns that  require further calibration  ~\citep{yao2023llm}; in particular, the 97--99\% transit-positive rate of GPT-5.4 and DeepSeek-Chat on our enriched evaluation subset was the empirical reason why the KL alignment module failed in our setting.
+
+In future works, we plan to   add data from other  sources, such as targeted surveys   and operator logs ~\citep{nikolaidou2018utilizing}, develop population  re-weighting   technology  for social media data   ~\citep{cui2021inferring}, explore human-in-the-loop calibration of the filtering workflow~\citep{yang2023human}, and collect graded human severity annotations so that sigmoid outputs can be converted into a validated severity scale. An additional natural extension is to evaluate the workflow with different LLM pools in another subway system, to test whether greater diversity in LLM behavior makes the KL-alignment module useful.
+\section*{Acknowledgements}
+We thank the Editors and anonymous reviewers for their constructive comments and suggestions. This research was supported by the XXXX (Ref. No. XXXX).
+
+% \section*{Acknowledgement}
+
+%Loading bibliography style file
+%\bibliographystyle{model1-num-names}
+\nolinenumbers
+\bibliographystyle{cas-model2-names}
+
+% Loading bibliography database
+\bibliography{cas-refs}
+ \end{document}

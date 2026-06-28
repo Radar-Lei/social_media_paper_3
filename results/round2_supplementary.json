@@ -1,0 +1,70 @@
+{
+  "negctrl_spring_forward_commute": {
+    "coef": 2.9952380952380047,
+    "pval": 0.05399653109477472,
+    "pct": 5.130401092962876,
+    "mean": 58.38214285714286
+  },
+  "negctrl_spring_forward_non_commute": {
+    "coef": 13.333333333332533,
+    "pval": 0.21596211718132685,
+    "pct": 2.148705788459786,
+    "mean": 620.5285714285715
+  },
+  "negctrl_spring_forward_total": {
+    "coef": 16.328571428570548,
+    "pval": 0.14164940915933125,
+    "pct": 2.4051132328571256,
+    "mean": 678.9107142857143
+  },
+  "negctrl_spring_forward_safety": {
+    "coef": 0.9238095238094874,
+    "pval": 0.38800139262577893,
+    "pct": 4.14397094948184,
+    "mean": 22.292857142857144
+  },
+  "negctrl_fall_back_commute": {
+    "coef": -4.328571428571493,
+    "pval": 0.0018573191667470366,
+    "pct": -7.409671700189632,
+    "mean": 58.417857142857144
+  },
+  "negctrl_fall_back_non_commute": {
+    "coef": 29.347619047618245,
+    "pval": 0.00687383634755772,
+    "pct": 4.644424222899078,
+    "mean": 631.8892857142857
+  },
+  "negctrl_fall_back_total": {
+    "coef": 25.019047619046795,
+    "pval": 0.02663292686475226,
+    "pct": 3.6243356132017337,
+    "mean": 690.3071428571428
+  },
+  "negctrl_fall_back_safety": {
+    "coef": -1.2000000000000304,
+    "pval": 0.122832530326211,
+    "pct": -5.741626794258519,
+    "mean": 20.9
+  },
+  "reddit_spec_table": {
+    "A_agg_ols": {
+      "coef": 2.9952380952380047,
+      "pval": 0.05399653109477472,
+      "n": 280,
+      "desc": "Aggregated OLS, year+DOW FE"
+    },
+    "B_sub_panel": {
+      "coef": 0.21394557823128224,
+      "pval": 0.03212275981216563,
+      "n": 3920,
+      "desc": "Subreddit panel, sub\u00d7year+DOW FE"
+    },
+    "C_3city": {
+      "coef": 0.3349206349206408,
+      "pval": 0.24838431620556356,
+      "n": 840,
+      "desc": "3-city matched panel"
+    }
+  }
+}

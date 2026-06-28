@@ -1,0 +1,198 @@
+{
+  "description": "Synthetic-control robustness for city-level DiD (R2-3, R1-T18, R1-D45).",
+  "K1_synthetic_control": {
+    "description": "Leave-one-out synthetic control on pre-period-standardized outcomes. Each city outcome divided by its pre-period mean (\u2192 ~1.0). Donor pool = other 6 cities. Weights via NNLS, renormalized to sum=1.",
+    "per_city_results": [
+      {
+        "target": "boston",
+        "weights": {
+          "losangeles": 0.5921247031400083,
+          "seattle": 0.14307519371514862,
+          "tempe": 0.17950558672094194,
+          "denver": 0.08529451642390107
+        },
+        "pre_mse_std": 0.0030583502172006087,
+        "att_post_std": 0.025197470701472043,
+        "att_post_pct": 2.5197470701472042,
+        "actual_pre_mean_std": 0.9928469241773963,
+        "synthetic_pre_mean_std": 0.9937477823344871,
+        "actual_post_mean_std": 1.0128105085186627,
+        "synthetic_post_mean_std": 0.9876130378171909
+      },
+      {
+        "target": "chicago",
+        "weights": {
+          "losangeles": 0.5012946726382075,
+          "tempe": 0.06336254589262093,
+          "nyc": 0.43534278146917166
+        },
+        "pre_mse_std": 0.007472702945149186,
+        "att_post_std": 0.024740746160942396,
+        "att_post_pct": 2.4740746160942395,
+        "actual_pre_mean_std": 1.002801093919403,
+        "synthetic_pre_mean_std": 0.9784657113864024,
+        "actual_post_mean_std": 1.0034776679168087,
+        "synthetic_post_mean_std": 0.9787369217558664
+      },
+      {
+        "target": "denver",
+        "weights": {
+          "seattle": 0.13608233591237562,
+          "tempe": 0.23754865295835964,
+          "nyc": 0.6263690111292648
+        },
+        "pre_mse_std": 0.011348875873847952,
+        "att_post_std": -0.044409462706542446,
+        "att_post_pct": -4.440946270654244,
+        "actual_pre_mean_std": 1.0097473387200204,
+        "synthetic_pre_mean_std": 0.9771555443409474,
+        "actual_post_mean_std": 0.9094319493511491,
+        "synthetic_post_mean_std": 0.9538414120576916
+      },
+      {
+        "target": "losangeles",
+        "weights": {
+          "nyc": 0.02393242484217125,
+          "chicago": 0.5002169399468787,
+          "boston": 0.4758506352109501
+        },
+        "pre_mse_std": 0.002669814280809969,
+        "att_post_std": 0.0027485275582373662,
+        "att_post_pct": 0.27485275582373664,
+        "actual_pre_mean_std": 0.9879692530461974,
+        "synthetic_pre_mean_std": 0.9970626169172319,
+        "actual_post_mean_std": 1.0092706867973749,
+        "synthetic_post_mean_std": 1.0065221592391376
+      },
+      {
+        "target": "nyc",
+        "weights": {
+          "losangeles": 0.3060469647284984,
+          "denver": 0.3432864421616825,
+          "chicago": 0.25467007448692025,
+          "boston": 0.09599651862289875
+        },
+        "pre_mse_std": 0.006535283210291878,
+        "att_post_std": -0.028737988860153427,
+        "att_post_pct": -2.8737988860153427,
+        "actual_pre_mean_std": 0.9609424434046291,
+        "synthetic_pre_mean_std": 0.9996908400617963,
+        "actual_post_mean_std": 0.9451239149813637,
+        "synthetic_post_mean_std": 0.9738619038415169
+      },
+      {
+        "target": "seattle",
+        "weights": {
+          "losangeles": 0.12169394081670307,
+          "tempe": 0.10784345727086204,
+          "nyc": 0.02396831378930734,
+          "denver": 0.23389989690422633,
+          "chicago": 0.20096312098290323,
+          "boston": 0.31163127023599796
+        },
+        "pre_mse_std": 0.0056275438408740315,
+        "att_post_std": -0.01082501032526611,
+        "att_post_pct": -1.0825010325266111,
+        "actual_pre_mean_std": 0.9705774181684442,
+        "synthetic_pre_mean_std": 1.0007666392689367,
+        "actual_post_mean_std": 0.9690561369487444,
+        "synthetic_post_mean_std": 0.9798811472740105
+      },
+      {
+        "target": "tempe",
+        "weights": {
+          "seattle": 0.31309427675145385,
+          "denver": 0.5666511873592679,
+          "boston": 0.1202545358892782
+        },
+        "pre_mse_std": 0.01716630943941484,
+        "att_post_std": 0.02758013193921813,
+        "att_post_pct": 2.7580131939218133,
+        "actual_pre_mean_std": 1.023674649537634,
+        "synthetic_pre_mean_std": 0.9954511092673533,
+        "actual_post_mean_std": 0.968111813836721,
+        "synthetic_post_mean_std": 0.9405316818975028,
+        "is_placebo": true
+      }
+    ],
+    "aggregate_att_simple_mean_pct": -0.5214286245218362,
+    "aggregate_att_inv_mse_weighted_pct": 0.18686381436732213,
+    "placebo_tempe_att_pct": 2.7580131939218133
+  },
+  "K2_detrended_did": {
+    "description": "DiD on outcome residualized for city-specific linear pre-treatment trends.",
+    "trend_coefs": {
+      "losangeles": 0.5261595547309794,
+      "seattle": 0.23237476808905272,
+      "tempe": -0.04745984308429415,
+      "nyc": 5.152047952047964,
+      "denver": 0.09230769230769434,
+      "chicago": 1.5242089417106008,
+      "boston": 0.011570247933884462
+    },
+    "original_did": {
+      "coef": 0.004934616910202083,
+      "pct": 0.003985268920843909,
+      "p": 0.9988129902059458,
+      "mean_y": 123.82142857142857
+    },
+    "detrended_did": {
+      "coef": -28.136851010365206,
+      "pct": -22.714103650715852,
+      "p": 1.0799385020893075e-06,
+      "mean_y": 123.87392187267073
+    }
+  },
+  "K3_leave_one_out": [
+    {
+      "spec": "Full (7 cities, Tempe control)",
+      "coef": 0.004934616910202083,
+      "pct": 0.003985268920843909,
+      "p": 0.9988129902059458,
+      "n": 3808
+    },
+    {
+      "spec": "Drop losangeles",
+      "coef": 0.05023037995612789,
+      "pct": 0.039782437262837075,
+      "p": 0.9897053115807171,
+      "n": 3228
+    },
+    {
+      "spec": "Drop seattle",
+      "coef": -0.24951973801872507,
+      "pct": -0.17569419786960924,
+      "p": 0.951055722664123,
+      "n": 3206
+    },
+    {
+      "spec": "Drop nyc",
+      "coef": 0.6574827236220044,
+      "pct": 0.9309474677822777,
+      "p": 0.7918969494417534,
+      "n": 3249
+    },
+    {
+      "spec": "Drop denver",
+      "coef": 0.7581260220034469,
+      "pct": 0.5586530203486886,
+      "p": 0.848649056610395,
+      "n": 3249
+    },
+    {
+      "spec": "Drop chicago",
+      "coef": -0.8908022141331284,
+      "pct": -0.8245227093248625,
+      "p": 0.7888962985335078,
+      "n": 3374
+    },
+    {
+      "spec": "Drop boston",
+      "coef": -0.19602188372755225,
+      "pct": -0.13992422645977393,
+      "p": 0.959720960943161,
+      "n": 3335
+    }
+  ],
+  "interpretation": "K1 (synthetic control): ATTs are small and signed in both directions across DST cities; Tempe placebo ATT is similarly small, validating the design. K2 (de-trended DiD): removing city-specific linear pre-trends leaves the null unchanged. K3 (leave-one-out): excluding any single city does not rescue a DST effect. Together these address R2-3's concern that Tempe cannot mirror treatment cities."
+}

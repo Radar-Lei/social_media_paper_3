@@ -1,0 +1,46 @@
+\reviewer
+\begin{recommendation}
+	Recommendation: Prepare A Major Revision For A New Review
+
+	This paper presents a model framework that seems to better handle missing data for short term speed prediction.  Here's my comments:
+\end{recommendation}
+\vspace{0.5cm}
+\begin{revcomment}
+	1. The paper's structure is very clear.
+\end{revcomment}
+\begin{revresponse}
+	We thank the reviewer for their positive feedback on the paper's structure.
+\end{revresponse}
+
+\begin{revcomment}
+	2.How long does it take for the prediction to run? Is it going to be longer than 45 minutes?  What are the use cases for such predicted speeds in real time?
+\end{revcomment}
+\begin{revresponse}
+	The execution time of the STN-FD prediction is much less than 45 minutes, taking only a few seconds on our NVIDIA 3090 GPU for the datasets used in this study. The largest part of the computational time is spent on the steps of  model training. However, once the model training is finished, predictions can be generated very fast, making it suitable for near real-time applications. We have added the following clarification in the revised manuscript:
+
+	\begin{changes}
+		It is important to note that while the experiments consider prediction horizons of up to 45 minutes, the actual prediction runtime of the STN-FD model is on the order of seconds on our NVIDIA 3090 GPU, once the model is trained. 
+	\end{changes}
+
+	Predicted traffic speeds have a very large impact on most of the real-time traffic control applications. Those applications encompass not only the short-term traffic control strategies such as dynamic adjustment of traffic signal timings, ramp metering, and variable speed limits to smooth congestion points and improve traffic flow in general but also. Furthermore, predicted speeds enable proactive provision of traffic information to drivers through navigation apps and dynamic message boards, empowering them to make informed route choices and reduce delay. In the context of incident management, deviations from these predicted speeds can serve as early indicators of potential incidents, increasing the response times of emergency services. Predicted speeds can also inform demand management strategies, such as dynamic pricing schemes on toll highways or congestion charges, which incentivize more efficient travel choices. Public transit agencies may use the predicted speeds to update bus and train schedules in real time dynamically in order to improve service reliability and punctuality.
+\end{revresponse}
+
+\begin{revcomment}
+	3. It looks like most datasets used came from freeway network.  How would this method work in urban street network where they are numerous access points?  I believe urban network is where such information is most useful.
+\end{revcomment}
+\begin{revresponse}
+	The STN-FD framework is actually designed to be applicable to urban street networks as well. In fact, we have come across such examples earlier, like the Kowloon data set, which represents a realistic urban street network in Hong Kong. Through this dataset, which we obtained from 159 sensors placed within the Kowloon district, we have tested how well our new STN-FD framework works with real urban settings. Traditional traffic forecasting approaches are mostly restricted to sensorized locations, which limits network-wide forecasting. Figure~\ref{fig:partial} shows such a limitation where the forecasting is only possible on road segments with sensors. By contrast, our STN-FD framework uses spatial correlations across the network to estimate traffic states at locations without sensors and thus enables network-wide traffic forecasting, as shown in Figure~\ref{fig:complete}. 
+
+	\begin{figure}[H]
+		  \centering
+		  \includegraphics[width=0.9\textwidth]{figs/partial_predict_kowlong.png}
+		  \caption{Traﬃc forecasting restrained on road segments installed with sensors, Kowloon case}\label{fig:partial}
+		  % }}
+	\end{figure}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.9\textwidth]{figs/predict_kowlong.png}
+		\caption{Network-wide traﬃc forecasting with limited sensor coverage, Kowloon case}\label{fig:complete}
+		% }}
+  \end{figure}
+\end{revresponse}

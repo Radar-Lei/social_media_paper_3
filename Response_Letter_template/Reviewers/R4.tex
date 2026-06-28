@@ -1,0 +1,39 @@
+\reviewer
+\begin{recommendation}
+    Accept With Minor Changes \\
+
+    In this paper, a framework (STN-FD) which combines feature diffusion and a spatial-temporal graph transformer network has been proposed for traffic prediction with structurally missing data. The feature diffusion in this framework is used to impute missing data. The spatial-temporal graph transformer is then employed to forecast traffic states based on estimated missing data. Experimental results show that the proposed model outperforms the baselines in most scenarios. The model has been shown that it can perform traffic forecasting well even with large amount of missing data, which is helpful in real-world applications.
+\end{recommendation}
+\vspace{0.5cm}
+
+\begin{revcomment}
+    It would be helpful to have a description of how the hyperparameters in Table 1 (page 8) were decided.
+\end{revcomment}
+\begin{revresponse}
+    The following descriptions of the selection process for the hyperparameters has been added in the revised manuscript in Lines 767-777 on page 9:
+    \begin{changes}
+        The hyperparameters in Table I are determined using a cross-validation procedure on the training data, aiming to minimize the prediction error in the validation set. To this end, numerous possible combinations of hyperparameter values have been investigated to find the combination that provided the best performance. Naturally, the chosen values have to come as a balance between the complexity of the model and computational efficiency, as well as between its predictive accuracy across all considered datasets. More detailed information on the effect of specific hyperparameter choices on model performance can be found in the later ablation study.
+    \end{changes}
+\end{revresponse}
+
+\begin{revcomment}
+    The analysis of the results in Table 2 (page 8-9) needs to be further elaborated to help understand the effectiveness of the proposed model in different scenarios.
+\end{revcomment}
+\begin{revresponse}
+    We have expanded the analysis of the results presented in Table 2 to provide a more comprehensive understanding of the proposed model's effectiveness under different scenarios, as shown in the revised manuscript in Lines 815-853 on Page 10:
+    \begin{changes}
+        \hspace{1em}A closer look at the results indicates that, for the PeMSD7-I dataset, the STN-FD model is persistently producing a lower RMSE value with respect to other models under almost all missing rates and prediction windows. Such an observation implies that our model is very suitable for this given traffic network and its associated data characteristics. In the PeMSD7-II dataset, similar trends were observed, further confirming the effectiveness of the model. The proposed model outperforms the others when tested on the Seattle dataset, achieving the lowest RMSE values in most scenarios. However, in some cases—especially, when the missing rate is at 60\% and the prediction horizon is long—the observed gains in performance are not high, thus showing that very high missing rates can pose challenges for our model. On the Kowloon dataset, our model achieves the smallest RMSE values for most settings of the prediction window and missing rates, except two cases: the 30\% missing rate with a 30-minute predication window where VAE slightly outperforms STN-FD, and the 60\% missing rate with a 45-minute prediction window where GAIN is marginally better. These exceptions point to the influence of dataset characteristics on model performance and toward potential avenues of future improvement. The highest RMSE values found in the Kowloon dataset, compared with the others, can be explained by its unique characteristics: very high-density road networks in Kowloon coupled with more complex traffic movement patterns. These factors may cause some extra difficulties for imputation and prediction tasks, hence impacting the performance of the model.
+
+        \hspace{1em}The general trend is that, although the proposed STN-FD model shows good performance in a variety of scenarios, the accuracy of the prediction tends to go down with higher missing rates and longer prediction horizons. This decrease is expected because, with higher missing rates, less information is available for imputation and prediction, while the uncertainty about future traffic states increases with longer prediction horizons. Despite the presence of high missing rates and large prediction horizons, STN-FD remains competitive in terms of performance throughout and thereby shows its potential in tackling difficult imputation and prediction tasks.
+    \end{changes}
+
+
+\end{revresponse}
+
+\begin{revcomment}
+    How were the results obtained? Did the authors reimplement the baseline models? More information about how the experiment with baselines was conducted would also be useful.
+\end{revcomment}
+\begin{revresponse}
+    We re-implemented the baseline models, using their publicly available code and adapted them to our experimental setup.
+    The code and data for some of these adapted baselines are available in our repositories on Github: \href{https://github.com/Radar-Lei/tensor4kriging_baseline}{\textcolor{blue}{IGNNK}}, \href{https://github.com/Radar-Lei/IGNNK_baseline}{\textcolor{blue}{LETC}}, \href{https://github.com/Radar-Lei/spatio-temporal-GPs-baseline?tab=readme-ov-file}{\textcolor{blue}{ST-VGP}}. Each of the baselines is trained following the same experimental setup as STN-FD, including data preprocessing, missing data simulation, and evaluation metrics, to ensure a fair comparison.
+\end{revresponse}

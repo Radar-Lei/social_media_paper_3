@@ -1,0 +1,280 @@
+% Reviewer 2
+\reviewer
+
+\begin{recommendation}
+Prepare A Major Revision For A New Review
+\end{recommendation}
+\vspace{0.5cm}
+
+\begin{revcomment}\label{comment:work-not-good}
+This study proposes a Spatiotemporal network for traffic prediction considering data missing. However, the main weakness lies in the technical side. The proposed approach appears to be a simple combination of diffusion, GNN, and transformer models.
+\end{revcomment}
+\begin{revresponse}
+    While STN-F-D brings together the integration of diffusion, GNN, and transformer models, the integration itself is novel, addressing a specific challenge not explored in depth in the literature: traffic forecasting with structurally missing data—more specifically, in scenarios where there is inadequate sensor coverage. The feature diffusion component does not represent some standard diffusion model in deep learning; instead, it is tailored based on the minimization of Dirichlet energy on the traffic network graph, which efficiently imputes missing historical data without the need for modeld training. The application of this training-free imputation method is critical in enhancing scalability and practical implementation in large networks. Furthermore, the integration of this specific imputation method with a subsequent spatio-temporal model—one that GATs with transformers—holds much promise, demonstrating the effectiveness of feeding imputed past information to make accurate forecasting of future traffic states. This integrated approach offers a computationally friendly and accurate solution compared to existing methods reliant on external data sources or resource-intensive generative models.
+\end{revresponse}
+
+\begin{revcomment}
+Innovation. The data imputation module of this study is similar to the authors' previous work [3], where a diffusion model was used to handle structurally missing data at sensor-free locations. The reference [3] achieved probabilistic estimation, while this study offers only deterministic estimation. What is the unique contribution of this study? Applying a simplified version of the diffusion model for data imputation followed by traffic prediction using widely known GNNs and transformers (e.g., [1,2]) does not constitute a significant contribution.
+
+[1] Bui, K. H. N., Cho, J., \& Yi, H. (2022). Spatial-temporal graph neural network for traffic forecasting: An overview and open research issues. Applied Intelligence, 52(3), 2763-2774.
+
+[2] Wang, Y., Zheng, J., Du, Y., Huang, C., \& Li, P. (2022). Traffic-GGNN: predicting traffic flow via attentional spatial-temporal gated graph neural networks. IEEE Transactions on Intelligent Transportation Systems, 23(10), 18423-18432.
+
+[3] Lei, D., Xu, M., \& Wang, S. (2024). A conditional diffusion model for probabilistic estimation of traffic states at sensor-free locations. Transportation Research Part C: Emerging Technologies, 166, 104798.
+
+\end{revcomment}
+\begin{revresponse}
+Thanks for your attention to our previous work [3]. Although both this work and our previous work use methods/models containing the term "diffusion", they are actually quite different approaches. Specifically, in [3], we developed a conditional Denoising Diffusion Probabilistic Model (DDPM) tailored for probabilistic traffic state estimation at sensor-free locations, which relied on an elaborate process of adding and then removing noise to learn the distribution of the traffic states given the observations from sensor-equipped locations. The focus was on quantifying the uncertainty of estimations. This present work, however, addresses the problem of traffic forecasting with structurally missing data under a deterministic approach. We exploit a feature diffusion process for imputation of missing data. Such a diffusion process, inspired by heat diffusion on graphs, propagates iteratively from feature-known nodes in order to estimate missing data. The unique contribution of this work is the development of a simpler, more computationally efficient, and training-free diffusion-based imputation method compared to the computationally expensive, training-dependent DDPM used in [3]. Moreover, this study also examines the effectiveness of combining this feature diffusion imputation with well-known spatio-temporal models like GNNs and Transformers to predict traffic states. It aims to validate whether the imputed historical data of sensor-free locations provide reliable information to predict future traffic states. Such a combined approach that integrates a novel diffusion-based imputation method with a powerful forecasting model has not been considered in previous studies. To further clarify the contribution, we have modified the paragraph in the Introduction section (Lines 193-201 on Page 3) of the revised manuscript:
+
+\begin{changes}
+We investigate the model performance using four open-source datasets. The results show that, in most of the experiments using different missing rates, STN-FD outperforms baseline models. Furthermore, compared with the conditional Denoising Diffusion Probabilistic Model (DDPM) introduced in [3] for probabilistic traffic state estimation, the feature diffusion method proposed in this study is training-free and computationally efficient, thus it is more suitable for large-scale traffic networks. 
+\end{changes}
+
+\end{revresponse}
+
+\begin{revcomment}
+Literature review. The related works on traffic prediction considering missing data and GNN, transformer-based models are not sufficiently acknowledged. 
+\end{revcomment}
+\begin{revresponse}
+We have added a new section of  “Literature Review” in Lines 212-377 on Pages 3-4 of the revised manuscript to acknowledge the relevant studies in this area, as follows:
+\begin{changes}
+\begin{refsection}
+% Set section numbering to start from 2
+\setcounter{section}{1}
+
+\section{Literature Review}
+\hspace{1em}Traffic prediction is critical for the operation of intelligent transportation systems, but it is often burdened by missing data due to sensor failure, communication breakdown, or bad weather \cite{kong2016urban, wang2022general}. To handle this problem, many methods have been proposed which can generally be classified into two types: statistically based and prediction-based methods. In this section, a thorough review of both types is provided with regard to traffic prediction in the presence of missing data.
+
+\subsection{Statistically Learning-Based Methods}
+\hspace{1em}Statistically learning-based approaches infer the missing values by using the inherent statistical features and low-rank structures of traffic data \cite{miao2022experimental}.
+
+\hspace{1em} \textbf{PCA-Based Methods}: Probabilistic Principal Component Analysis (PPCA) \cite{qu2009ppca} models traffic flow as a linear function of Gaussian-distributed latent variables. While PPCA does provide some useful insights into the dynamics of traffic \cite{li2013comparison}, its linear model is not expressive enough to model the non-linear behaviors that are inherent in traffic data. In this vein, several non-linear extensions to PPCA have been proposed: Kernel PPCA (KPPCA) \cite{li2013efficient} and Mixed PPCA (MPPCA) \cite{zhao2014improving}, in order to capture non-linear, spatio-temporal dependencies for enhanced imputation accuracy. PCA-based methods are computationally efficient at low missing rates and thus suitable for large-scale, real-time applications \cite{liu2018real}; moreover, they can detect anomalies by covariance analysis [114]. However, their performance is degraded at higher missing rates, and they are not able to cope with traffic data heterogeneity \cite{hu2023flexible}.
+
+\hspace{1em}\textbf{Matrix/Tensor-Based Methods}: The traffic data can be modeled as a matrices (road segment × time interval) or higher-order tensors to efficiently capture the multi-dimensional relationships \cite{chen2019bayesian}. Tensor representations have better capacity in keeping the information in large-scale historical data sets, while matrices are better suited for real-time applications. Two major methods in this category are Matrix Factorization (MF) and Matrix Completion (MC). MF-based methods, such as TAS-LR \cite{wang2018traffic} and HRST-LR \cite{xu2023hrst}, decompose traffic data into temporal and spatial feature matrices, applying constraints to impute the missing data. HRST-LR improves TAS-LR by introducing a second-order difference constraint to capture temporal evolution; therefore, it is more stable at higher missing rates. Although matrix-based methods capture spatio-temporal correlations, their two-dimensional representation may not sufficiently capture richer dependencies \cite{nie2022truncated}. Tensor Decomposition (TD) and Tensor Completion (TC) are the natural extensions of matrix-based completion methods to higher-order dimensions. TD methods, such as Tucker \cite{tan2013tensor, chen2024nt} and Canonical Polyadic (CP) decompositions \cite{chen2019bayesian}, extract the core tensors so that the multi-aspect correlations can be captured. Although the Tucker decomposition retains more information, CP decomposition incurs lower computational overhead. Hybrid approaches, such as Bayesian CP decomposition \cite{chen2019missing,zhu2022bayesian} and MTNTF \cite{zhu2022multitask}, further enhance the performance. Tensor completion methods seek to lower the tensor rank using surrogates like the Tensor Nuclear Norm (NN) or more sophisticated non-convex functions, the Truncated Nuclear Norm (TNN) \cite{chen2020nonconvex} and the Truncated Schatten p-Norm (TSpN) \cite{nie2022truncated}. Methods like LATC \cite{chen2021low} and RTTC \cite{lyu2024tucker} introduce temporal modeling to improve accuracy. Tensor-based methods have a strong suit in the exploitation of spatio-temporal structures and handling complicated missing patterns \cite{hu2023flexible}, but can be computationally expensive \cite{liang2022spatial} and may over-smooth reconstructed data \cite{nie2024imputeformer}. However, optimized frameworks show their applicability in online scenarios \cite{yang2021real}.
+
+\hspace{1em}\textbf{Generative Models}: These models learn knowledge of the underlying data distribution in order to generate new, similar samples. Generative Adversarial Networks (GANs) are trained through training of generator and discriminator networks by playing a zero-sum game \cite{yoon2018gain}. GAIN and IGANI \cite{kazemi2021igani} combine hint mechanisms with iterative training steps to obtain better imputation results. Variants considering spatio-temporal dependencies, that is, STGAN \cite{yuan2022stgan} and SA-GAIN [69] use dilated convolution and attention mechanisms to effectively capture spatio-temporal dependencies. GANs are powerful in modeling complex patterns and dealing with high missing rates \cite{adhikari2022comprehensive}; however, they can suffer from training instability and high resource demands. Another family of generative models is that of Diffusion Models (DMs), which gradually invert a diffusion process to recover original data from noise \cite{yang2021st}. CSDI was the first to use DMs for imputation, where the predictions were biased \cite{tashiro2021csdi}. PriSTI introduces conditional information in DMs for enhanced performance \cite{liu2023pristi}, and yet another variant of DMs is SSSD \cite{alcaraz2022diffusion}, which focuses on reducing computational complexity. DMs capture detailed patterns but are computationally expensive \cite{yang2023diffusion} and incoherent at boundaries \cite{lugmayr2022repaint}.
+
+\subsection{Prediction-Based Methods}
+\hspace{1em}These models generate missing values as predicted ones, based on past observations.
+
+\hspace{1em}\textbf{RNN-Based Methods}: Recurrent Neural Networks (RNNs) model temporal dependencies in sequences. Bidirectional LSTMs exploit past and future information \cite{cao2018brits, liang2022memory} to improve stability at high missing rates but may over-smooth at low rates \cite{yang2021real}. Specialized architectures like LSTM with imputation units and multilayered LSTMs with parameter transfer further enhance performance \cite{cui2020stacked}. LSTM excels at temporal modeling but often needs to be coupled with other methods for spatial information. GRU networks achieve similar performances to LSTMs with a smaller number of parameters. For example, GRUI considers non-fixed time lags, while GRU-D handles missing patterns and sampling intervals \cite{che2018recurrent}. GRU-based models are effective in modeling time correlations but are not inherently spatially aware and generally need to be integrated with other deep learning architectures \cite{kong2023dynamic}.
+
+\hspace{1em}\textbf{GNN-Based Methods}: Graph Neural Networks (GNNs) are potent in modeling graph-structured data and therefore appropriate for traffic networks \cite{wu2020comprehensive, wang2022traffic}. Most commonly, the adjacency of a node is decided based on the connectivity of a road network \cite{bui2022spatial}. GNNs capture complex spatial correlations \cite{guo2019attention,chen2020multi}, hence applicable to multivariate data imputation. Graph Convolutional Networks (GCNs) model spatial dependencies based on traffic flow as a diffusion process \cite{liang2022spatial,le2021gcrint}. Dynamic graph construction improves spatial correlation learning \cite{kong2023dynamic}. Attention mechanisms, adaptive adjacency matrices, and enhanced diffusion convolutions address the limitations of traditional GCNs \cite{zhang2022self}. GCBRNN \cite{zhang2021customized} and STAR \cite{liang2022spatial} demonstrate real-time applicability. GCNs are good at capturing local spatial dependencies, but may not work well for global relationships and unseen graph structures \cite{jiang2022graph}. Graph Attention Networks (GATs) compute the fusion weights dynamically through attention mechanisms, the design of which effectively captures dynamic spatial correlations \cite{liu2023turning}. GATs are stronger in adaptivity and handle heterogeneity better than GCNs, allowing inductive learning. However, they risk ignoring the whole graph structure by focusing on the one-hop neighbors \cite{jiang2022graph}.
+
+\hspace{1em}\textbf{Encoder-Decoder Architecture}:  This architecture combines encoding for feature extraction and decoding for prediction. Its flexibility allows integration of CNNs, RNNs, and GNNs for spatio-temporal modeling \cite{chen2023mtsti}. Autoencoders learn compressed representations for imputation \cite{duan2014deep}. DSAE \cite{duan2016efficient} repairs isolated sensors effectively; ensemble AEs handle spatial information \cite{ye2021traffic}. VAEs improve generative capability by capturing the distribution of data \cite{boquet2019missing}; further, Gaussian mixture models enhance generalization \cite{zhang2024effective}. Methods based on AEs are robust and compact but prone to overfitting. Transformers are based on self-attention mechanisms in spatio-temporal modeling and therefore provide robustness even under a high missing rate \cite{qiu2023cdsttn}. Hybrid approaches like GT-TDI \cite{zhang2024semantic} combine GNNs and LLMs for large-scale imputation. Low-rankness-induced Transformers cope with overfitting by introducing low-rank priors \cite{nie2024imputeformer}. The transformers can capture the spatio-temporal patterns in a dynamic way but may be computationally expensive \cite{chen2023mtsti}. Patch designs may potentially provide efficiency improvements \cite{zhang2024multi}.
+
+\hspace{1em}While the above-mentioned methodologies offer fundamental tools for the imputation and prediction of traffic data, there is still a significant lack in addressing the problem of structurally missing data, particularly in the case of insufficient sensor coverage in large networks. Existing methods mainly focus on partially missing data or rely on external data sources, which are not always available or reliable. In addition, the computational cost of some methodologies, such as generative models and complex tensor decompositions, can be prohibitively high for real-time applications in large networks. This work is motivated by the need for an approach that is both computationally tractable and accurate in imputing structurally missing traffic data using only available traffic logs and the inherent spatial-temporal correlations in the network. The proposed STN-FD framework tries to fill this gap by introducing a novel feature diffusion-based approach to data imputation with a resilient spatio-temporal graph transformer network for forecasting, thereby achieving an efficient and scalable solution for traffic prediction in the case of insufficient sensor coverage.
+
+\vspace{0.5cm}
+\printbibliography[heading=subbibliography]
+
+\end{refsection}
+\end{changes}
+\end{revresponse}
+
+\begin{revcomment}
+    Methodology. The working mechanism of the diffusion module is not well explained particularly in how it handles the structurally missing data.    
+\end{revcomment}
+\begin{revresponse}
+    The subsection III. B, entitled “Upstream Data Imputation,” has been revised to give a more concrete and clear explanation of the diffusion module and its role in imputing structurally missing data, as shown in Lines 448-551 on Pages 5-6 of the revised manuscript. In particular, we have elaborated on how the feature diffusion process leverages the spatial correlations of traffic networks to estimate missing data at feature-unknown nodes, based on the available data from feature-known nodes and the underlying network topology. We also rearranged the derivations and added some more explanations for better clarity and understanding.
+\begin{changes}
+\begin{refsection}
+\setcounter{subsection}{1}
+\subsection{Upstream data imputation}
+\hspace{1em}The first step under the STN-FD paradigm is imputing missing historical traffic data for feature-unknown nodes by a \textit{feature diffusion} process over the graph. It uses the known data from feature-known nodes, along with the underlying network structure, to estimate the unknown data. In particular, given the existing feature matrix $\mathbf{X}_k \in \mathbb{R}^{|V_k| \times H}$ corresponding to the feature-known node subset $V_k$ during a historical period with length $H$ (from time $t\!\!-\!\!H\!\!+\!\!1$ to $t$), as well as the network topology in the form of the graph $G$, our task is to infer the unknown feature matrix $\mathbf{X}_u \in \mathbb{R}^{|V_u| \times H}$ for the feature-unknown node subset $V_u$, where $V_u = V \backslash V_k$ is defined.
+
+\hspace{1em}The full feature matrix $\mathbf{X}^{t-H} = [ \mathbf{X}_k^\top, \mathbf{X}_u^\top ]^\top$ can then be filled in this manner so that one can use it to predict the future traffic state in time period $\{t\!+ \!1,\ldots,t\!+ \!T\}$, denoted as $\mathbf{X}^{t+T}$. To save notations, hereafter we drop the superscripts that specify individual time indices and denote $\mathbf{X}_{k}$ and $\mathbf{X}_{u}$ instead of $\mathbf{X}^{t-H}_{k}$ and $\mathbf{X}^{t-H}_{u}$, respectively in the following part of this subsection.
+
+\hspace{1em}Interpolation is one of the widely used approaches for feature diffusion, usually, some form of prior knowledge on the behavior of feature transitions in the graph is assumed. Now, we compute our estimate $\mathbf{X}_u$ from $\mathbf{X}_k$, and for this, we assume what is referred to as \textit{graph homophily}: the features of neighboring nodes are the similar \cite{carullo2015triadic, anderson2015global}. The homophily principle in the context of traffic networks assumes that geographical proximity is a fundamental basis for the estimation of the similarity of traffic properties between roads or intersections. In more detail, roadways or junctions that are in close geographical proximity are likely to exhibit similar traffic patterns with respect to volume and speed, as compared to those that are farther apart \cite{cheng2007mining}.
+
+\hspace{1em}To formalize this intuition, we model the imputation of missing data as an optimization problem that seeks to find a smooth function over the graph that fits the known data and estimates the unknown data. Specifically, we aim to find the complete feature matrix $\mathbf{X} = [ \mathbf{X}_k^\top, \mathbf{X}_u^\top ]^\top$ that minimizes the \textit{Dirichlet energy} over the graph, subject to the constraint that the features at the known nodes remain unchanged.
+
+\hspace{1em}The Dirichlet energy function $\mathcal{E}(\mathbf{X}, G)$ is defined as:
+\begin{align}
+\mathcal{E}(\mathbf{X}, G) &= \frac{1}{2} \sum_{i, j\in V} \bar{a}_{i j}\left\| \mathbf{x}_i - \mathbf{x}_j \right\|^2 \nonumber\\
+&= \frac{1}{2} \mathbf{X}^{\top} \boldsymbol{\mathcal{L}} \mathbf{X},
+\label{equ:dirichlet_energy}
+\end{align}
+where $\bar{a}_{i j}$ represents the individual element of the normalized adjacency matrix $\bar{\mathbf{A}}$, $\mathbf{x}_i$ is the feature vector of node $i$ (the $i$-th row of $\mathbf{X}$), and $\boldsymbol{\mathcal{L}}$ is the graph Laplacian matrix.
+
+\hspace{1em}Minimizing the Dirichlet energy encourages neighboring nodes to have similar feature values, promoting smoothness over the graph. This aligns with our assumption of spatial correlation in traffic networks. The Dirichlet energy function (\ref{equ:dirichlet_energy}) is a convex function since the graph Laplacian matrix $\boldsymbol{\mathcal{L}}$ is positive semi-definite. Due to this convexity, there could be possible closed-form solutions for minimizing $\mathcal{E}$. One approach is to consider the gradient flow of the Dirichlet energy with respect to $\mathbf{X}$:
+\begin{equation}
+\dot{\mathbf{X}} = - \nabla_{\mathbf{X}} \mathcal{E}(\mathbf{X}, G) = - \boldsymbol{\mathcal{L}} \mathbf{X},
+\label{equ:gradient_flow}
+\end{equation}
+where $\nabla_{\mathbf{X}} (\cdot)$ represents the gradient with respect to $\mathbf{X}$.
+
+\hspace{1em}Since we want the features at the known nodes to remain fixed (i.e., $\dot{\mathbf{X}}_k = \mathbf{0}$), we enforce the constraints that their derivatives are zero. This leads to modifying the Laplacian such that the rows and columns corresponding to the known nodes are set to zero in the gradient flow equation.
+
+\hspace{1em}After partitioning the Laplacian and the feature matrix according to the known and unknown nodes, the gradient flow can be expressed as:
+\begin{align}
+\left[\begin{array}{c}
+\dot{\mathbf{X}}_k \\
+\dot{\mathbf{X}}_u
+\end{array}\right]
+&= -\left[\begin{array}{cc}
+\mathbf{0} & \mathbf{0} \\
+\boldsymbol{\mathcal{L}}_{u k} & \boldsymbol{\mathcal{L}}_{u u}
+\end{array}\right]
+\left[\begin{array}{c}
+\mathbf{X}_k \\
+\mathbf{X}_u
+\end{array}\right] \nonumber\\
+&= -\left[\begin{array}{c}
+\mathbf{0} \\
+\boldsymbol{\mathcal{L}}_{u k} \mathbf{X}_k + \boldsymbol{\mathcal{L}}_{u u} \mathbf{X}_u
+\end{array}\right].
+\label{equ:partitioned_gradient_flow}
+\end{align}
+
+\hspace{1em}Setting the steady-state condition $\dot{\mathbf{X}}_u = \mathbf{0}$, we obtain the following equation:
+\begin{equation}
+\boldsymbol{\mathcal{L}}_{u u} \mathbf{X}_u + \boldsymbol{\mathcal{L}}_{u k} \mathbf{X}_k = \mathbf{0}.
+\label{equ:steady_state}
+\end{equation}
+
+\hspace{1em}This equation represents a system of linear equations that can be solved to obtain the optimal $\mathbf{X}_u$:
+\begin{equation}
+\mathbf{X}_u = -\boldsymbol{\mathcal{L}}_{u u}^{-1} \boldsymbol{\mathcal{L}}_{u k} \mathbf{X}_k.
+\label{equ:closed_form_solution}
+\end{equation}
+
+\hspace{1em}However, directly computing the inverse of $\boldsymbol{\mathcal{L}}_{u u}$ is computationally expensive, especially for large-scale traffic networks. To address this, we adopt an iterative method based on the Euler forward scheme to approximate the solution efficiently.
+
+\hspace{1em}We start by initializing the features at the unknown nodes, e.g., $\mathbf{X}_u(0) = \mathbf{0}$. Then, we iteratively update $\mathbf{X}_u$ while keeping $\mathbf{X}_k$ fixed:
+\begin{equation}
+\mathbf{X}(s+1) = \left[\begin{array}{cc}
+\mathbf{I} & \mathbf{0} \\
+\bar{\mathbf{A}}_{u k} & \bar{\mathbf{A}}_{u u}
+\end{array}\right] \mathbf{X}(s),
+\label{equ:iterative_update_matrix}
+\end{equation}
+where $\mathbf{X}(s) = \left[\begin{array}{c}
+\mathbf{X}_k \\
+\mathbf{X}_u(s)
+\end{array}\right]$.
+
+\hspace{1em}This update rule can be interpreted as a diffusion process where each unknown node updates its feature vector by taking a weighted average of the features of its neighbors—both known and unknown nodes. The weights are given by the normalized adjacency matrix, ensuring that closer or more strongly connected neighbors have a greater influence. Explicitly, the update for the feature-unknown nodes at iteration $s+1$ is:
+\begin{equation}
+\mathbf{X}_{u}(s+1) = \bar{\mathbf{A}}_{u k} \mathbf{X}_k + \bar{\mathbf{A}}_{u u} \mathbf{X}_{u}(s).
+\label{equ:iterative_update_unknown}
+\end{equation}
+
+\hspace{1em}Through iterative application of this update, features at unknown nodes are gradually incorporating information from the known nodes, effectively propagating observed traffic data throughout the network to fill in missing values. The process uses spatial correlations of the traffic network and topology of the network to make an estimation of the missing data. The guarantee of convergence for this iterative method is based on the requirement that the spectral radius of $\bar{\mathbf{A}}_{uu}$ be less than 1, which is met by connected undirected graphs. In practice, we stop the iterations when the change in $\mathbf{X}_u$ between two consecutive iterations is smaller than a predefined threshold, or when a maximum number of iterations is reached.
+
+\hspace{1em}The feature diffusion method deals effectively with the problem of structurally missing data by using only the available data and the network structure. It is free from external data sources or complex optimization methods, thus it is scalable and practical for large urban traffic networks. The pseudo-code of the diffusion algorithm is in Algorithm~\ref{alg:alg1}.
+
+\begin{algorithm}[H]
+    \caption{\textbf{Missing Data Imputation Based on Feature Diffusion}}
+    \label{alg:alg1}
+    \KwData{Known feature matrix $\mathbf{X}_k$ and normalized adjacency matrix $\bar{\mathbf{A}}$}
+    \KwResult{Completed feature matrix $\mathbf{X} = \left[\begin{array}{c}\mathbf{X}_k\\ \mathbf{X}_{u}\end{array}\right]$}
+    \DontPrintSemicolon
+
+    Initialize $\mathbf{X}_{u}(0) \gets \mathbf{0}$\;
+    Set $s \gets 0$\;
+    \Repeat{Convergence}{
+        $\mathbf{X}_{u}(s+1) \gets \bar{\mathbf{A}}_{u k} \mathbf{X}_k + \bar{\mathbf{A}}_{u u} \mathbf{X}_{u}(s)$\;
+        $s \gets s + 1$\;
+    }
+    \Return $\mathbf{X}_{u} \gets \mathbf{X}_{u}(s)$\;
+\end{algorithm}
+
+\vspace{0.5cm}
+\printbibliography[heading=subbibliography]
+
+\end{refsection}
+\end{changes}
+\end{revresponse}
+
+\begin{revcomment}
+    The statement, "Unlike traditional approaches that often require external data sources or focus solely on partially missing data, our method leverages the inherent spatial-temporal correlations within the traffic network for data imputation," overemphasizes the innovation. Most existing works have exploited spatial-temporal correlations. Pls rewrite the sentence in a more logic way.
+\end{revcomment}
+\begin{revresponse}
+    We have revised the statement in Lines 186-193 on Page 2 in the updated manuscript:
+\begin{changes}
+    While many existing methods leverage spatial-temporal correlations for traffic imputation, most of them either focus on cases of partially missing observations or rely on external sources of data. In contrast, our method tackles the challenge of structurally missing data by exploiting such inherent correlations that exist in the traffic network to estimate missing values directly, even for some sites where no data arrives at all during the whole observation time.
+\end{changes}
+\end{revresponse}
+
+\begin{revcomment}
+Experiments. Please add more baselines for the imputation model comparison, such as [4,5,6], in addition to the naïve interpolation, and include SOTA benchmarks for the prediction model comparison, such as [2].
+
+[2] Wang, Y., Zheng, J., Du, Y., Huang, C., \& Li, P. (2022). Traffic-GGNN: predicting traffic flow via attentional spatial-temporal gated graph neural networks. IEEE Transactions on Intelligent Transportation Systems, 23(10), 18423-18432.
+
+[4] Zheng, Z., Wang, Z., Hu, Z., Wan, Z., \& Ma, W. (2024). Recovering traffic data from the corrupted noise: A doubly physics-regularized denoising diffusion model. Transportation Research Part C: Emerging Technologies, 160, 104513.
+
+[5] Nie, T., Qin, G., Wang, Y., \& Sun, J. (2023). Correlating sparse sensing for large-scale traffic speed estimation: A Laplacian-enhanced low-rank tensor kriging approach. Transportation research part C: emerging technologies, 152, 104190.
+
+[6] Nie, T., Qin, G., Wang, Y., \& Sun, J. (2023). Towards better traffic volume estimation: Jointly addressing the underdetermination and nonequilibrium problems with correlation-adaptive GNNs. Transportation Research Part C: Emerging Technologies, 157, 104402
+\end{revcomment}
+\begin{revresponse}
+    We have added additional baseline models for a more extensive comparative study. The absence of the open-source code of most suggested models makes the replication for comparison difficult, though. However, we add LETC from [5], as well as two other relevant baselines, IGNNK and ST-VGP, in order to increase the breadth of the performance comparison. Regarding the prediction baselines, including more advanced models like Traffic-GGNN [2] would further improve the evaluation. We are actively exploring options to include such models in future experiments once resources and open-source implementations become available. We believe that, at this point, the current set of baselines offers a reasonable benchmark to evaluate the performance of STN-FD in scenarios with structurally missing data. 
+
+    To facilitate reproducibility, we have provided the code and data for implementing the three added baseline models on Github: \href{https://github.com/Radar-Lei/tensor4kriging_baseline}{\textcolor{blue}{IGNNK}}, \href{https://github.com/Radar-Lei/IGNNK_baseline}{\textcolor{blue}{LETC}}, \href{https://github.com/Radar-Lei/spatio-temporal-GPs-baseline?tab=readme-ov-file}{\textcolor{blue}{ST-VGP}}.
+
+    
+\begin{changes}
+\begin{refsection}
+Table~\ref{tab:imputation_comparison} presents the comparative study regarding the imputation performance, RMSE, over different data sets and missing rates of Linear Interpolation, LETC \cite{nie2023correlating}, IGNNK \cite{wu2021inductive}, ST-VGP \cite{hamelijnck2021spatio}, and STN-FD. Obviously, Linear Interpolation—though the most computationally simple—achieves quite high values of RMSE, mostly with an increased missing data rate. Otherwise, methods incorporating spatial dependency, like LETC, IGNNK, and ST-VGP, obtain generally better results than simple linear interpolation. In most cases, STN-FD outperforms the baselines with more complex architectures and still retains its ability to accurately impute missing values under high missing rates. The improvement in performance obtained by STN-FD attests to the effectiveness of the feature diffusion mechanism, since it uses network topology along with observed traffic patterns for better estimation of missing data. 
+\begin{table}[H]
+\centering
+\caption{Performance comparison of different imputation methods (RMSE)}
+\label{tab:imputation_comparison}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{cccccc} 
+\toprule
+Method & Missing rate & \multicolumn{4}{c}{Dataset} \\ 
+\cline{3-6}
+    & & PeMS7-I & PeMS7-II & Seattle & Kowloon \\ 
+\hline
+    & 10\% & 4.25 & 3.55 & 3.06 & 5.52 \\
+Linear & 30\% & 4.65 & 4.25 & 3.57 & 6.75 \\
+Interpolation & 60\% & 5.23 & 4.85 & 3.97 & 6.90 \\ 
+\hline
+        & 10\% & \textbf{3.88} & \textbf{2.97} & 2.81 & 5.24 \\
+LETC \cite{nie2023correlating}   & 30\% & 4.51 & 4.01 & 3.32 & \textbf{5.72} \\
+        & 60\% & 4.98 & 4.52 & 3.71 & 6.52 \\
+\hline
+        & 10\% & 4.12 & 3.35 & 2.88 & \textbf{5.14} \\
+IGNNK \cite{wu2021inductive}  & 30\% & 4.45 & 3.92 & 3.25 & 6.28 \\
+        & 60\% & 4.88 & 4.35 & 3.61 & 6.65 \\
+\hline
+        & 10\% & 4.08 & 3.42 & 2.95 & 5.52 \\
+ST-VGP \cite{hamelijnck2021spatio} & 30\% & 4.39 & 3.75 & \textbf{3.01} & 6.42 \\
+        & 60\% & 4.72 & 4.19 & 3.52 & 6.41 \\
+\hline
+        & 10\% & 4.01 & 3.01 & \textbf{2.69} & 5.39 \\
+STN-FD & 30\% & \textbf{4.17} & \textbf{3.45} & 3.02 & 5.85 \\
+        & 60\% & \textbf{4.23} & \textbf{3.71} & \textbf{3.11} & \textbf{6.03} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\vspace{0.5cm}
+\printbibliography[heading=subbibliography]
+\end{refsection}
+\end{changes}
+\end{revresponse}
+
+\begin{revcomment}
+Figure 1(a) is identical to that in the previous study [3].
+\end{revcomment}
+\begin{revresponse}
+    In the original submission, Figure 1(a) was neither cited nor described and Figure 1(b) alone is sufficient to illustrate the various types of traffic missing data.Thus, we have been removed Figure 1(a) from the revised manuscript. 
+\end{revresponse}
+
+\begin{revcomment}
+    Typos: Page1, Line59, 'asd',
+    Line 86, 'The GCN-M model, a Graph Convolutional Network designed to manage missing 87 values in spatial-temporal traffic data'.    
+\end{revcomment}
+\begin{revresponse}
+    We have corrected these typos and errors in the revised manuscript.
+
+    Page 1, Line 59, previously \textcolor{red}{“asd”}, has been removed.
+    
+    Line 86, corrected to:
+    \begin{changes}
+        The GCN-M model, a Graph Convolutional Network designed to manage missing values in spatial-temporal traffic data, has been utilized to demonstrate...
+    \end{changes}
+\end{revresponse}

@@ -1,0 +1,53 @@
+# --- Raw data (too large for git; 1.4 GB) ---
+data/
+
+# --- Python ---
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+
+# --- LaTeX intermediate / build artifacts ---
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+*.fls.gz
+*.nav
+*.snm
+*.vrb
+*.bcf
+*.run.xml
+latexmk_output/
+
+# --- Backups and pre-rebuttal snapshots ---
+*.bak
+*.tex.bak
+paper/main_pre_rebuttal.tex
+paper/main_round0_original.pdf
+paper/main_round1.pdf
+paper/main_round2.pdf
+.restore_backups/
+
+# --- Stray root logs ---
+texput.log
+
+# --- OS / editor ---
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*~
+
+# --- Local AI harness scratch (per-machine) ---
+.agents/
+.aris/

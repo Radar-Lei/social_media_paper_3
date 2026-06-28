@@ -1,0 +1,65 @@
+\documentclass[12pt,american]{article}
+\usepackage[T1]{fontenc}
+\usepackage{fourier}
+\usepackage[hidelinks]{hyperref}
+\usepackage{babel}
+\usepackage[babel]{microtype}
+\usepackage[babel]{csquotes}
+\usepackage[journal={IEEE Transactions on Intelligent Transportation Systems},
+			manuscript={T-ITS-24-06-1995},
+			editor={Dr. Simona Sacone}]{reviewresponse}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage[a4paper,total={160mm,245mm},left=25mm,top=25mm]{geometry}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{.5pt}
+\usepackage[shortlabels]{enumitem}
+\newlist{detail}{itemize}{3}
+\setlist[detail, 1]{label=\textbullet,leftmargin=21pt,nosep}
+\usepackage[backend=biber,style=ieee,dashed=false,url=false,isbn=false,defernumbers=true,refsection=section]{biblatex}
+
+\usepackage[cmex10]{amsmath}
+
+\usepackage{titlesec}
+
+% Change section numbering to Roman numerals
+\renewcommand\thesection{\Roman{section}}
+
+% Change subsection numbering to alphabetic
+\renewcommand\thesubsection{\Alph{subsection}.}
+
+\usepackage[linesnumbered, ruled]{algorithm2e}
+
+\usepackage{booktabs}   % For \toprule, \midrule, \bottomrule in tables
+\usepackage{array}      % For better table formatting
+\usepackage{caption}    % For customizing table captions
+\usepackage{float} % to allow floatings like table, fig, alg, be placed inside self-defined environment like 'revresponse' 'changes'
+
+\bibliography{literature.bib}
+
+
+\title{Spatial-Temporal Network with Feature Diffusion for Traffic Forecasting with Structurally Missing Data}
+\author{
+    Da Lei\textsuperscript{1}, Min Xu\textsuperscript{2,*}, Shuaian Wang\textsuperscript{1}
+}
+% Affiliations
+\newcommand{\affilOne}{\textsuperscript{1} Department of Logistics and Maritime Studies, Faculty of Business, The Hong Kong Polytechnic University, Hung Hom, Hong Kong}
+\newcommand{\affilTwo}{\textsuperscript{2} Department of Industrial and Systems Engineering, The Hong Kong Polytechnic University, Hung Hom, Hong Kong}
+
+\begin{document}
+\maketitle
+
+% Cover Letter
+\input{cover_letter.tex}
+\setcounter{page}{0}
+\pagestyle{fancy}
+\fancyfoot[R]{\thepage\ / \pageref{LastPage}}
+\fancyfoot[L]{Response Letter for T-ITS-24-06-1995}
+\fancyfoot[C]{\ }
+\input{Reviewers/Meta.tex}
+\input{Reviewers/R1.tex}
+\input{Reviewers/R2.tex}
+\input{Reviewers/R3.tex}
+\input{Reviewers/R4.tex}
+
+\end{document}

@@ -1,0 +1,8 @@
+Whether Daylight Saving Time (DST) transitions increase traffic crashes remains a contested policy question, with prior studies reporting 5--7\% increases after spring-forward but lacking a non-DST control group to isolate the clock-shift effect from seasonal confounding.
+We address this gap using a difference-in-differences (DiD) design with jurisdictions that do not observe DST as controls.
+An illustrative city-level analysis uses police-reported crash data from seven U.S.\ cities (2012--2025), including Tempe, Arizona---which does not observe DST---as a control.
+Our primary analysis uses the Fatality Analysis Reporting System (FARS), covering 375,658 fatal crashes across all 51 U.S.\ states from 2012 to 2022, with Arizona and Hawaii as non-DST controls.
+In both analyses, the widely reported spring-forward increase in total crashes disappears once a non-DST control group is included; the FARS-based DiD, which satisfies pre-trend tests, confirms a precise null for overall fatal crashes.
+However, morning (6--10 AM) fatal crashes increase significantly after spring-forward, consistent with the sleep-deprivation mechanism and robust across bandwidths and control-state exclusions.
+The fall-back effect on total crashes likewise vanishes with controls, indicating that previously reported autumn effects are attributable to seasonal confounding rather than the clock shift itself.
+These findings suggest that prior research has overestimated DST's overall crash effect, while underscoring a targeted morning-risk increase that merits policy attention.

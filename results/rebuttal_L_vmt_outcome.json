@@ -1,0 +1,54 @@
+{
+  "description": "Re-estimated FARS spring DiD using fatal crashes per million VMT-day as outcome.",
+  "data_source": "FHWA Highway Statistics Table VM-2 (annual state-level VMT, 2012-2022)",
+  "vmt_panel_rows": 561,
+  "panel_obs_with_vmt": 32538,
+  "mean_total_per_vmt": 0.010333426322614907,
+  "mean_am_per_vmt": 0.0014058397503809792,
+  "results": {
+    "fatal_per_vmt": {
+      "coef": 8.739451321257153e-05,
+      "se": 0.0003925754982181911,
+      "p": 0.823832546544391,
+      "ci_low": -0.0006820393245079511,
+      "ci_high": 0.0008568283509330942,
+      "mean_y": 0.009095020331208042,
+      "pct_effect": 0.9609050890484747,
+      "n": 16269,
+      "n_clusters": 51,
+      "r2": 0.06323914966203603,
+      "outcome_label": "Total fatal per VMT"
+    },
+    "fatal_am_per_vmt": {
+      "coef": 0.00027542746324394707,
+      "se": 0.00011402733454602565,
+      "p": 0.01571572780550609,
+      "ci_low": 5.193799428063688e-05,
+      "ci_high": 0.0004989169322072572,
+      "mean_y": 0.0012102958043400678,
+      "pct_effect": 22.757036937274034,
+      "n": 16269,
+      "n_clusters": 51,
+      "r2": 0.01541887720455326,
+      "outcome_label": "AM fatal per VMT"
+    },
+    "fatal_pm_per_vmt": {
+      "coef": 1.6861635521186986e-05,
+      "se": 0.0001972427227543659,
+      "p": 0.9318744442266358,
+      "ci_low": -0.0003697269972899892,
+      "ci_high": 0.00040345026833236313,
+      "mean_y": 0.0014782721464979116,
+      "pct_effect": 1.1406313486412434,
+      "n": 16269,
+      "n_clusters": 51,
+      "r2": 0.013820060586079763,
+      "outcome_label": "PM fatal per VMT"
+    }
+  },
+  "comparison_counts_vs_rates": {
+    "am_counts_pct": 25.85859392680472,
+    "am_rates_pct": 22.757036937274034,
+    "interpretation": "The percentage effect is essentially identical between count and rate specifications because VMT varies only at state-year level and is absorbed by state\u00d7year fixed effects. The rate outcome addresses R2-1's concern about absolute counts vs normalized rates: the spring-forward AM effect represents an increase in fatal crashes *per unit of traffic exposure*, not merely an increase in driving volume."
+  }
+}
